@@ -22,7 +22,7 @@
     "approved_adrs": 9,
     "review_records": 13,
     "files_hashed": 91,
-    "total_hashed_bytes": 1629069
+    "total_hashed_bytes": 1630889
   },
   "files": [
     {
@@ -204,8 +204,8 @@
     },
     {
       "path": "docs/01-product/DOC-08-engineering-coverage-constraints.md",
-      "bytes": 23998,
-      "sha256": "ce068c652ab955dbb59f8618146204e143f7bf99962c7f234df9396eacda489e",
+      "bytes": 25818,
+      "sha256": "9ebc2b6e2b6c08adf55469fc2975c7f80e733a4b4ccced16b139e9f9b9d8dabb",
       "record_id": "DOC-08",
       "record_type": "document",
       "title": "Engineering Coverage Register & Technical Constraints",
@@ -220,7 +220,7 @@
       "decision_families": [
         "ENG"
       ],
-      "last_updated": "2026-11-26",
+      "last_updated": "2026-12-05",
       "approved_at": "2026-11-25"
     },
     {
