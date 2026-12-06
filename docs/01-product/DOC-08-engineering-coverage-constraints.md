@@ -11,7 +11,7 @@ depends_on:
   - DOC-07
 decision_families:
   - ENG
-last_updated: 2026-11-26
+last_updated: 2026-12-05
 approved_at: 2026-11-25
 ---
 
@@ -216,6 +216,7 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | API design/versioning/errors | Applicable | DOC-43 |
 | DB schema | Applicable from persistent features | DOC-44 |
 | Migrations | Applicable | DOC-44 / DOC-51 |
+| Postgres major version and database conventions | Applicable: Postgres 17 to match the hosted Supabase default, pinned locally; IDs, extensions, per-table exposure (RLS on, explicit grants) and migration safety recorded in an ADR before the local database | DOC-44 / #126 |
 | Indexes | Applicable | DOC-44 / DOC-49 |
 | Relations/cardinality/constraints | Applicable | DOC-44 |
 | Authentication | Admin only in V1.x | DOC-45 |
@@ -272,6 +273,10 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | Tracing | Conditional on complexity | DOC-49 |
 | Error reporting | Required; Sentry baseline behind wrapper | DOC-49 |
 | RCA/postmortem | Required for material incidents as product matures | DOC-49 |
+| External uptime monitoring and status page | Required before V1.0: external monitor and status page; alert reaches the owner | DOC-49 / #130 |
+| Runbooks as files | Required before V1.0: RUN-01 to RUN-10 committed; RUN-01 and RUN-07 rehearsed | DOC-48 / #130 |
+| Technical risk register | Required before V1.0: probability, impact, strategy and owner per risk, including Supabase free-plan pausing before V1.2 | DOC-49 / #130 |
+| Uncommon failure sweep | Required before V1.0: one sweep across time, stale data, limits, text, external and partial-failure families, one test per finding | DOC-50 / #129 |
 | Payments | **N/A current scope** | Requires new ADR if introduced |
 | Payment webhooks | **N/A current scope** | Same |
 | Payment idempotency | **N/A current scope** | Same |
@@ -302,6 +307,7 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | Subscription renewal terms | **N/A**: no payments or subscriptions | §10 |
 | Performance budgets | Required | DOC-07 / DOC-49 / DOC-50 |
 | Device/browser compatibility | Required | DOC-28 / DOC-50 |
+| Supported browser floor | Required: Vite 8 baseline-widely-available (Chrome/Edge 111, Firefox 114, Safari/iOS 16.4) declared in DOC-50; static HTML stays readable below it | DOC-50 / #99 |
 | Touch UX | Required | DOC-23/DOC-28 |
 | Gamepad compatibility | Progressive enhancement, applicable where documented | Input/Arcade tests |
 | Analytics | Capability exists behind wrapper; disabled/no-op in V0/V1.0 until separately approved | DOC-17 / DOC-49 |
@@ -310,6 +316,7 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | Web fonts | Self-hosted; no third-party font CDN requests | DOC-35 / DOC-42 |
 | Audio/3D asset licensing | Applicable from V1.0: committed audio license register; CC0 preferred; 3D models/textures self-hosted with documented rights (ADR-005, ADR-006) | DOC-19 / DOC-47 |
 | Dependency updates | Required governance | DOC-18 / DOC-51 |
+| Held dependency versions | Required: deliberately pinned versions tracked with review dates; Dependabot grouped by family so cooldown holds under pnpm minimumReleaseAge | DOC-51 / #128 |
 | Third-party vulnerabilities | Required scanning/review | DOC-47 / DOC-50 / DOC-51 |
 | SBOM | Optional initially; evaluate as dependency surface grows | DOC-47 / DOC-51 |
 | Infrastructure cost/FinOps | Required lightweight budget awareness | DOC-48 / DOC-49 |
@@ -321,11 +328,15 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | Issues | Required for implementation work | DOC-18 / DOC-51 |
 | Milestones | Required, aligned to releases | DOC-18 / DOC-51 |
 | Roadmap | Required | DOC-02 / DOC-18 / DOC-51 |
+| Dated release launch plan | Required before V1.0: order, estimates, target date and launch checklist | DOC-02 / #131 |
+| Public repository presentation | Required: accurate description, topics, social preview, README badges, curated labels and semver releases with CHANGELOG | DOC-18 / DOC-51 / #127 |
+| Living project status | Required: one-screen docs/STATUS.md linked to canonical docs, checked for freshness | DOC-00 / #98 |
 | Labels | Curated, not overgrown | DOC-18 / DOC-51 |
 | Tags/releases | Applicable to meaningful releases | DOC-18 / DOC-51 |
 | GitFlow | Classic long-lived GitFlow **not preferred** | DOC-18 |
 | Automation | Required where it reduces repeatable manual risk | DOC-37 / DOC-46 / DOC-51 |
 | Onboarding (developer) | Required via README/docs/commands/local operator instructions | DOC-19 + repo README |
+| One-command environment setup | Required from the local database: idempotent pnpm setup on a clean machine | DOC-51 / #91 |
 | Onboarding (visitor) | Applicable, contextual and dismissible | DOC-31 / interface docs |
 
 The register is intentionally exhaustive. A row marked N/A is still considered reviewed; changing that classification requires scope/architecture review.
