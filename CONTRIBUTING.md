@@ -61,6 +61,13 @@ A PR should include:
 - security/privacy impact;
 - known limitations.
 
+## Dependencies
+
+- Versions are exact. pnpm refuses releases younger than its `minimumReleaseAge` (1 day by default since pnpm 11), and Dependabot waits 3 days (`cooldown`).
+- When a Dependabot PR fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, a transitive dependency is still too new. Wait and re-run the checks. Never add a `minimumReleaseAgeExclude` to get around it.
+- Deliberately held versions are tracked in #128 with the reason and a review date.
+- Major updates go in their own PR (DOC-51 §71).
+
 ## Architecture changes
 
 Do not silently change an approved architecture decision. If an implementation uncovers a genuine conflict, stop and raise a decision proposal or ADR before changing the contract.
