@@ -1,4 +1,7 @@
-# Dependabot (DOC-51 §70–§71). cooldown evita proponer versiones que pnpm minimumReleaseAge todavía rechaza.
+# Dependabot (DOC-51 §70–§71, #128).
+# cooldown evita proponer versiones que pnpm minimumReleaseAge (1 día) todavía rechaza.
+# Los grupos van por familia: un grupo que lo abarca todo anula el cooldown, porque cuando un
+# paquete lo cumple arrastra a los demás al mismo PR. Las versiones mayores van solas (§71).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,8 +11,33 @@ updates:
     cooldown:
       default-days: 3
     groups:
-      minor-and-patch:
+      astro:
+        patterns: ["astro", "@astrojs/*", "vite"]
         update-types: [minor, patch]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+        update-types: [minor, patch]
+      testing:
+        patterns: ["vitest", "@playwright/test", "@axe-core/playwright"]
+        update-types: [minor, patch]
+      lint-and-format:
+        patterns:
+          [
+            "eslint",
+            "@eslint/js",
+            "typescript-eslint",
+            "eslint-plugin-astro",
+            "prettier",
+            "prettier-plugin-astro",
+          ]
+        update-types: [minor, patch]
+      types-and-tooling:
+        patterns: ["typescript", "@types/node", "yaml"]
+        update-types: [minor, patch]
+    ignore:
+      # TypeScript 7 espera a que @astrojs/check (^5 || ^6) y typescript-eslint (<6.1) lo soporten (#128).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
