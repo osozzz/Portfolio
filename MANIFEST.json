@@ -19,16 +19,16 @@
     "numbered_documents": 53,
     "approved_numbered_documents": 53,
     "draft_numbered_documents": 0,
-    "approved_adrs": 9,
+    "approved_adrs": 10,
     "review_records": 13,
-    "files_hashed": 91,
-    "total_hashed_bytes": 1630889
+    "files_hashed": 92,
+    "total_hashed_bytes": 1640937
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 5525,
-      "sha256": "2fa95435d528f186da977642948579b33c45793129d52fd40c1cbb5b6835163e"
+      "bytes": 5947,
+      "sha256": "1580ef660a8ddc162bff85b18a48251522c02e02d19046286a4be56446a9a0d8"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
@@ -204,8 +204,8 @@
     },
     {
       "path": "docs/01-product/DOC-08-engineering-coverage-constraints.md",
-      "bytes": 25818,
-      "sha256": "9ebc2b6e2b6c08adf55469fc2975c7f80e733a4b4ccced16b139e9f9b9d8dabb",
+      "bytes": 25819,
+      "sha256": "e4b713eb804fef13910bef78a8688e5bcbbead418370c72ffd085de705e8ecfd",
       "record_id": "DOC-08",
       "record_type": "document",
       "title": "Engineering Coverage Register & Technical Constraints",
@@ -220,7 +220,7 @@
       "decision_families": [
         "ENG"
       ],
-      "last_updated": "2026-12-05",
+      "last_updated": "2026-12-06",
       "approved_at": "2026-11-25"
     },
     {
@@ -1173,8 +1173,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-44-data-architecture-postgresql-rls-storage.md",
-      "bytes": 79249,
-      "sha256": "248257fabc27e791d671d9d994dea776f1073d386e19915f8e564734223e7fad",
+      "bytes": 81046,
+      "sha256": "55a09c2227422e43a64462e7dbabbe6df5fbce927e86ce2c07e4b11fa94d08b2",
       "record_id": "DOC-44",
       "record_type": "document",
       "title": "Data Architecture, PostgreSQL, RLS & Storage",
@@ -1210,7 +1210,7 @@
       "decision_families": [
         "DTA"
       ],
-      "last_updated": "2026-11-25"
+      "last_updated": "2026-12-06"
     },
     {
       "path": "docs/04-technical-architecture/DOC-45-authentication-authorization-admin-session-architecture.md",
@@ -1394,8 +1394,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-49-performance-observability-reliability-architecture.md",
-      "bytes": 68784,
-      "sha256": "57dcbba5f0ef6ce5a1b08e17711eaaae68247294c27c5381c128a3cddd9d7496",
+      "bytes": 68911,
+      "sha256": "aa82f331a8828fc1fb84a242ca7043388f67a32b7700d95e7d133daa984810c5",
       "record_id": "DOC-49",
       "record_type": "document",
       "title": "Performance, Observability & Reliability Architecture",
@@ -1447,7 +1447,7 @@
       "decision_families": [
         "POR"
       ],
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-06",
       "approved_at": "2026-11-25"
     },
     {
@@ -1518,8 +1518,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-51-repository-cicd-developer-experience-implementation.md",
-      "bytes": 85432,
-      "sha256": "33cd953c77f22bb0d128559fa43564bca329eb6539b534a11e1b0a0edb939ca4",
+      "bytes": 85539,
+      "sha256": "3306ab4c11a94b97cfe4a6e7997a1c0c166beca4f640901a5f12b1e3240f6ee4",
       "record_id": "DOC-51",
       "record_type": "document",
       "title": "Repository, CI/CD & Developer Experience Implementation",
@@ -1564,7 +1564,7 @@
         "RDX"
       ],
       "approved_at": "2026-11-25",
-      "last_updated": "2026-11-25"
+      "last_updated": "2026-12-06"
     },
     {
       "path": "docs/04-technical-architecture/README.md",
@@ -1832,8 +1832,8 @@
     },
     {
       "path": "docs/decisions/README.md",
-      "bytes": 2312,
-      "sha256": "d5dfdbe3e67aa34856ac2c2fc29ed3ea0a4af233580b949814c4d0dcee2cfaff"
+      "bytes": 2569,
+      "sha256": "349cf4fcc0c335eeb7456c1b627c8e791d57c30999d3efa0562c9e5ee1d268d6"
     },
     {
       "path": "docs/reviews/AMENDMENT-PRE-REPO-GOVERNANCE-002.md",
@@ -2062,6 +2062,29 @@
       "review_result": "PASS",
       "date": "2026-11-25",
       "scope": "DOC-00 through DOC-52 + ADR-001 through ADR-009 after AMENDMENT-CONTACT-001"
+    },
+    {
+      "path": "docs/decisions/ADR-010-postgres-baseline.md",
+      "bytes": 7337,
+      "sha256": "1864c3100eb1ed7a7206310f247c001c56a067977c34652b82300250775de7f1",
+      "record_id": "ADR-010",
+      "record_type": "adr",
+      "title": "Postgres Baseline",
+      "decision_status": "APPROVED",
+      "date": "2026-12-06",
+      "owners": [
+        "Alejandro Osorno"
+      ],
+      "scope": "Postgres major version, local/hosted parity, privileges, extensions, migration safety and generated types before the local database",
+      "affects": [
+        "DOC-08",
+        "DOC-44",
+        "DOC-49",
+        "DOC-51"
+      ],
+      "supersedes": [
+        "DOC-44 DTA-080 for pg_stat_statements and index_advisor (now part of the baseline, with the reason recorded here)"
+      ]
     }
   ]
 }

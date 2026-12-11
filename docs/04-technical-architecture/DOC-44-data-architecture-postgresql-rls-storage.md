@@ -34,7 +34,7 @@ depends_on:
   - ADR-002
 decision_families:
   - DTA
-last_updated: 2026-11-25
+last_updated: 2026-12-06
 ---
 
 # DOC-44 — Data Architecture, PostgreSQL, RLS & Storage
@@ -216,13 +216,16 @@ Every application table created in an exposed schema must:
 3. receive only the grants/policies required by an approved access path;
 4. be covered by allow/deny database tests.
 
-The baseline is **deny by default**.
+The baseline is **deny by default** (ADR-010). The first migration revokes the default privileges of `anon`, `authenticated` and `service_role` on new `public` tables, sequences and functions, so every grant is explicit. It also revokes, globally, the built-in `PUBLIC` execute on functions created by `postgres` (a per-schema revoke cannot remove a global default). Default privileges only cover objects created by `postgres`, so the database tests also check the real grants, column grants and RLS of every table, view and function in `public`. The hosted project keeps "Automatically expose new tables" off.
 
 For most runtime domain tables:
 
 ```sql
 alter table public.<table> enable row level security;
 revoke all on table public.<table> from anon, authenticated;
+-- the server's secret key bypasses RLS but still needs table privileges (ADR-010):
+grant select, insert, update, delete on table public.<table> to service_role;
+-- plus `grant usage on sequence ... to service_role` for any identity/serial sequence
 ```
 
 There is no `anon` INSERT path for Guestbook, Sketches, Reports or Arcade scores. Public submissions pass through the Astro server's application services, which then use the privileged repository adapter.
@@ -1643,6 +1646,8 @@ A migration introducing an exposed table must include in the same reviewed chang
 
 Do not create a table “open for now” and promise to add RLS later.
 
+Every migration starts with `set lock_timeout = '5s'; set statement_timeout = '60s';`, so it fails fast instead of blocking the database. Constraints added to populated tables use `NOT VALID` and then `VALIDATE CONSTRAINT`; indexes on large tables are planned in RUN-02 (ADR-010).
+
 ---
 
 ## 77. Backward-compatible deployment principle
@@ -1687,12 +1692,12 @@ Use application services for context-dependent business policy:
 
 ## 79. Generated database types
 
-After migrations change schema, generate TypeScript database definitions through the Supabase CLI/tooling and commit them if the repository strategy chooses checked-in generated types.
+After migrations change schema, run `pnpm db:types` (`supabase gen types typescript --local`) and commit the output to `src/lib/server/db/database.types.ts`, a server-only path (ADR-010).
 
 Generated file concept:
 
 ```text
-lib/db/database.types.ts
+src/lib/server/db/database.types.ts
 ```
 
 Rules:
@@ -1723,7 +1728,7 @@ The baseline does not require an ORM simply to access PostgreSQL through Supabas
 
 ## 81. Database extensions
 
-Keep extensions minimal.
+Keep extensions minimal. The baseline installs `pg_stat_statements` (query observability, DOC-49) and `index_advisor` with its dependency `hypopg` (index recommendations for §94 plan checks) in schema `extensions` (ADR-010).
 
 Baseline UUID generation should use capabilities already available in the Supabase PostgreSQL environment (for example `gen_random_uuid()`).
 
@@ -1903,7 +1908,7 @@ supabase db reset
 
 without manual dashboard steps.
 
-Exact CLI syntax is pinned in DOC-51.
+The CLI is pinned by ADR-010; the commands are `pnpm db:reset` and `pnpm test:db` (README).
 
 ---
 
@@ -1978,7 +1983,7 @@ DOC-49 owns production performance thresholds.
 
 ```text
 supabase/
-├── config.toml
+├── config.jsonc
 ├── migrations/
 ├── seed.sql                 # local/test-safe only
 └── tests/
@@ -1988,9 +1993,9 @@ supabase/
     ├── arcade.sql
     └── admin_audit.sql
 
-lib/
+src/lib/server/
 └── db/
-    ├── database.types.ts    # generated
+    ├── database.types.ts    # generated (pnpm db:types)
     ├── server-client.ts     # secret-key client, server-only
     ├── auth-client.ts       # authenticated/publishable context when needed
     └── repositories/
@@ -2157,10 +2162,10 @@ DOC-44 deliberately leaves downstream:
 
 ### DOC-51
 
-- exact Supabase CLI version;
-- generated-type command;
-- migration naming automation;
-- CI DB reset/test workflow.
+- exact Supabase CLI version — resolved by ADR-010 (exact devDependency);
+- generated-type command — resolved by ADR-010 (`pnpm db:types`);
+- migration naming automation — resolved by ADR-010 (`supabase migration new <intent>`);
+- CI DB reset/test workflow — #91 (`supabase db lint --schema public` and `supabase test db` in `quality / standard`; the lint is scoped to our schemas because extension code such as `index_advisor` carries its own warnings).
 
 ---
 
@@ -2290,7 +2295,7 @@ Provider documentation is informative. Approved product/application invariants r
 | `DTA-077` | PostgreSQL constraints enforce database-provable invariants; contextual business policy remains in services. |
 | `DTA-078` | Supabase-generated TypeScript DB types are generated outputs and do not replace domain/DTO types. |
 | `DTA-079` | The baseline does not require an ORM; any future ORM cannot become a competing schema source. |
-| `DTA-080` | Database extensions remain minimal and need a concrete requirement; pgvector is not part of the baseline. |
+| `DTA-080` | Database extensions remain minimal and need a concrete requirement; `pg_stat_statements` and `index_advisor` are the baseline (ADR-010); pgvector is not. |
 | `DTA-081` | Seeds contain local/test-safe fixtures only, never real private content or production credentials. |
 | `DTA-082` | The database contains no cross-feature visitor/profile identity graph. |
 | `DTA-083` | Stored private data is not automatically allowed in logs/traces/analytics. |

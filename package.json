@@ -22,7 +22,12 @@
     "test:perf": "node scripts/budget.ts",
     "test:e2e": "playwright test tests/e2e/smoke.spec.ts",
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
-    "verify:standard": "pnpm verify:fast && pnpm build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y"
+    "verify:standard": "pnpm verify:fast && pnpm build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local > src/lib/server/db/database.types.ts",
+    "test:db": "supabase test db"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
@@ -43,6 +48,7 @@
     "eslint-plugin-astro": "3.2.1",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
+    "supabase": "3.5.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vite": "8.3.8",

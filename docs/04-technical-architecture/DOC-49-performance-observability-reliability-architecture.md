@@ -52,7 +52,7 @@ depends_on:
 
 decision_families:
   - POR
-last_updated: 2026-11-25
+last_updated: 2026-12-06
 approved_at: 2026-11-25
 ---
 
@@ -612,7 +612,7 @@ Initial expectations:
 - pagination is used for unbounded moderation/history/leaderboard lists;
 - query plans are inspected before adding speculative indexes.
 
-Database latency is separated from function/network latency when diagnosing.
+Database latency is separated from function/network latency when diagnosing. Query timings come from `pg_stat_statements`, and index suggestions from `index_advisor`, both part of the baseline (ADR-010).
 
 ---
 

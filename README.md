@@ -86,6 +86,10 @@ The site runs at `http://localhost:4321`. The bootstrap needs no environment var
 | `pnpm content:validate` | Validates content collections such as the audio license register |
 | `pnpm docs:validate` | Checks docs front matter, IDs, references, fences, secret values and `MANIFEST.json` |
 | `pnpm docs:manifest` | Regenerates `MANIFEST.json` after a docs change |
+| `pnpm db:start` / `pnpm db:stop` | Start or stop the local Supabase stack (Docker; Postgres 17, ADR-010) |
+| `pnpm db:reset` | Recreate the local database from `supabase/migrations/` |
+| `pnpm test:db` | pgTAP database tests (`supabase/tests/`) |
+| `pnpm db:types` | Regenerate `src/lib/server/db/database.types.ts` from the local schema (needs the local stack running; the folder arrives with the first table in #91) |
 | `pnpm verify:fast` | Everything the `quality / fast` CI check runs |
 | `pnpm verify:standard` | FAST plus build, budgets, smoke and accessibility (`quality / standard`) |
 
