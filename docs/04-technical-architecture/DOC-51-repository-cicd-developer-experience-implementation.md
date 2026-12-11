@@ -45,7 +45,7 @@ depends_on:
 decision_families:
   - RDX
 approved_at: 2026-11-25
-last_updated: 2026-11-25
+last_updated: 2026-12-06
 ---
 
 # DOC-51 — Repository, CI/CD & Developer Experience Implementation
@@ -219,7 +219,7 @@ A development machine needs only the tools that support the approved architectur
 - supported Node.js;
 - pnpm;
 - Docker-compatible runtime for local Supabase;
-- Supabase CLI, preferably invoked through the repository/toolchain contract;
+- Supabase CLI, pinned as an exact devDependency and invoked through `pnpm exec supabase` (ADR-010);
 - browser(s) required by Playwright;
 - Python/RenderCV toolchain where DOC-37 requires it.
 
@@ -1154,7 +1154,7 @@ record result / migration version
 
 Production credentials exist only in the production deployment context.
 
-The exact CLI invocation is pinned to the repository's approved Supabase CLI version.
+The exact CLI invocation is pinned to the repository's approved Supabase CLI version: the exact `supabase` devDependency, invoked through `pnpm exec supabase` (ADR-010).
 
 ---
 

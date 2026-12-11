@@ -11,7 +11,7 @@ depends_on:
   - DOC-07
 decision_families:
   - ENG
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 approved_at: 2026-11-25
 ---
 
@@ -216,7 +216,7 @@ This matrix mirrors the project's explicit engineering checklist so a concern ca
 | API design/versioning/errors | Applicable | DOC-43 |
 | DB schema | Applicable from persistent features | DOC-44 |
 | Migrations | Applicable | DOC-44 / DOC-51 |
-| Postgres major version and database conventions | Applicable: Postgres 17 to match the hosted Supabase default, pinned locally; IDs, extensions, per-table exposure (RLS on, explicit grants) and migration safety recorded in an ADR before the local database | DOC-44 / #126 |
+| Postgres major version and database conventions | Applicable: Postgres 17 to match the hosted Supabase default, pinned locally; IDs, extensions, per-table exposure (RLS on, explicit grants) and migration safety recorded in ADR-010 before the local database | DOC-44 / #126 |
 | Indexes | Applicable | DOC-44 / DOC-49 |
 | Relations/cardinality/constraints | Applicable | DOC-44 |
 | Authentication | Admin only in V1.x | DOC-45 |
