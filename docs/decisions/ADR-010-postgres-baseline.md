@@ -46,7 +46,7 @@ The owner chose this baseline on 2026-12-05 (issue #126) and its details on 2026
    - Production is upgraded only after the rehearsal passes.
 3. **CLI.** The Supabase CLI is an exact devDependency (`supabase`, used through `pnpm exec supabase`). It is updated by Dependabot within pnpm's release-age policy. No global binary.
 4. **Deny by default.** The first migration runs Supabase's recommended `alter default privileges for role postgres in schema public revoke all on tables, sequences, functions from anon, authenticated, service_role`.
-   - It also revokes `execute` on new functions from `PUBLIC`. Postgres grants that by default, so without this revoke `anon` could execute every new function.
+   - It also revokes `execute` on functions from `PUBLIC`, globally (`alter default privileges for role postgres revoke execute on functions from public`). Postgres grants that through a global default that a per-schema revoke cannot remove, so without it `anon` could execute every new function. The global form only affects functions created by `postgres`; Supabase's internals are owned by other roles.
    - Every table then receives only the grants of its approved access path, in the same migration (DOC-44 §76).
    - Every table in an exposed schema has RLS enabled.
    - Default privileges only cover objects created by `postgres`, so the database test also checks the real grants and RLS of every `public` table.
@@ -54,6 +54,7 @@ The owner chose this baseline on 2026-12-05 (issue #126) and its details on 2026
 6. **Extensions.** Both are installed in schema `extensions`:
    - `pg_stat_statements` is the source for query observability and latency budgets (DOC-49).
    - `index_advisor` backs the query-plan checks (DOC-44 §94) with index recommendations. It requires `hypopg` (hypothetical indexes; it never creates real ones), installed with it.
+   - Both are owned by `supabase_admin`, which grants `execute` to `PUBLIC`; `postgres` cannot revoke a grant it did not make. They are acceptable because every function runs as the caller (`SECURITY INVOKER`), so `anon` only reaches what it can already reach, and `extensions` is not a REST-exposed schema. The database test fails if either becomes `SECURITY DEFINER` or moves out of `extensions`.
    - This amends DTA-080 for these two only. Any other extension still needs a concrete query need and migration review.
 7. **Migration safety.**
    - Every migration starts with `set lock_timeout = '5s'; set statement_timeout = '60s';`, so a migration fails fast instead of blocking the database.

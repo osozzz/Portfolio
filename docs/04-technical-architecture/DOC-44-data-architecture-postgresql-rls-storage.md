@@ -216,13 +216,16 @@ Every application table created in an exposed schema must:
 3. receive only the grants/policies required by an approved access path;
 4. be covered by allow/deny database tests.
 
-The baseline is **deny by default** (ADR-010). The first migration revokes the default privileges of `anon`, `authenticated` and `service_role` on new `public` tables, sequences and functions, so every grant is explicit; it also revokes the built-in `PUBLIC` execute on new functions. Default privileges only cover objects created by `postgres`, so the database tests also check the real grants and RLS of every table. The hosted project keeps "Automatically expose new tables" off.
+The baseline is **deny by default** (ADR-010). The first migration revokes the default privileges of `anon`, `authenticated` and `service_role` on new `public` tables, sequences and functions, so every grant is explicit. It also revokes, globally, the built-in `PUBLIC` execute on functions created by `postgres` (a per-schema revoke cannot remove a global default). Default privileges only cover objects created by `postgres`, so the database tests also check the real grants, column grants and RLS of every table, view and function in `public`. The hosted project keeps "Automatically expose new tables" off.
 
 For most runtime domain tables:
 
 ```sql
 alter table public.<table> enable row level security;
 revoke all on table public.<table> from anon, authenticated;
+-- the server's secret key bypasses RLS but still needs table privileges (ADR-010):
+grant select, insert, update, delete on table public.<table> to service_role;
+-- plus `grant usage on sequence ... to service_role` for any identity/serial sequence
 ```
 
 There is no `anon` INSERT path for Guestbook, Sketches, Reports or Arcade scores. Public submissions pass through the Astro server's application services, which then use the privileged repository adapter.
@@ -1905,7 +1908,7 @@ supabase db reset
 
 without manual dashboard steps.
 
-Exact CLI syntax is pinned in DOC-51.
+The CLI is pinned by ADR-010; the commands are `pnpm db:reset` and `pnpm test:db` (README).
 
 ---
 
@@ -1980,7 +1983,7 @@ DOC-49 owns production performance thresholds.
 
 ```text
 supabase/
-├── config.toml
+├── config.jsonc
 ├── migrations/
 ├── seed.sql                 # local/test-safe only
 └── tests/
@@ -1990,9 +1993,9 @@ supabase/
     ├── arcade.sql
     └── admin_audit.sql
 
-lib/
+src/lib/server/
 └── db/
-    ├── database.types.ts    # generated
+    ├── database.types.ts    # generated (pnpm db:types)
     ├── server-client.ts     # secret-key client, server-only
     ├── auth-client.ts       # authenticated/publishable context when needed
     └── repositories/
