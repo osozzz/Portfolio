@@ -30,6 +30,31 @@ Existing code does not override an approved specification.
 
 Do not create permanent `develop`, `staging`, or release branches.
 
+## Protected `main`
+
+A repository ruleset named `main` protects the default branch (DOC-51 §18):
+
+- changes reach `main` only through a pull request; every review conversation must be resolved;
+- required checks, bound to GitHub Actions: `fast`, `standard`, `dependency-review` and `codeql`. They are shown as `quality / fast`, `quality / standard`, `security / dependency-review` and `security / codeql`;
+- the branch must be up to date with `main` before merging (use "Update branch");
+- squash merge only; history stays linear; force pushes and deleting `main` are blocked;
+- merged branches are deleted automatically.
+
+The project has a single maintainer, so no approving review is required (GitHub does not allow approving your own pull request). The maintainer reviews the pull request diff, its checks and its evidence before merging.
+
+Renaming a required check is a governance change: update the ruleset in the same change (DOC-51 §19).
+
+### Emergency bypass
+
+Nobody bypasses the ruleset, including the owner. If a fix cannot wait for CI (for example, GitHub Actions is down), the owner:
+
+1. sets the `main` ruleset to "Disabled" in Settings → Rules;
+2. merges the smallest possible fix through a pull request;
+3. sets the ruleset back to "Active" right away;
+4. records the date, the reason, the pull request and the checks skipped in that pull request.
+
+GitHub's audit log also records the ruleset changes.
+
 ## Branch naming
 
 Use a concise intent prefix, for example:
