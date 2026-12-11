@@ -34,9 +34,9 @@ The Contact space shows, in this order:
 - a short line in the visitor's locale explaining that email is the way to reach the owner;
 - the published address as visible, selectable text;
 - a **Copy** button;
-- an **Email me** link (`mailto:`) with a localized `subject` (for example EN "Hello from alejosorno.dev", ES "Hola desde alejosorno.dev"). The final copy is owned by DOC-10.
+- an **Email me** link (`mailto:`) with a localized `subject` (for example EN "Hello from alejosorno.space", ES "Hola desde alejosorno.space"). The final copy is owned by DOC-10.
 
-There are no fields, no account and no submit step. The address is canonical content with a single source (DOC-36). It belongs to the `alejosorno.dev` domain and forwards to the owner's mailbox (ADR-009). The real local part is chosen when forwarding is configured, and examples use `hello@alejosorno.dev`.
+There are no fields, no account and no submit step. The address is canonical content with a single source (DOC-36). It belongs to the `alejosorno.space` domain and forwards to the owner's mailbox (ADR-009). The real local part is chosen when forwarding is configured, and examples use `hello@alejosorno.space`.
 
 ## 3. Behavior
 
