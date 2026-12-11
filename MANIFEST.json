@@ -22,13 +22,13 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 92,
-    "total_hashed_bytes": 1640937
+    "total_hashed_bytes": 1641311
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 5947,
-      "sha256": "1580ef660a8ddc162bff85b18a48251522c02e02d19046286a4be56446a9a0d8"
+      "bytes": 5949,
+      "sha256": "c541c07136b77d4b8c72570a8d490c1b1f9a8c7367a82bf153908a27164ef06a"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "docs/01-product/DOC-10-localization-i18n.md",
-      "bytes": 5790,
-      "sha256": "ca2280bc56ce12919b2c2f5f16c7b71aab361e664104893fac955c3e2a149056",
+      "bytes": 5794,
+      "sha256": "baa933aa3a420aee5b840f8256368e51913a871efb72792b66d2bc9f7c16f02f",
       "record_id": "DOC-10",
       "record_type": "document",
       "title": "Localization, Language & Bilingual Behavior",
@@ -377,8 +377,8 @@
     },
     {
       "path": "docs/01-product/DOC-16-contact-email.md",
-      "bytes": 5094,
-      "sha256": "65d9554c9cb579e3267616d8275249e2713c273466ec06eb1eebc67620f5e522",
+      "bytes": 5102,
+      "sha256": "6979ed07e95ecbacfcd1a976ce1403b3644d1f34849a2b102a1283020197563b",
       "record_id": "DOC-16",
       "record_type": "document",
       "title": "Contact, Email & Communication Requirements",
@@ -850,8 +850,8 @@
     },
     {
       "path": "docs/03-visual-design/DOC-36-content-architecture-canonical-professional-data.md",
-      "bytes": 40603,
-      "sha256": "9730815aa4bd241ee69aca5d104c60ec3ae8a03df0a8518f0fd32aa1a0f35b06",
+      "bytes": 40605,
+      "sha256": "eb2ea72cd4cec90b17b04a8ad478adfa8aa1644dd13bf820cff401e82609f25e",
       "record_id": "DOC-36",
       "record_type": "document",
       "title": "Content Architecture & Canonical Professional Data",
@@ -1351,8 +1351,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-48-infrastructure-environments-dns-deployment-architecture.md",
-      "bytes": 83408,
-      "sha256": "06a055566d9e54fca4adb9a54c2a69fafba1390f98280b2b8ded6ace1ec1629e",
+      "bytes": 83760,
+      "sha256": "00a2e7f84c99141573cbfbd1ad32d78b29a93875eecd09c2b202564e0259a0b1",
       "record_id": "DOC-48",
       "record_type": "document",
       "title": "Infrastructure, Environments, DNS & Deployment Architecture",
@@ -2010,8 +2010,8 @@
     },
     {
       "path": "docs/decisions/ADR-009-contact-without-form.md",
-      "bytes": 7172,
-      "sha256": "06269cf95bb4b3748f21db370be0337505a299a9333d110a576bd995ef1d0d32",
+      "bytes": 7176,
+      "sha256": "ae810663cc83b665349be9c439e1547521b07372f9cd8a4ecd0f8d13b33635a4",
       "record_id": "ADR-009",
       "record_type": "adr",
       "title": "Contact Without a Form",
@@ -2036,8 +2036,8 @@
     },
     {
       "path": "docs/reviews/PROPOSAL-CONTACT-001-contact-without-form.md",
-      "bytes": 2835,
-      "sha256": "c508ec6336093c7b50caa6bb1f6ae651d6860a9a1f554de61cd3ecdcbe0934b8",
+      "bytes": 2837,
+      "sha256": "a30bcb4024a4cec3d92fead49c4a63c0a9d7eebf393e682f46e724d4acffd7c7",
       "record_id": "PROPOSAL-CONTACT-001",
       "record_type": "document",
       "title": "Contact Without a Form",
