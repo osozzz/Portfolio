@@ -1,0 +1,22 @@
+# Changelog
+
+Notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `v0.1.0` is tagged when the V0 gate (#95) passes.
+
+## [Unreleased]
+
+### Added
+
+- Astro app with React islands, strict TypeScript, ESLint, Prettier, Vitest and a server/client import boundary enforced by lint and the Vite build (#117).
+- Contact without a form: a forwarded domain address with copy and `mailto:` actions (ADR-009, #118).
+- Audio license register validated at build time, and four CC0 music tracks in Opus/WebM and AAC (#120, #121).
+- CI quality checks `quality / fast` and `quality / standard` (docs validation, route budgets, Playwright smoke and axe), plus dependency review, CodeQL and Dependabot (#122).
+- Postgres 17 baseline: pinned Supabase CLI, deny-by-default privileges, `pg_stat_statements` and `index_advisor`, and a pgTAP exposure guard (ADR-010, #140).
+- `CHANGELOG.md` and a label taxonomy by type, area, risk and status (#127).
+
+### Changed
+
+- Documentation baseline reopened for Astro, with ADR-004 to ADR-008, the SRS index and the Colombian legal baseline (#107 to #113, #116).
+- Dependabot groups updates by package family and waits 3 days before proposing a release (#133).
+- `main` is protected by a ruleset: pull requests only, four required checks, squash merges and linear history (#144).
+
+[Unreleased]: https://github.com/osozzz/Portfolio/commits/main
