@@ -67,6 +67,19 @@ Use a concise intent prefix, for example:
 - `refactor/...`
 - `security/...`
 
+## Labels
+
+Every issue carries one `type:` label and at least one `area:` label.
+
+| Family | Labels |
+|---|---|
+| `type:` | `feature`, `bug`, `docs`, `spike`, `chore`, `security` |
+| `area:` | `governance`, `infra`, `data`, `ci`, `content`, `i18n`, `design-system`, `automation` |
+| `risk:` | `security`: the change touches authentication, privileges, secrets or personal data |
+| `status:` | `blocked`, `needs-decision` |
+
+`dependencies`, `javascript` and `github_actions` belong to Dependabot.
+
 ## Commit and authorship policy
 
 Commit messages should describe the actual change clearly. The human project owner remains the author responsible for project work.
