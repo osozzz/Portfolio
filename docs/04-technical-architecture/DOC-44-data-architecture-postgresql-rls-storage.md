@@ -216,7 +216,7 @@ Every application table created in an exposed schema must:
 3. receive only the grants/policies required by an approved access path;
 4. be covered by allow/deny database tests.
 
-The baseline is **deny by default** (ADR-010). The first migration revokes the default privileges of `anon`, `authenticated` and `service_role` on new `public` tables, sequences and functions, so every grant is explicit. Default privileges only cover objects created by `postgres`, so the database tests also check the real grants and RLS of every table. The hosted project keeps "Automatically expose new tables" off.
+The baseline is **deny by default** (ADR-010). The first migration revokes the default privileges of `anon`, `authenticated` and `service_role` on new `public` tables, sequences and functions, so every grant is explicit; it also revokes the built-in `PUBLIC` execute on new functions. Default privileges only cover objects created by `postgres`, so the database tests also check the real grants and RLS of every table. The hosted project keeps "Automatically expose new tables" off.
 
 For most runtime domain tables:
 
@@ -1725,7 +1725,7 @@ The baseline does not require an ORM simply to access PostgreSQL through Supabas
 
 ## 81. Database extensions
 
-Keep extensions minimal. The baseline installs `pg_stat_statements` (query observability, DOC-49) and `index_advisor` (index recommendations for §94 plan checks) in schema `extensions` (ADR-010).
+Keep extensions minimal. The baseline installs `pg_stat_statements` (query observability, DOC-49) and `index_advisor` with its dependency `hypopg` (index recommendations for §94 plan checks) in schema `extensions` (ADR-010).
 
 Baseline UUID generation should use capabilities already available in the Supabase PostgreSQL environment (for example `gen_random_uuid()`).
 
@@ -2162,7 +2162,7 @@ DOC-44 deliberately leaves downstream:
 - exact Supabase CLI version — resolved by ADR-010 (exact devDependency);
 - generated-type command — resolved by ADR-010 (`pnpm db:types`);
 - migration naming automation — resolved by ADR-010 (`supabase migration new <intent>`);
-- CI DB reset/test workflow — #91 (`supabase db lint` and `supabase test db` in `quality / standard`).
+- CI DB reset/test workflow — #91 (`supabase db lint --schema public` and `supabase test db` in `quality / standard`; the lint is scoped to our schemas because extension code such as `index_advisor` carries its own warnings).
 
 ---
 

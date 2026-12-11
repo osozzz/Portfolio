@@ -22,13 +22,13 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 92,
-    "total_hashed_bytes": 1638943
+    "total_hashed_bytes": 1639753
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 5525,
-      "sha256": "2fa95435d528f186da977642948579b33c45793129d52fd40c1cbb5b6835163e"
+      "bytes": 5867,
+      "sha256": "f32eb2c7ede7c9cbc62b9767ee0e4c4335cf7f19d84a26ea7f10c44febdbead3"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
@@ -1173,8 +1173,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-44-data-architecture-postgresql-rls-storage.md",
-      "bytes": 80371,
-      "sha256": "fd9023c7a7a0cf4ec762479a1361f0a4d1ddfb8845fce11b2f829b2ba8aceef9",
+      "bytes": 80587,
+      "sha256": "589b1393e269333f6d9ff36e1f67b32c6047b9cbe02836df104d676934415e80",
       "record_id": "DOC-44",
       "record_type": "document",
       "title": "Data Architecture, PostgreSQL, RLS & Storage",
@@ -2065,8 +2065,8 @@
     },
     {
       "path": "docs/decisions/ADR-010-postgres-baseline.md",
-      "bytes": 6440,
-      "sha256": "4619a114f5ec7c25b29fd4b8636fdf827421254459ba6579f3817069b0213c24",
+      "bytes": 6692,
+      "sha256": "64c67426a70d229e74598c06540a94e4e6ae7a2ed524ff6c7639d0b068613534",
       "record_id": "ADR-010",
       "record_type": "adr",
       "title": "Postgres Baseline",
