@@ -90,13 +90,29 @@ The site runs at `http://localhost:4321`. The bootstrap needs no environment var
 | `pnpm docs:validate` | Checks docs front matter, IDs, references, fences, secret values and `MANIFEST.json` |
 | `pnpm docs:manifest` | Regenerates `MANIFEST.json` after a docs change |
 | `pnpm db:start` / `pnpm db:stop` | Start or stop the local Supabase stack (Docker; Postgres 17, ADR-010) |
-| `pnpm db:reset` | Recreate the local database from `supabase/migrations/` |
+| `pnpm db:start:ci` | Start only Postgres, as CI does (faster; no Studio, Auth or API) |
+| `pnpm db:reset` | Recreate the local database from `supabase/migrations/` and `supabase/seed.sql` |
 | `pnpm test:db` | pgTAP database tests (`supabase/tests/`) |
-| `pnpm db:types` | Regenerate `src/lib/server/db/database.types.ts` from the local schema (needs the local stack running; the folder arrives with the first table in #91) |
+| `pnpm db:lint` | `plpgsql_check` over the `public` schema; fails on any warning |
+| `pnpm db:types` | Regenerate `src/lib/server/db/database.types.ts` from the local schema (needs the local stack running; the folder arrives with the first application table) |
 | `pnpm verify:fast` | Everything the `quality / fast` CI check runs |
 | `pnpm verify:standard` | FAST plus build, budgets, smoke and accessibility (`quality / standard`) |
 
 `lint` and `format` cover `src/`, `tests/`, `scripts/`, `.github/` and the root config files. When a new code folder appears (for example `supabase/`), add it to both scripts in `package.json`.
+
+### Local database
+
+The local database runs in Docker, so Docker Desktop must be open. It never needs production credentials or production data.
+
+```bash
+pnpm db:start     # first run downloads the Supabase images
+pnpm db:reset     # migrations + synthetic seed
+pnpm test:db
+pnpm db:lint
+pnpm db:stop
+```
+
+V0 has no application tables, so `supabase/seed.sql` seeds nothing yet; DOC-44 §82 says what each feature may add.
 
 The server/client boundary (DOC-42 §13) is enforced twice. ESLint rejects client imports of `src/lib/server` and `src/lib/*/server`, and the build fails if any of that code reaches the browser bundle.
 

@@ -4,7 +4,14 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
+
+-- V0 no tiene tablas de la aplicación: después del reset y del seed, public no tiene objetos.
+select is_empty(
+  $$ select 1 from pg_class c where c.relnamespace = 'public'::regnamespace
+       and c.relkind in ('r', 'p', 'v', 'm', 'f', 'S') $$,
+  'public has no objects after reset + seed'
+);
 
 -- Objetos de public que el navegador podría alcanzar sin control. La lista de excepciones está
 -- vacía en V0. Tablas: sin RLS, o con cualquier permiso (incluso por columna) para anon/authenticated.
