@@ -2,7 +2,14 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { checkVersions, ensureEnvLocal, stackRunning } from "../../scripts/setup.ts";
+import {
+  checkVersions,
+  commandFor,
+  dockerReady,
+  ensureEnvLocal,
+  pnpmVersionFrom,
+  stackAction,
+} from "../../scripts/setup.ts";
 
 const expected = { nodeMajor: "26", pnpm: "12.23.0" };
 
@@ -42,18 +49,58 @@ describe("ensureEnvLocal", () => {
   });
 });
 
-describe("stackRunning", () => {
-  it("is false when status fails", () => {
-    expect(stackRunning(1, "")).toBe(false);
+describe("stackAction", () => {
+  it("starts the stack when status fails", () => {
+    expect(stackAction(1, "")).toBe("start");
   });
 
-  it("is false when only some services run (db:start:ci or a half-failed start)", () => {
-    expect(stackRunning(0, "DB URL: ...\nStopped services: [supabase_auth_portfolio]")).toBe(false);
-  });
-
-  it("is true when the full stack runs", () => {
-    expect(stackRunning(0, "supabase local development setup is running.\nAPI URL: ...")).toBe(
-      true,
+  it("restarts a half-running stack (db:start:ci or a half-failed start)", () => {
+    expect(stackAction(0, "DB URL: ...\nStopped services: [supabase_auth_portfolio]")).toBe(
+      "restart",
     );
+  });
+
+  it("keeps a fully running stack", () => {
+    expect(stackAction(0, "supabase local development setup is running.\nAPI URL: ...")).toBe(
+      "keep",
+    );
+  });
+});
+
+describe("dockerReady", () => {
+  it("is true only when docker info exits 0", () => {
+    expect(dockerReady({ status: 0 })).toBe(true);
+    expect(dockerReady({ status: 1 })).toBe(false);
+  });
+
+  it("is false when docker info times out (status null)", () => {
+    expect(dockerReady({ status: null })).toBe(false);
+  });
+});
+
+describe("pnpmVersionFrom", () => {
+  it("reads the pnpm that is running the script", () => {
+    expect(pnpmVersionFrom("pnpm/12.23.0 npm/? node/v26.13.1 win32 x64")).toBe("12.23.0");
+  });
+
+  it("is undefined outside pnpm", () => {
+    expect(pnpmVersionFrom(undefined)).toBeUndefined();
+    expect(pnpmVersionFrom("npm/11.0.0 node/v26.13.1")).toBeUndefined();
+  });
+});
+
+describe("commandFor", () => {
+  it("passes args separately outside Windows", () => {
+    expect(commandFor("linux", "pnpm", ["install", "--frozen-lockfile"])).toEqual([
+      "pnpm",
+      ["install", "--frozen-lockfile"],
+    ]);
+  });
+
+  it("joins one command line for the Windows shell (no args array, no DEP0190)", () => {
+    expect(commandFor("win32", "pnpm", ["install", "--frozen-lockfile"])).toEqual([
+      "pnpm install --frozen-lockfile",
+      [],
+    ]);
   });
 });

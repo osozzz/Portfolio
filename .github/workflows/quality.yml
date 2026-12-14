@@ -118,5 +118,9 @@ jobs:
             echo
             echo "| Stage | Status |"
             echo "|---|---|"
-            echo "| Postgres 17 reset (migrations + seed), pgTAP, plpgsql lint of public | ${{ job.status }} |"
+            if [ "${{ needs.fast.result }}" = "success" ]; then
+              echo "| Postgres 17 reset (migrations + seed), pgTAP, plpgsql lint of public | ${{ job.status }} |"
+            else
+              echo "| Postgres 17 reset (migrations + seed), pgTAP, plpgsql lint of public | NOT RUN — quality / fast failed |"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

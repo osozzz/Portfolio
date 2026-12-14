@@ -60,6 +60,7 @@ The GitHub Wiki is intentionally a lighter navigation/help layer with summaries,
 Requirements:
 
 - Node 26, as pinned in `.nvmrc`. We use [fnm](https://github.com/Schniz/fnm) with `--use-on-cd`, which switches to that version when you enter the folder.
+  The project scripts are TypeScript files that Node runs directly, which needs Node 22.18 or later; on an older Node, `pnpm setup` fails before it can print the version check.
 - pnpm 12.23.0, as pinned in `packageManager` in `package.json`.
 
 Getting started (Docker Desktop must be open):
@@ -114,6 +115,8 @@ pnpm db:stop
 ```
 
 V0 has no application tables, so `supabase/seed.sql` seeds nothing yet; DOC-44 §82 says what each feature may add.
+
+The local stack is shared by every clone and worktree on the machine (same `project_id` and ports). Run `pnpm db:stop` before switching to another worktree, and `pnpm setup` or `pnpm db:reset` after.
 
 The server/client boundary (DOC-42 §13) is enforced twice. ESLint rejects client imports of `src/lib/server` and `src/lib/*/server`, and the build fails if any of that code reaches the browser bundle.
 
