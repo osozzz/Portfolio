@@ -6,7 +6,7 @@ import { serverBoundary } from "./server-boundary.mjs";
 
 // Salida estática por defecto; el adaptador queda listo para rutas bajo demanda (ADR-004).
 export default defineConfig({
-  site: "https://alejosorno.dev",
+  site: "https://alejosorno.space",
   integrations: [react()],
   adapter: vercel(),
   vite: { plugins: [serverBoundary()] },

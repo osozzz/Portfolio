@@ -1,6 +1,6 @@
 # Alejandro Osorno — Portfolio
 
-Interactive personal portfolio for **alejosorno.dev**.
+Interactive personal portfolio for **alejosorno.space**.
 
 The site is designed as a responsive personal-computing environment: project-first, bilingual, accessible, performance-conscious, and intentionally more like software to explore than a conventional portfolio page.
 

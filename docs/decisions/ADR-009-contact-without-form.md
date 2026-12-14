@@ -30,7 +30,7 @@ The owner asked whether the lawyer would still be needed if Contact collected no
 ## Decision
 
 1. **Contact surface.** The Contact space shows the published address as visible text, a Copy button and a `mailto:` link. There is no form, no server endpoint and no stored message.
-2. **Address.** The published address belongs to the `alejosorno.dev` domain (for example `hello@alejosorno.dev`). The final local part is content, not a baseline value. It forwards to the owner's mailbox, so it can be rotated or redirected without changing the site. It is canonical content with a single source (DOC-36).
+2. **Address.** The published address belongs to the `alejosorno.space` domain (for example `hello@alejosorno.space`). The final local part is content, not a baseline value. It forwards to the owner's mailbox, so it can be rotated or redirected without changing the site. It is canonical content with a single source (DOC-36).
 3. **No email to visitors.** The site sends no email in V1.0 and never emails visitors in V1.x. There is no Resend or other transactional email provider for Contact; one comes back only through a new ADR. The root domain only receives mail.
    - The one sending path in V1.x is the admin's Supabase Auth recovery email from V1.2 (DOC-45 §57), which goes only to the owner. It uses a production SMTP provider on a dedicated sending subdomain with its own SPF and DKIM, chosen before V1.2 (DOC-48). The root domain keeps its non-sending records: an SPF ending in `-all` (DOC-48 §16) and DMARC `p=reject`.
 4. **Short privacy notice in V1.0.** `/[locale]/privacy` publishes a short notice in ES and EN. It states:
