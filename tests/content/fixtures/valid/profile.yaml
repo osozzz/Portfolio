@@ -1,0 +1,15 @@
+- id: ada-example
+  display_name: Ada Example
+  short_name: Ada
+  professional_headline:
+    en: Example engineer
+    es: Ingeniera de ejemplo
+  summary:
+    en: Fictional profile used only by the tests.
+    es: Perfil ficticio que solo usan las pruebas.
+  location_public:
+    en: Example City
+    es: Ciudad Ejemplo
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

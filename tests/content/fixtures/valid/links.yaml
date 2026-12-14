@@ -1,0 +1,16 @@
+- id: contact-email
+  kind: email
+  label: Email
+  url: mailto:hello@example.com
+  order: 10
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: github
+  kind: github
+  label: GitHub
+  url: https://github.com/example
+  order: 20
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

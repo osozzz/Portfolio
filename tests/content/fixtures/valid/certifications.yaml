@@ -1,0 +1,32 @@
+- id: cert-newer
+  name: Newer Cert
+  issuer: Example Issuer
+  issue_date: 2025-02
+  verification_url: https://example.com/verify/newer
+  description:
+    en: A newer certificate.
+    es: Un certificado más reciente.
+  skill_ids: [skill-python]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: cert-older
+  name: Older Cert
+  issuer: Example Issuer
+  issue_date: 2024-06
+  description:
+    en: An older certificate.
+    es: Un certificado más antiguo.
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: cert-undated
+  name: Undated Cert
+  issuer: Example Issuer
+  issue_date: null
+  description:
+    en: Waiting for its date.
+    es: Esperando su fecha.
+  publication_state: draft
+  visibility: public
+  privacy_class: PUBLIC
