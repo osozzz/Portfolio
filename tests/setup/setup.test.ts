@@ -52,6 +52,8 @@ describe("stackRunning", () => {
   });
 
   it("is true when the full stack runs", () => {
-    expect(stackRunning(0, "supabase local development setup is running.\nAPI URL: ...")).toBe(true);
+    expect(stackRunning(0, "supabase local development setup is running.\nAPI URL: ...")).toBe(
+      true,
+    );
   });
 });
