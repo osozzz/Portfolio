@@ -4,7 +4,8 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(16);
+select ok(false, 'demo: failing assertion for #91');
 
 -- V0 no tiene tablas de la aplicación: después del reset y del seed, public no tiene objetos.
 select is_empty(
