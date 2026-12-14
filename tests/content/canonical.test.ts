@@ -103,6 +103,20 @@ describe("checkIntegrity", () => {
       /cert-undated/,
     ],
     ["no contact email", (c) => c.links.splice(0, 1), /contact-email/],
+    [
+      "public record with a private privacy class",
+      (c) => {
+        c.languages[1]!.privacy_class = "PRIVATE_NEVER_EXPORT";
+      },
+      /lang-en/,
+    ],
+    [
+      "public profile with an internal privacy class",
+      (c) => {
+        c.profile.privacy_class = "INTERNAL_REFERENCE";
+      },
+      /ada-example/,
+    ],
   ];
 
   it.each(cases)("reports %s", (_name, mutate, pattern) => {

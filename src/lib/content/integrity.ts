@@ -2,8 +2,12 @@
 // un id roto solo aparece como undefined al consultar, así que la revisión es nuestra.
 import type { Canonical } from "./schema.ts";
 
-type Axes = { id: string; publication_state: string; visibility: string };
-const isPublic = (r: Axes) => r.publication_state === "published" && r.visibility === "public";
+type Axes = { id: string; publication_state: string; visibility: string; privacy_class: string };
+// Las clases que pueden salir al sitio (DOC-36 §23). PUBLIC_REDACTED ya trae el texto redactado.
+const exportable = new Set(["PUBLIC", "PUBLIC_REDACTED"]);
+const wantsPublic = (r: Axes) => r.publication_state === "published" && r.visibility === "public";
+// Público = los tres ejes de acuerdo; ninguno basta solo.
+export const isPublic = (r: Axes) => wantsPublic(r) && exportable.has(r.privacy_class);
 
 // Compara fechas de distinta precisión por el prefijo común: "2025" y "2025-06" no se contradicen.
 function before(a: string, b: string): boolean {
@@ -23,6 +27,13 @@ export function checkIntegrity(c: Canonical): string[] {
     skills: c.skills,
     projects: c.projects,
   };
+
+  // Un registro publicado y público con una clase privada es un error de edición, no algo que se
+  // esconda en silencio.
+  for (const r of [c.profile, ...Object.values(collections).flat()]) {
+    if (wantsPublic(r) && !exportable.has(r.privacy_class))
+      errors.push(`${r.id}: está publicado y público pero su privacy_class es ${r.privacy_class}.`);
+  }
 
   for (const [name, records] of Object.entries(collections)) {
     const seen = new Set<string>();

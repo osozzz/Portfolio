@@ -1,12 +1,10 @@
 // Consultas puras sobre el contenido canónico (DOC-36 §39, §52): solo lo publicado y público, en un
 // idioma, con un orden fijo que nunca depende del orden del archivo.
+import { isPublic } from "./integrity.ts";
 import type { Canonical } from "./schema.ts";
 
 export type Locale = "en" | "es";
 type Localized = { en: string; es: string };
-type Axes = { id: string; publication_state: string; visibility: string };
-
-const isPublic = (r: Axes) => r.publication_state === "published" && r.visibility === "public";
 const pick = (l: Localized, locale: Locale) => l[locale];
 const pickOrNull = (l: Localized | null | undefined, locale: Locale) => (l ? l[locale] : null);
 // Más reciente primero; empate, por id.

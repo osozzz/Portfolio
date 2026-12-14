@@ -38,6 +38,12 @@ describe("content selectors", () => {
     expect(selectExperience(c, "en").map((e) => e.id)).toEqual(["exp-current"]);
   });
 
+  it("excludes records whose privacy class is not public", () => {
+    const c = fresh();
+    c.skills[0]!.privacy_class = "INTERNAL_REFERENCE";
+    expect(selectSkills(c).map((s) => s.name)).toEqual(["Flutter"]);
+  });
+
   it("breaks date ties by id", () => {
     const c = fresh();
     c.certifications[0]!.issue_date = "2024-06";
