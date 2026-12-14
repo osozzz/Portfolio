@@ -69,13 +69,13 @@ pnpm setup
 pnpm dev
 ```
 
-`pnpm setup` checks the Node and pnpm versions, installs with `--frozen-lockfile`, installs Playwright Chromium, creates `.env.local` from `.env.example` when it is missing, starts the local Supabase stack if it is not running and resets the database with the synthetic seed. Running it again changes nothing.
+`pnpm setup` checks the Node and pnpm versions, installs with `--frozen-lockfile`, installs Playwright Chromium, creates `.env.local` from `.env.example` when it is missing, starts the local Supabase stack if it is not running and resets the database with the synthetic seed. Running it again gives the same result, but it recreates the local database, so rows you added locally are lost.
 
 The site runs at `http://localhost:4321`. The bootstrap needs no environment variables; `.env.example` lists the ones each integration adds.
 
 | Script | What it does |
 |---|---|
-| `pnpm setup` | One-step local setup (see above); safe to re-run |
+| `pnpm setup` | One-step local setup (see above); re-running it resets the local database |
 | `pnpm dev` | Development server with hot reload |
 | `pnpm build` | Builds the static site and the Vercel output |
 | `pnpm start` | Serves the output of `build` locally |

@@ -29,6 +29,12 @@ export function ensureEnvLocal(root: string): "created" | "kept" {
   return "created";
 }
 
+// supabase status sale con 0 aunque solo corra Postgres (db:start:ci o un start que falló a medias);
+// en ese caso lista los servicios detenidos.
+export function stackRunning(status: number, output: string): boolean {
+  return status === 0 && !output.includes("Stopped services");
+}
+
 // En Windows pnpm y docker son .cmd/.exe que necesitan la shell para resolverse.
 function run(command: string, args: string[], quiet = false): number {
   const result = spawnSync(command, args, {
@@ -69,6 +75,19 @@ function main(): void {
     process.exit(1);
   }
 
+  // Antes de instalar, para no esperar la descarga de Chromium y enterarse al final.
+  const docker = spawnSync("docker", ["info"], {
+    stdio: "ignore",
+    shell: process.platform === "win32",
+    timeout: 30_000,
+  });
+  if (docker.status !== 0) {
+    console.error(
+      "\nDocker no está corriendo o no está instalado. Abre Docker Desktop y vuelve a correr pnpm setup.",
+    );
+    process.exit(1);
+  }
+
   step("Instalando dependencias", "pnpm", ["install", "--frozen-lockfile"]);
   step("Instalando Chromium para Playwright", "pnpm", [
     "exec",
@@ -80,13 +99,15 @@ function main(): void {
     `\n→ .env.local: ${ensureEnvLocal(root) === "created" ? "creado desde .env.example" : "ya existe, no se toca"}`,
   );
 
-  if (run("docker", ["info"], true) !== 0) {
-    console.error("\nDocker no está corriendo. Abre Docker Desktop y vuelve a correr pnpm setup.");
-    process.exit(1);
-  }
-  if (run("pnpm", ["exec", "supabase", "status"], true) === 0) {
+  const status = spawnSync("pnpm", ["exec", "supabase", "status"], {
+    encoding: "utf8",
+    shell: process.platform === "win32",
+  });
+  if (stackRunning(status.status ?? 1, `${status.stdout}${status.stderr}`)) {
     console.log("\n→ Supabase local ya está corriendo");
   } else {
+    // supabase start no levanta los servicios que faltan en un stack a medias: hay que apagarlo antes.
+    if (status.status === 0) step("Apagando el stack a medias", "pnpm", ["db:stop"]);
     step("Arrancando Supabase local", "pnpm", ["db:start"]);
   }
   step("Recreando la base local con el seed sintético", "pnpm", ["db:reset"]);
