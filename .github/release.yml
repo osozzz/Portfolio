@@ -1,0 +1,15 @@
+# Notas de cada release agrupadas por etiqueta (CONTRIBUTING, sección Labels).
+changelog:
+  categories:
+    - title: Security
+      labels: ["type:security", "risk:security"]
+    - title: Features
+      labels: ["type:feature"]
+    - title: Fixes
+      labels: ["type:bug"]
+    - title: Documentation
+      labels: ["type:docs"]
+    - title: Dependencies
+      labels: ["dependencies"]
+    - title: Other changes
+      labels: ["*"]

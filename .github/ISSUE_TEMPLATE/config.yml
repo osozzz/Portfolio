@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/osozzz/Portfolio/security/advisories/new
+    about: Security issues go here, never in a public issue (see SECURITY.md).
   - name: Project documentation
     url: https://github.com/osozzz/Portfolio/tree/main/docs
     about: Review the canonical specifications before proposing implementation changes.
-  - name: Wiki / help
-    url: https://github.com/osozzz/Portfolio/wiki
-    about: Quickstarts, summaries, troubleshooting, useful links, and project navigation.
