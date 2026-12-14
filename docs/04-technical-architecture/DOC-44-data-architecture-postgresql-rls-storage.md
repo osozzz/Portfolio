@@ -168,7 +168,7 @@ Legacy `anon` / `service_role` JWT keys may still exist in older projects, but n
 A secret key is never placed in:
 
 - browser bundles;
-- `NEXT_PUBLIC_*` variables;
+- `PUBLIC_*` variables and `astro:env` client/public fields;
 - source control;
 - client logs;
 - rendered HTML;

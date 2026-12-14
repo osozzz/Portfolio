@@ -1579,7 +1579,7 @@ Production secrets are not injected into generic PR previews.
 
 ## 101. Public environment variable naming
 
-Only values intentionally safe for the browser receive `NEXT_PUBLIC_*` or equivalent client exposure.
+Only values intentionally safe for the browser receive `PUBLIC_*` or an `astro:env` `context: "client", access: "public"` field.
 
 A variable being “needed by frontend code” is not sufficient reason to expose a server secret; the architecture should route the operation through the server.
 

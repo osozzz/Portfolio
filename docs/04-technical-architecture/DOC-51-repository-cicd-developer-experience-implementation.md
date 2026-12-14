@@ -795,6 +795,8 @@ bundle/resource budget checks
 
 STANDARD is required for normal merges to `main`.
 
+In CI the database part runs as its own parallel job, `quality / database`: it starts only Postgres (`pnpm db:start:ci`), then runs `db:reset`, `test:db` and `db:lint` (`--fail-on warning`, because the CLI default `none` never fails). It is a required check like `quality / standard`, and it fails explicitly when FAST fails.
+
 ---
 
 ## 33. `verify:deep`
