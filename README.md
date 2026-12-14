@@ -62,19 +62,20 @@ Requirements:
 - Node 26, as pinned in `.nvmrc`. We use [fnm](https://github.com/Schniz/fnm) with `--use-on-cd`, which switches to that version when you enter the folder.
 - pnpm 12.23.0, as pinned in `packageManager` in `package.json`.
 
-Getting started:
+Getting started (Docker Desktop must be open):
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-cp .env.example .env.local
+pnpm setup
 pnpm dev
 ```
+
+`pnpm setup` checks the Node and pnpm versions, installs with `--frozen-lockfile`, installs Playwright Chromium, creates `.env.local` from `.env.example` when it is missing, starts the local Supabase stack if it is not running and resets the database with the synthetic seed. Running it again changes nothing.
 
 The site runs at `http://localhost:4321`. The bootstrap needs no environment variables; `.env.example` lists the ones each integration adds.
 
 | Script | What it does |
 |---|---|
+| `pnpm setup` | One-step local setup (see above); safe to re-run |
 | `pnpm dev` | Development server with hot reload |
 | `pnpm build` | Builds the static site and the Vercel output |
 | `pnpm start` | Serves the output of `build` locally |
