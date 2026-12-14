@@ -4,7 +4,17 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
+
+-- V0 no tiene objetos de la aplicación: después del reset y del seed, public no tiene
+-- relaciones (tablas, vistas, secuencias) ni funciones. Las extensiones viven en extensions.
+select is_empty(
+  $$ select 1 from pg_class c where c.relnamespace = 'public'::regnamespace
+       and c.relkind in ('r', 'p', 'v', 'm', 'f', 'S')
+     union all
+     select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace $$,
+  'public has no relations or functions after reset + seed'
+);
 
 -- Objetos de public que el navegador podría alcanzar sin control. La lista de excepciones está
 -- vacía en V0. Tablas: sin RLS, o con cualquier permiso (incluso por columna) para anon/authenticated.

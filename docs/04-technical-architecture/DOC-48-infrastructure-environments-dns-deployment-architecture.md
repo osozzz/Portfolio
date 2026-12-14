@@ -686,14 +686,14 @@ Variables are classified by both secrecy and environment.
 Safe for the browser only when intentionally prefixed/exposed:
 
 ```text
-NEXT_PUBLIC_SITE_ORIGIN
-NEXT_PUBLIC_SUPABASE_URL
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-NEXT_PUBLIC_TURNSTILE_SITE_KEY
-NEXT_PUBLIC_ANALYTICS_ID   (if applicable)
+PUBLIC_SITE_ORIGIN
+PUBLIC_SUPABASE_URL
+PUBLIC_SUPABASE_PUBLISHABLE_KEY
+PUBLIC_TURNSTILE_SITE_KEY
+PUBLIC_ANALYTICS_ID   (if applicable)
 ```
 
-The existence of `NEXT_PUBLIC_` is a security review event: anything with that prefix is treated as public.
+The existence of `PUBLIC_` (or an `astro:env` client/public field) is a security review event: Astro ships those values to the browser, so anything with that prefix is treated as public.
 
 ## 23.2 Server secrets
 
@@ -2346,7 +2346,7 @@ The following decisions are proposed by DOC-48.
 | INF-032 | One production Supabase project owns runtime data; features do not each get their own project. |
 | INF-033 | Production visitor data is never copied into normal preview seed data. |
 | INF-034 | Environment variables are classified as public, server-secret or build-only. |
-| INF-035 | `NEXT_PUBLIC_*` is treated as intentionally public and receives explicit review. |
+| INF-035 | `PUBLIC_*` and `astro:env` client/public fields are treated as intentionally public and receive explicit review. |
 | INF-036 | Environment-variable names/purpose/consumers are documented without recording values. |
 | INF-037 | Production secrets live in managed secret stores, never Git/Markdown. |
 | INF-038 | Preview and Production use separate credentials where providers permit it. |

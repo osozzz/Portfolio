@@ -1,0 +1,6 @@
+-- Seed sintético solo para local y CI (DOC-44 §82). Corre después de las migraciones en cada db reset.
+-- V0 no tiene tablas de la aplicación, así que no siembra nada. Cada feature agrega aquí sus filas de
+-- ensayo cuando llegue: ejemplos del Guestbook (pendiente, aprobado, oculto), modelos del Sketch Wall,
+-- reportes, sesiones y puntajes del Arcade, y registros de auditoría.
+-- Nunca va aquí: datos de producción, hashes de abuso reales, credenciales ni datos de clientes.
+-- Los usuarios de Auth del admin se crean por entorno; nunca se versionan.

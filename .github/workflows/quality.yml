@@ -78,8 +78,49 @@ jobs:
               echo "| Production build, route budgets, Chromium smoke, axe | NOT RUN — quality / fast failed |"
             fi
             echo "| Component tests | NOT RUN — Storybook not set up yet (#90) |"
-            echo "| Database reset + pgTAP | NOT RUN — local database not set up yet (#91) |"
+            echo "| Database reset, pgTAP and lint | Runs in quality / database |"
             echo "| Canonical content validation beyond astro sync | NOT RUN — content model not loaded yet (#92) |"
             echo "| RenderCV build checks | NOT RUN — CV pipeline not set up yet (#93) |"
             echo "| Firefox/WebKit, visual regression, Lighthouse | NOT RUN — DEEP tier (DOC-51 §33) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  database:
+    needs: fast
+    # Igual que standard: falla de forma explícita si fast falla, porque un check omitido cuenta como aprobado.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require quality / fast
+        if: needs.fast.result != 'success'
+        run: |
+          echo "quality / fast did not pass (${{ needs.fast.result }}); the database stage needs it."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Solo Postgres: las pruebas, el reset y el lint no usan Auth, la API ni Studio.
+      - run: pnpm db:start:ci
+      - run: pnpm db:reset
+      - run: pnpm test:db
+      - run: pnpm db:lint
+      - name: Stage report
+        if: always()
+        run: |
+          {
+            echo "## quality / database"
+            echo
+            echo "| Stage | Status |"
+            echo "|---|---|"
+            if [ "${{ needs.fast.result }}" = "success" ]; then
+              echo "| Postgres 17 reset (migrations + seed), pgTAP, plpgsql lint of public | ${{ job.status }} |"
+            else
+              echo "| Postgres 17 reset (migrations + seed), pgTAP, plpgsql lint of public | NOT RUN — quality / fast failed |"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,7 @@
     "node": "26.x"
   },
   "scripts": {
+    "setup": "node scripts/setup.ts",
     "dev": "astro dev",
     "build": "astro build",
     "start": "astro preview",
@@ -24,8 +25,10 @@
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
     "verify:standard": "pnpm verify:fast && pnpm build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y",
     "db:start": "supabase start",
+    "db:start:ci": "supabase start -x logflare,vector,kong,gotrue,mailpit,realtime,postgrest,storage-api,imgproxy,edge-runtime,postgres-meta,studio,supavisor",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
+    "db:lint": "supabase db lint --schema public --fail-on warning",
     "db:types": "supabase gen types typescript --local > src/lib/server/db/database.types.ts",
     "test:db": "supabase test db"
   },

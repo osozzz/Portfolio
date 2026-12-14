@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Local database setup: an empty synthetic seed, `pnpm setup` for one-step local setup, and the required `quality / database` check (reset, pgTAP and lint of `public`) (#91).
 - Astro app with React islands, strict TypeScript, ESLint, Prettier, Vitest and a server/client import boundary enforced by lint and the Vite build (#117).
 - Contact without a form: a forwarded domain address with copy and `mailto:` actions (ADR-009, #118).
 - Audio license register validated at build time, and four CC0 music tracks in Opus/WebM and AAC (#120, #121).

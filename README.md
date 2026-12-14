@@ -60,21 +60,23 @@ The GitHub Wiki is intentionally a lighter navigation/help layer with summaries,
 Requirements:
 
 - Node 26, as pinned in `.nvmrc`. We use [fnm](https://github.com/Schniz/fnm) with `--use-on-cd`, which switches to that version when you enter the folder.
+  The project scripts are TypeScript files that Node runs directly, which needs Node 22.18 or later; on an older Node, `pnpm setup` fails before it can print the version check.
 - pnpm 12.23.0, as pinned in `packageManager` in `package.json`.
 
-Getting started:
+Getting started (Docker Desktop must be open):
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-cp .env.example .env.local
+pnpm setup
 pnpm dev
 ```
+
+`pnpm setup` checks the Node and pnpm versions, installs with `--frozen-lockfile`, installs Playwright Chromium, creates `.env.local` from `.env.example` when it is missing, starts the local Supabase stack if it is not running and resets the database with the synthetic seed. Running it again gives the same result, but it recreates the local database, so rows you added locally are lost.
 
 The site runs at `http://localhost:4321`. The bootstrap needs no environment variables; `.env.example` lists the ones each integration adds.
 
 | Script | What it does |
 |---|---|
+| `pnpm setup` | One-step local setup (see above); re-running it resets the local database |
 | `pnpm dev` | Development server with hot reload |
 | `pnpm build` | Builds the static site and the Vercel output |
 | `pnpm start` | Serves the output of `build` locally |
@@ -90,13 +92,31 @@ The site runs at `http://localhost:4321`. The bootstrap needs no environment var
 | `pnpm docs:validate` | Checks docs front matter, IDs, references, fences, secret values and `MANIFEST.json` |
 | `pnpm docs:manifest` | Regenerates `MANIFEST.json` after a docs change |
 | `pnpm db:start` / `pnpm db:stop` | Start or stop the local Supabase stack (Docker; Postgres 17, ADR-010) |
-| `pnpm db:reset` | Recreate the local database from `supabase/migrations/` |
+| `pnpm db:start:ci` | Start only Postgres, as CI does (faster; no Studio, Auth or API) |
+| `pnpm db:reset` | Recreate the local database from `supabase/migrations/` and `supabase/seed.sql` |
 | `pnpm test:db` | pgTAP database tests (`supabase/tests/`) |
-| `pnpm db:types` | Regenerate `src/lib/server/db/database.types.ts` from the local schema (needs the local stack running; the folder arrives with the first table in #91) |
+| `pnpm db:lint` | `plpgsql_check` over the `public` schema; fails on any warning |
+| `pnpm db:types` | Regenerate `src/lib/server/db/database.types.ts` from the local schema (needs the local stack running; the folder arrives with the first application table) |
 | `pnpm verify:fast` | Everything the `quality / fast` CI check runs |
 | `pnpm verify:standard` | FAST plus build, budgets, smoke and accessibility (`quality / standard`) |
 
 `lint` and `format` cover `src/`, `tests/`, `scripts/`, `.github/` and the root config files. When a new code folder appears (for example `supabase/`), add it to both scripts in `package.json`.
+
+### Local database
+
+The local database runs in Docker, so Docker Desktop must be open. It never needs production credentials or production data.
+
+```bash
+pnpm db:start     # first run downloads the Supabase images
+pnpm db:reset     # migrations + synthetic seed
+pnpm test:db
+pnpm db:lint
+pnpm db:stop
+```
+
+V0 has no application tables, so `supabase/seed.sql` seeds nothing yet; DOC-44 §82 says what each feature may add.
+
+The local stack is shared by every clone and worktree on the machine (same `project_id` and ports). Run `pnpm db:stop` before switching to another worktree, and `pnpm setup` or `pnpm db:reset` after.
 
 The server/client boundary (DOC-42 §13) is enforced twice. ESLint rejects client imports of `src/lib/server` and `src/lib/*/server`, and the build fails if any of that code reaches the browser bundle.
 
