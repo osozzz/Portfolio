@@ -45,3 +45,8 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
+    groups:
+      # init y analyze de CodeQL deben subir juntas: con versiones distintas el job falla.
+      codeql:
+        patterns:
+          - "github/codeql-action*"

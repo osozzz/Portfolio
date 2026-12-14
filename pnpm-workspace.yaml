@@ -1,4 +1,9 @@
 # GHSA-9wv6-86v2-598j: @vercel/routing-utils fija path-to-regexp 6.1.0; 6.3.0 es el parche de la misma línea.
 # Quitar cuando @astrojs/vercel traiga una versión corregida.
+# tar: @mapbox/node-pre-gyp 2.0.3 (vía @vercel/nft) pide ^7 y todas las 7.x tienen avisos altos;
+# 8.0.2 es el primer parche. Quitar cuando node-pre-gyp acepte tar 8.
+# css-what: svgo 4.1.0 → css-select 6 fija css-what 7; 8.1.0 corrige los avisos medios.
 overrides:
   path-to-regexp@6.1.0: 6.3.0
+  tar: 8.1.8
+  css-what: 8.1.0
