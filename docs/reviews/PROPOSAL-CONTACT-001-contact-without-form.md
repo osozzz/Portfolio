@@ -30,7 +30,7 @@ The owner asked whether the lawyer would still be needed if Contact collected no
 |---|---|
 | 2026-11-19 | Option B. Contact uses a visible email address and a `mailto:` link instead of a form. V1.0 ships a short privacy notice. The lawyer review is optional until V1.2. |
 | 2026-11-25 | Contact shows the address, a Copy button and a `mailto:` link. |
-| 2026-11-25 | The published address belongs to the `alejosorno.dev` domain and forwards to the owner's mailbox. |
+| 2026-11-25 | The published address belongs to the `alejosorno.space` domain and forwards to the owner's mailbox. |
 | 2026-11-25 | The change is formalized as ADR-009 plus an amendment and a consistency review, like the reopening. |
 
 ## 3. Scope

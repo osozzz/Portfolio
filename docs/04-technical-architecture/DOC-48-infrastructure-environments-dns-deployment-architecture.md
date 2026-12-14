@@ -44,7 +44,7 @@ approved_at: 2026-11-25
 # DOC-48 — Infrastructure, Environments, DNS & Deployment Architecture
 
 > **Status:** APPROVED.  
-> **Role:** Define where the portfolio runs, how environments are isolated, how `alejosorno.dev` reaches the application, how production is deployed and recovered, how secrets/configuration cross environment boundaries, and which infrastructure responsibilities are intentionally delegated to managed providers.
+> **Role:** Define where the portfolio runs, how environments are isolated, how `alejosorno.space` reaches the application, how production is deployed and recovered, how secrets/configuration cross environment boundaries, and which infrastructure responsibilities are intentionally delegated to managed providers.
 
 ---
 
@@ -134,7 +134,7 @@ Secrets                          → provider secret stores, never Git
                                  ▼
                        Authoritative DNS
                                  │
-                        alejosorno.dev
+                        alejosorno.space
                                  │
                                  ▼
                        Vercel Global Edge
@@ -324,7 +324,7 @@ Introduce it only when one or more become true:
 If created:
 
 ```text
-staging.alejosorno.dev
+staging.alejosorno.space
 ```
 
 may be used as a stable alias, subject to:
@@ -345,14 +345,14 @@ Staging must never become a forgotten semi-production environment with stale cre
 The public canonical origin is:
 
 ```text
-https://alejosorno.dev
+https://alejosorno.space
 ```
 
 The canonical redirect origin is:
 
 ```text
-https://www.alejosorno.dev
-    → 308 → https://alejosorno.dev
+https://www.alejosorno.space
+    → 308 → https://alejosorno.space
 ```
 
 The apex domain is canonical for:
@@ -367,10 +367,10 @@ The apex domain is canonical for:
 Admin remains route-based:
 
 ```text
-https://alejosorno.dev/admin
+https://alejosorno.space/admin
 ```
 
-There is no `admin.alejosorno.dev` baseline because a subdomain adds certificate/DNS/cookie complexity without creating a security boundary.
+There is no `admin.alejosorno.space` baseline because a subdomain adds certificate/DNS/cookie complexity without creating a security boundary.
 
 ---
 
@@ -419,15 +419,15 @@ Exact values must be obtained from the active provider during setup; documentati
 Conceptual zone:
 
 ```text
-alejosorno.dev.            A/ALIAS → Vercel-required apex target
-www.alejosorno.dev.        CNAME   → Vercel-required target
+alejosorno.space.            A/ALIAS → Vercel-required apex target
+www.alejosorno.space.        CNAME   → Vercel-required target
 
 ## Email (ADR-009)
-alejosorno.dev.            MX        → email-forwarding provider
-alejosorno.dev.            TXT       → SPF ending in -all; only the forwarder include if required (receive-only root)
-_dmarc.alejosorno.dev.     TXT       → DMARC p=reject
+alejosorno.space.            MX        → email-forwarding provider
+alejosorno.space.            TXT       → SPF ending in -all; only the forwarder include if required (receive-only root)
+_dmarc.alejosorno.space.     TXT       → DMARC p=reject
 <selector>._domainkey.mail CNAME/TXT → Auth SMTP provider DKIM (V1.2)
-mail.alejosorno.dev.       TXT       → SPF for the Auth SMTP provider (V1.2)
+mail.alejosorno.space.       TXT       → SPF for the Auth SMTP provider (V1.2)
 
 ## Optional provider verification
 <provider-specific>        TXT/CNAME → documented provider target
@@ -444,9 +444,9 @@ Rules:
 
 ---
 
-## 13. `.dev` and HTTPS
+## 13. HTTPS-only domain
 
-`alejosorno.dev` is a `.dev` domain and must be treated as HTTPS-only from inception.
+`alejosorno.space` must be treated as HTTPS-only from inception. Unlike `.dev`, the `.space` TLD is not on the browsers' HSTS preload list, so browsers do not force HTTPS on their own: the HTTP→HTTPS redirect at the edge and the HSTS header (§14.1, DOC-47) are what enforce it, and both are verified before launch.
 
 Production must never depend on "HTTP first, certificate later" testing.
 
@@ -514,8 +514,8 @@ Domain ownership is a Tier-0 asset. A compromised DNS account can defeat otherwi
 The root domain receives mail and never sends it; the site never emails visitors (ADR-009).
 
 ```text
-public identity, links, Contact address:  alejosorno.dev       (receives only; forwards to the owner)
-Auth recovery sending (V1.2):              mail.alejosorno.dev  (or another documented subdomain)
+public identity, links, Contact address:  alejosorno.space       (receives only; forwards to the owner)
+Auth recovery sending (V1.2):              mail.alejosorno.space  (or another documented subdomain)
 ```
 
 Root domain, before V1.0 production:
@@ -1264,7 +1264,7 @@ Use layered protection:
 - provider deployment URLs are never emitted as canonical URLs;
 - OG metadata uses configured environment origin deliberately.
 
-Production's canonical origin is always `https://alejosorno.dev`.
+Production's canonical origin is always `https://alejosorno.space`.
 
 ---
 
@@ -1536,7 +1536,7 @@ The first production launch follows an ordered runbook.
 
 ## Phase C — domain
 
-14. add `alejosorno.dev` to Vercel;
+14. add `alejosorno.space` to Vercel;
 15. configure DNS records;
 16. verify TLS;
 17. configure `www` redirect;
@@ -1616,7 +1616,7 @@ The repository should maintain a non-secret inventory similar to:
 
 ```yaml
 production:
-  domain: alejosorno.dev
+  domain: alejosorno.space
   app_host: vercel
   app_region: <chosen>
   database: supabase
@@ -2023,7 +2023,7 @@ All public absolute URLs derive from a single canonical site-origin configuratio
 Production:
 
 ```text
-SITE_ORIGIN=https://alejosorno.dev
+SITE_ORIGIN=https://alejosorno.space
 ```
 
 Preview uses its actual preview origin for internal runtime needs, but generated canonical SEO output must follow DOC-17 policy and must not accidentally promote preview URLs.
@@ -2054,7 +2054,7 @@ DOC-47's open-redirect/host-header threat controls apply.
 
 Production Auth cookies belong to the production origin.
 
-Do not deliberately widen cookie Domain to `.alejosorno.dev` unless required.
+Do not deliberately widen cookie Domain to `.alejosorno.space` unless required.
 
 Host-only cookies reduce accidental sharing with future subdomains such as staging or email-related hosts.
 
@@ -2069,9 +2069,9 @@ Every live subdomain should have an owner/purpose.
 Potential approved values:
 
 ```text
-www.alejosorno.dev       redirect only
-mail.alejosorno.dev      Auth recovery sending subdomain (V1.2)
-staging.alejosorno.dev   optional, non-production
+www.alejosorno.space       redirect only
+mail.alejosorno.space      Auth recovery sending subdomain (V1.2)
+staging.alejosorno.space   optional, non-production
 ```
 
 Avoid forgotten subdomains pointing at retired services because they create takeover/security risk.
@@ -2170,8 +2170,8 @@ Compare candidate data/compute pairings with representative Colombia + internati
 Verify:
 
 ```text
-https://alejosorno.dev
-https://www.alejosorno.dev → canonical redirect
+https://alejosorno.space
+https://www.alejosorno.space → canonical redirect
 certificate valid
 HTTP → HTTPS
 canonical URLs correct
@@ -2324,14 +2324,14 @@ The following decisions are proposed by DOC-48.
 | INF-010 | Supabase isolated preview branches are the preferred DB preview topology when available. |
 | INF-011 | If Branching is unavailable, CI/local isolation is mandatory and production cannot be used as Preview backend. |
 | INF-012 | Persistent Staging is optional and introduced only when stable integration/QA needs justify it. |
-| INF-013 | `https://alejosorno.dev` is the canonical production origin. |
-| INF-014 | `www.alejosorno.dev` permanently redirects to the apex canonical origin. |
+| INF-013 | `https://alejosorno.space` is the canonical production origin. |
+| INF-014 | `www.alejosorno.space` permanently redirects to the apex canonical origin. |
 | INF-015 | Admin remains `/admin`; no Admin subdomain baseline exists. |
 | INF-016 | Registrar and authoritative DNS are separate responsibilities. |
 | INF-017 | Cloudflare authoritative DNS in DNS-only mode is the preferred baseline; Vercel DNS is an acceptable simpler alternative. |
 | INF-018 | Cloudflare proxy/CDN is not placed in front of Vercel without a later ADR. |
 | INF-019 | DNS target values are resolved from current provider configuration, not frozen tutorial values. |
-| INF-020 | `.dev` production launch is HTTPS-only from inception. |
+| INF-020 | Production is HTTPS-only from inception: edge redirect plus the HSTS header, since `.space` is not a preloaded TLD. |
 | INF-021 | Vercel manages application TLS certificates; no manual certificate daemon is operated. |
 | INF-022 | HSTS is rolled out after HTTPS verification; preload is deferred unless deliberately approved. |
 | INF-023 | Registrar and DNS accounts require MFA, recovery and auto-renew controls. |
@@ -2442,7 +2442,7 @@ Development tooling or a contributor working on infrastructure must:
 5. create schema changes as migrations;
 6. preserve expand/contract compatibility;
 7. avoid adding Terraform, Redis, queues, proxies or multi-region infrastructure without an approved need;
-8. treat `alejosorno.dev` as canonical Production origin;
+8. treat `alejosorno.space` as canonical Production origin;
 9. keep Cloudflare proxy disabled under the baseline if Cloudflare DNS is selected;
 10. never change the final production region silently after it has been approved/provisioned;
 11. validate env configuration with typed schemas rather than scattering `process.env!` assertions;

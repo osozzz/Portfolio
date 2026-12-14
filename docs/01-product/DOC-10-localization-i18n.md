@@ -59,7 +59,7 @@ Baseline copy for the new surfaces (final wording may be refined in review):
 | contact.copy / contact.copied | Copy / Copied | Copiar / Copiado |
 | contact.copyFailed | Couldn't copy. The address is selected so you can copy it. | No pudimos copiar. La dirección quedó seleccionada para que la copies. |
 | contact.emailMe | Email me | Escríbeme |
-| contact.subject | Hello from alejosorno.dev | Hola desde alejosorno.dev |
+| contact.subject | Hello from alejosorno.space | Hola desde alejosorno.space |
 | ugc.ageDeclaration | I am 18 or older, or I have my legal representative's authorization. | Soy mayor de 18 años o cuento con la autorización de mi representante legal. |
 ## 3A. Root `/` locale negotiation
 
