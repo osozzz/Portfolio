@@ -22,13 +22,13 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 92,
-    "total_hashed_bytes": 1641311
+    "total_hashed_bytes": 1641653
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 5949,
-      "sha256": "c541c07136b77d4b8c72570a8d490c1b1f9a8c7367a82bf153908a27164ef06a"
+      "bytes": 6291,
+      "sha256": "c73e4e5b5c12107cb0a8570e7d59057d460d10ce0617183dfff1e000eacf3478"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
