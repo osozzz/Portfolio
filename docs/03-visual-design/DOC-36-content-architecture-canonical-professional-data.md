@@ -1050,7 +1050,8 @@ Implemented paths (#92):
 - Schemas and the loader live in `src/lib/content/schema.ts`; cross-collection integrity (§37–38), which Astro's `reference()` does not check at build time, lives in `src/lib/content/integrity.ts`.
 - `pnpm content:validate` runs `astro sync` and then `scripts/content/validate.ts` (schemas, integrity, and local credential files).
 - Pages read through `src/lib/server/content.ts` and the pure selectors in `src/lib/content/select.ts`. A selector returns only records that are published, public and in an exportable privacy class.
-- Credential badges and self-hosted documents live in `public/credentials/`. Issuer badges are the originals the issuer granted to the owner; the TOEFL score report is a redacted copy that keeps only name, date and scores.
+- Credential badges and self-hosted documents live in `public/credentials/`. Issuer badges are the originals the issuer granted to the owner; the TOEFL score report is a redacted copy that keeps the name, test date, test center, institution codes and scores, without photo, contact details, birth date or ID numbers. `pnpm content:validate` also fails when a file in `public/credentials/` is not used by a public certification.
+- The repository is public, so the privacy classes protect the site, not the source: `PRIVATE_NEVER_EXPORT` records are rejected in `content/`, and drafts, `INTERNAL_REFERENCE` records and editor notes are visible on GitHub.
 
 ---
 

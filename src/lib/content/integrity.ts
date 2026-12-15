@@ -31,7 +31,12 @@ export function checkIntegrity(c: Canonical): string[] {
   // Un registro publicado y público con una clase privada es un error de edición, no algo que se
   // esconda en silencio.
   for (const r of [c.profile, ...Object.values(collections).flat()]) {
-    if (wantsPublic(r) && !exportable.has(r.privacy_class))
+    // El repositorio es público: lo que nunca se debe exportar no puede vivir en content/.
+    if (r.privacy_class === "PRIVATE_NEVER_EXPORT")
+      errors.push(
+        `${r.id}: es PRIVATE_NEVER_EXPORT y el repositorio es público; ese dato no va en content/.`,
+      );
+    else if (wantsPublic(r) && !exportable.has(r.privacy_class))
       errors.push(`${r.id}: está publicado y público pero su privacy_class es ${r.privacy_class}.`);
   }
 
@@ -90,9 +95,23 @@ export function checkIntegrity(c: Canonical): string[] {
       errors.push(`${r.id}: end_date es anterior a start_date.`);
   }
   for (const e of c.experience) {
+    if (e.positions.length === 0) continue;
     const starts = e.positions.map((p) => p.start_date);
-    if (starts.some((s, i) => before(s, i === 0 ? e.start_date : starts[i - 1]!)))
-      errors.push(`${e.id}: los cargos deben ir en orden y empezar después de start_date.`);
+    const last = e.positions.at(-1)!;
+    if (starts[0] !== e.start_date)
+      errors.push(`${e.id}: el primer cargo tiene que empezar en start_date.`);
+    if (starts.some((s, i) => i > 0 && before(s, starts[i - 1]!)))
+      errors.push(`${e.id}: los cargos tienen que ir en orden.`);
+    if (e.end_date && starts.some((s) => before(e.end_date!, s)))
+      errors.push(`${e.id}: hay un cargo que empieza después de end_date.`);
+    if (last.role.en !== e.role.en || last.role.es !== e.role.es)
+      errors.push(`${e.id}: role tiene que ser el último cargo de positions.`);
+  }
+  for (const ed of c.education) {
+    if (!ed.expected_end_date) continue;
+    if (!ed.current) errors.push(`${ed.id}: expected_end_date solo aplica a un programa actual.`);
+    else if (before(ed.expected_end_date, ed.start_date))
+      errors.push(`${ed.id}: expected_end_date es anterior a start_date.`);
   }
 
   for (const cert of c.certifications) {
@@ -108,14 +127,27 @@ export function checkIntegrity(c: Canonical): string[] {
   return errors;
 }
 
-// Los archivos locales que nombran las certificaciones tienen que existir en public/.
-export function checkAssets(c: Canonical, exists: (path: string) => boolean): string[] {
-  return c.certifications.flatMap((cert) =>
-    [cert.badge_image, cert.verification_url]
-      .filter((p): p is string => typeof p === "string" && p.startsWith("/"))
+// Los archivos locales que nombran las certificaciones tienen que existir en public/, y todo archivo
+// servido desde public/credentials/ tiene que ser de una certificación pública (DOC-36 §53.5).
+export function checkAssets(
+  c: Canonical,
+  exists: (path: string) => boolean,
+  served: string[],
+): string[] {
+  const local = (cert: Canonical["certifications"][number]) =>
+    [cert.badge_image, cert.verification_url].filter(
+      (p): p is string => typeof p === "string" && p.startsWith("/"),
+    );
+  const missing = c.certifications.flatMap((cert) =>
+    local(cert)
       .filter((p) => !exists(p))
       .map((p) => `${cert.id}: ${p} no existe en public/.`),
   );
+  const used = new Set(c.certifications.filter(isPublic).flatMap(local));
+  const orphans = served
+    .filter((p) => !used.has(p))
+    .map((p) => `public${p}: ninguna certificación pública lo usa; se serviría igual.`);
+  return [...missing, ...orphans];
 }
 
 // Control del build: las páginas solo leen contenido íntegro, aunque un deploy se salte el CI.

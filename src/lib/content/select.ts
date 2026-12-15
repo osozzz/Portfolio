@@ -1,7 +1,7 @@
 // Consultas puras sobre el contenido canónico (DOC-36 §39, §52): solo lo publicado y público, en un
 // idioma, con un orden fijo que nunca depende del orden del archivo.
 import { isPublic } from "./integrity.ts";
-import type { Canonical } from "./schema.ts";
+import { languageSchema, type Canonical } from "./schema.ts";
 
 export type Locale = "en" | "es";
 type Localized = { en: string; es: string };
@@ -86,13 +86,8 @@ export function selectCertifications(c: Canonical, locale: Locale) {
     }));
 }
 
-const levelRank = [
-  "native",
-  "full-professional",
-  "professional-working",
-  "limited-working",
-  "elementary",
-];
+// Del más alto al más bajo, en el orden del enum del esquema.
+const levelRank = languageSchema.shape.level.options;
 
 export function selectLanguages(c: Canonical, locale: Locale) {
   return c.languages

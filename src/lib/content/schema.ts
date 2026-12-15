@@ -1,9 +1,7 @@
 // Esquemas del contenido profesional canónico (DOC-36 §6–15, §20–21). Los usan las colecciones de
-// Astro (src/content.config.ts) y el validador de Node (scripts/content/validate.ts).
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+// Astro (src/content.config.ts) y el cargador de Node (src/lib/server/canonical-file.ts). Sin APIs de
+// Node: se puede importar desde cualquier lado.
 import { z } from "astro/zod";
-import { parse } from "yaml";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Usa minúsculas, números y guiones.");
 const text = z.string().trim().min(1);
@@ -11,7 +9,12 @@ const text = z.string().trim().min(1);
 // Fechas canónicas con precisión honesta: YYYY, YYYY-MM o YYYY-MM-DD (DOC-36 §20). El YAML convierte
 // "2023" en número y algunos parsers convierten "2025-06-03" en Date; aquí todo vuelve a texto.
 const date = z
-  .union([z.string(), z.number().int(), z.date()])
+  .union([
+    z.string(),
+    z.number().int(),
+    // Una fecha YAML llega como Date a medianoche UTC; si trae hora, no es una fecha canónica.
+    z.date().refine((d) => d.toISOString().endsWith("T00:00:00.000Z"), "Una fecha no lleva hora."),
+  ])
   .transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v)))
   .pipe(
     z
@@ -22,7 +25,6 @@ const date = z
       ),
   );
 
-// Sin texto vacío en ningún idioma: falta una traducción = error, nunca se mezcla (DOC-36 §19).
 // Archivos de credenciales que sirve el sitio: solo dentro de public/credentials/.
 const credentialAsset = z
   .string()
@@ -31,6 +33,7 @@ const credentialAsset = z
     "Usa /credentials/<nombre>.<pdf|svg|png|webp>.",
   );
 
+// Sin texto vacío en ningún idioma: falta una traducción = error, nunca se mezcla (DOC-36 §19).
 export const localized = z.strictObject({ en: text, es: text });
 const ids = z.array(id).default([]);
 
@@ -225,21 +228,3 @@ type Schemas = typeof collectionSchemas;
 export type Canonical = { profile: z.output<Schemas["profile"]> } & {
   [K in Exclude<keyof Schemas, "profile">]: z.output<Schemas[K]>[];
 };
-
-// Lee content/canonical/*.yaml y valida cada archivo; el error nombra el archivo y el campo.
-export function loadCanonical(dir: string): Canonical {
-  const out: Record<string, unknown> = {};
-  for (const [name, schema] of Object.entries(collectionSchemas)) {
-    const file = `${name}.yaml`;
-    const result = z.array(schema).safeParse(parse(readFileSync(join(dir, file), "utf8")));
-    if (!result.success) {
-      const issues = result.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`);
-      throw new Error(`${file} no es válido:\n${issues.join("\n")}`);
-    }
-    out[name] = result.data;
-  }
-  const profiles = out.profile as unknown[];
-  if (profiles.length !== 1)
-    throw new Error(`profile.yaml debe tener un solo perfil y tiene ${profiles.length}.`);
-  return { ...out, profile: profiles[0] } as Canonical;
-}

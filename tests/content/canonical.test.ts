@@ -1,15 +1,20 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { assertCanonical, checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
-import { loadCanonical, type Canonical } from "../../src/lib/content/schema.ts";
+import type { Canonical } from "../../src/lib/content/schema.ts";
+import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 
 const valid = join(import.meta.dirname, "fixtures", "valid");
 
 // Copia los datos de ejemplo a una carpeta temporal y deja cambiar un archivo.
+const tempDirs: string[] = [];
+afterAll(() => tempDirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
+
 function withFile(name: string, edit: (text: string) => string): string {
   const dir = mkdtempSync(join(tmpdir(), "canonical-"));
+  tempDirs.push(dir);
   cpSync(valid, dir, { recursive: true });
   const path = join(dir, `${name}.yaml`);
   writeFileSync(path, edit(readFileSync(path, "utf8")));
@@ -106,9 +111,51 @@ describe("checkIntegrity", () => {
     [
       "public record with a private privacy class",
       (c) => {
-        c.languages[1]!.privacy_class = "PRIVATE_NEVER_EXPORT";
+        c.languages[1]!.privacy_class = "INTERNAL_REFERENCE";
       },
       /lang-en/,
+    ],
+    [
+      "record that must never be exported, even as a draft",
+      (c) => {
+        c.languages[1]!.privacy_class = "PRIVATE_NEVER_EXPORT";
+        c.languages[1]!.publication_state = "draft";
+      },
+      /lang-en: .*repositorio es público/,
+    ],
+    // M-5: cargos y fechas esperadas coherentes
+    [
+      "position after the end",
+      (c) => {
+        const e = c.experience[1]!;
+        e.positions = [
+          { role: e.role, start_date: "2023" },
+          { role: e.role, start_date: "2025" },
+        ];
+      },
+      /exp-past: .*end_date/,
+    ],
+    [
+      "role differs from the last position",
+      (c) => {
+        c.experience[0]!.role = { en: "Lead", es: "Líder" };
+      },
+      /exp-current: .*último cargo/,
+    ],
+    [
+      "expected end before start",
+      (c) => {
+        c.education[0]!.expected_end_date = "2021";
+      },
+      /edu-example: .*expected_end_date/,
+    ],
+    [
+      "expected end on a finished program",
+      (c) => {
+        c.education[0]!.current = false;
+        c.education[0]!.end_date = "2026";
+      },
+      /edu-example: .*expected_end_date/,
     ],
     [
       "public profile with an internal privacy class",
@@ -158,8 +205,49 @@ describe("credential assets", () => {
       badge_image: "/credentials/missing.svg",
       verification_url: "/credentials/here.pdf",
     };
-    const errors = checkAssets(c, (path) => path === "/credentials/here.pdf");
+    const errors = checkAssets(c, (path) => path === "/credentials/here.pdf", [
+      "/credentials/here.pdf",
+    ]);
     expect(errors).toEqual(["cert-newer: /credentials/missing.svg no existe en public/."]);
+  });
+
+  it("reports a served credential file that no public certification uses", () => {
+    const c = fresh();
+    c.certifications[2] = { ...c.certifications[2]!, badge_image: "/credentials/draft.svg" };
+    const errors = checkAssets(c, () => true, [
+      "/credentials/orphan.pdf",
+      "/credentials/draft.svg",
+    ]);
+    expect(errors).toEqual([
+      "public/credentials/orphan.pdf: ninguna certificación pública lo usa; se serviría igual.",
+      "public/credentials/draft.svg: ninguna certificación pública lo usa; se serviría igual.",
+    ]);
+  });
+
+  it.each([
+    "/credentials/../x.pdf",
+    "/credentials/X.pdf",
+    "/credentials/a.pdf.exe",
+    "/credentials//a.pdf",
+  ])("rejects the local path %s", (bad) => {
+    const dir = withFile("certifications", (t) =>
+      t.replace("verification_url: https://example.com/verify/newer", `verification_url: "${bad}"`),
+    );
+    expect(() => loadCanonical(dir)).toThrow(/certifications\.yaml/);
+  });
+
+  it("rejects a date that carries a time of day", () => {
+    const dir = withFile("experience", (t) =>
+      t.replace("  start_date: 2023\n", "  start_date: 2023-06-03T22:00:00-05:00\n"),
+    );
+    expect(() => loadCanonical(dir)).toThrow(/experience\.yaml/);
+  });
+
+  it("parses dates like Astro does: a full date stays the same calendar day", () => {
+    const dir = withFile("experience", (t) =>
+      t.replace("  start_date: 2023\n", "  start_date: 2023-6-3\n"),
+    );
+    expect(loadCanonical(dir).experience[1]?.start_date).toBe("2023-06-03");
   });
 });
 

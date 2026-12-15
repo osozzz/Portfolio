@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadCanonical } from "../../src/lib/content/schema.ts";
+import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 import {
   selectCertifications,
   selectEducation,

@@ -1,6 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it, vi } from "vitest";
-import { loadCanonical } from "../../src/lib/content/schema.ts";
+import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 import IndexPage from "../../src/pages/index.astro";
 
 // En Vitest getCollection llega vacío; la página lee los mismos YAML con el cargador validado.
