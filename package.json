@@ -44,6 +44,7 @@
     "@astrojs/react": "7.1.10",
     "@astrojs/vercel": "11.0.22",
     "astro": "7.5.0",
+    "nanostores": "1.5.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
