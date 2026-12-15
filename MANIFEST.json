@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1654079
+    "total_hashed_bytes": 1653888
   },
   "files": [
     {
@@ -2088,8 +2088,8 @@
     },
     {
       "path": "docs/STATUS.md",
-      "bytes": 3407,
-      "sha256": "e0bd6d857b6b5c4a4f6289620093a0d9e012bd0687c13269ff111d088da13e06"
+      "bytes": 3216,
+      "sha256": "5e31c88220f8b8e7da59b537751ff4e88132cf845f430c756508ad68d41dcd58"
     }
   ]
 }

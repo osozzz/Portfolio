@@ -19,16 +19,15 @@ One-screen summary of where the project stands. It links to the canonical docume
 ## Done in V0
 
 - Astro with React islands, quality checks and a protected `main` with six required checks: `fast`, `standard`, `database`, `cv`, `dependency-review`, `codeql`.
-- Local database (Postgres 17, one-step `pnpm setup`), canonical professional content, the bilingual CV pipeline, design tokens with core components and Storybook.
+- Local database (Postgres 17, one-step `pnpm setup`), canonical professional content, the bilingual CV pipeline, design tokens with core components and Storybook, ES/EN routing with locale negotiation.
+- The [Wiki](https://github.com/osozzz/Portfolio/wiki): a one-minute orientation for recruiters and developers that links back to these docs.
 - See [CHANGELOG.md](../CHANGELOG.md) for the full list.
 
 ## Active work
 
 | Issue | What |
 |---|---|
-| [#98](https://github.com/osozzz/Portfolio/issues/98) | Repository governance; waits on the Wiki ([#87](https://github.com/osozzz/Portfolio/issues/87)) |
-| [#99](https://github.com/osozzz/Portfolio/issues/99) | Development and validation foundation; waits on [#87](https://github.com/osozzz/Portfolio/issues/87), [#89](https://github.com/osozzz/Portfolio/issues/89) and [#95](https://github.com/osozzz/Portfolio/issues/95) |
-| [#89](https://github.com/osozzz/Portfolio/issues/89) | ES/EN routing and locale switching (in review) |
+| [#99](https://github.com/osozzz/Portfolio/issues/99) | Development and validation foundation; waits on [#95](https://github.com/osozzz/Portfolio/issues/95) |
 | [#95](https://github.com/osozzz/Portfolio/issues/95) | The nine architecture prototypes ([#100](https://github.com/osozzz/Portfolio/issues/100)–[#106](https://github.com/osozzz/Portfolio/issues/106), [#114](https://github.com/osozzz/Portfolio/issues/114), [#115](https://github.com/osozzz/Portfolio/issues/115)) |
 | [#128](https://github.com/osozzz/Portfolio/issues/128) | Held dependency versions |
 
