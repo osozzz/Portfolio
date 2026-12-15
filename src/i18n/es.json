@@ -15,5 +15,20 @@
   "appearance.automatic": "Automático",
   "appearance.full": "Completo",
   "appearance.reduced": "Reducido",
-  "appearance.off": "Sólido"
+  "appearance.off": "Sólido",
+  "audio.prompt": "¿Quieres música de fondo mientras exploras?",
+  "audio.yes": "Sí",
+  "audio.no": "No",
+  "audio.control": "Música",
+  "nav.label": "Principal",
+  "nav.home": "Inicio",
+  "nav.project": "Proyecto",
+  "nav.contact": "Contacto",
+  "sample.title": "Proyecto de muestra",
+  "sample.summary": "Proyecto sintético para probar el shell persistente. Los proyectos reales llegan con el detalle de proyecto.",
+  "contact.title": "Contacto",
+  "contact.summary": "La página de contacto llega en V1.0.",
+  "audio.playing": "Sonando",
+  "audio.paused": "En pausa",
+  "audio.off": "Apagada"
 }

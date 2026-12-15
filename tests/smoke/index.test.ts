@@ -54,9 +54,14 @@ describe("home page per locale", () => {
     const html = await home(locale);
     expect(html).toContain("Alejandro Osorno");
     expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`));
-    // Una sola isla: el control de apariencia (#106). El resto es HTML estático.
-    expect(html.match(/<astro-island /g)).toHaveLength(1);
-    expect(html).toMatch(/<astro-island [^>]*component-export="AppearanceControls"/);
+    // Tres islas persistentes del shell (#106, #114): apariencia, música y escena 3D. El resto es HTML estático.
+    const islands = [...html.matchAll(/<astro-island [^>]*component-export="(\w+)"/g)].map(
+      (m) => m[1],
+    );
+    expect(islands.sort()).toEqual(["AppearanceControls", "MusicPlayer", "ThreeStage"]);
+    // El lienzo solo existe en el cliente: en el HTML quedaría con style en línea (CSP) y three en el servidor.
+    expect(html).not.toContain("<canvas");
+    expect(html).toMatch(/<astro-island [^>]*component-export="ThreeStage"[^>]*client="idle"/);
     expect(html).not.toContain("is:inline");
     // El selector y el salto al contenido viven en un landmark (axe region).
     expect(html).toMatch(
@@ -95,5 +100,7 @@ describe("not found page", () => {
     expect(html).toContain('href="/en"');
     expect(html).toContain('href="/es"');
     expect(html).not.toContain('rel="canonical"');
+    // Sin idioma no hay aviso de música (solo saldría en inglés) ni escena 3D.
+    expect(html).not.toMatch(/component-export="(MusicPlayer|ThreeStage)"/);
   });
 });

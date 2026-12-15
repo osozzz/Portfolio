@@ -1,7 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/en", "/es", "/fr"]) {
+// Incluye las rutas del shell (#114); el aviso de música está visible porque no se ha respondido.
+for (const path of [
+  "/en",
+  "/es",
+  "/fr",
+  "/en/projects/sample-project",
+  "/es/projects/sample-project",
+  "/en/contact",
+  "/es/contact",
+]) {
   test(`${path} has no detectable accessibility violations`, async ({ page }) => {
     await page.goto(path);
     // WCAG 2.2 AA (DOC-11); axe detecta una parte, la revisión manual sigue siendo necesaria.

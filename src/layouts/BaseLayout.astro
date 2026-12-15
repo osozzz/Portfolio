@@ -1,10 +1,14 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import AppearanceBootstrap from "../components/system/AppearanceBootstrap.astro";
 import { AppearanceControls } from "../components/system/AppearanceControls";
+import { MusicPlayer } from "../components/system/MusicPlayer";
+import { ThreeStage } from "../components/system/ThreeStage";
 import LocaleSwitch from "../components/system/LocaleSwitch.astro";
+import SiteNav from "../components/system/SiteNav.astro";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "../lib/i18n/locales.ts";
 import { t } from "../lib/i18n/messages.ts";
-import { appearanceLabels } from "../lib/preferences/labels.ts";
+import { appearanceLabels, audioLabels } from "../lib/preferences/labels.ts";
 import "../styles/tokens.css";
 import "../styles/global.css";
 
@@ -26,6 +30,7 @@ const href = (l: Locale) => new URL(`/${l}${path ?? ""}`, Astro.site ?? Astro.ur
     <AppearanceBootstrap />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <ClientRouter />
     {path !== undefined && (
       <>
         <link rel="canonical" href={href(locale)} />
@@ -37,13 +42,36 @@ const href = (l: Locale) => new URL(`/${l}${path ?? ""}`, Astro.site ?? Astro.ur
     )}
   </head>
   <body>
+    {path !== undefined && <ThreeStage client:idle transition:persist="stage" />}
     <header>
       <a href="#content">{t(locale, "site.skipToContent")}</a>
+      {path !== undefined && <SiteNav locale={locale} path={path} />}
       {path !== undefined && <LocaleSwitch locale={locale} />}
-      <AppearanceControls client:load labels={appearanceLabels(locale)} />
+      <AppearanceControls
+        client:load
+        transition:persist="appearance"
+        labels={appearanceLabels(locale)}
+      />
+      {/* La 404 no tiene idioma: sin aviso de música ni escena 3D. */}
+      {path !== undefined && (
+        <MusicPlayer
+          client:load
+          transition:persist="music"
+          labels={audioLabels(locale)}
+          src={{
+            webm: "/audio/music/menu-chill-music.webm",
+            m4a: "/audio/music/menu-chill-music.m4a",
+          }}
+        />
+      )}
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
       <slot />
     </main>
+    <script>
+      // Script procesado: corre una vez por sesión de página, aunque el ClientRouter cambie de ruta.
+      import { initShell } from "../lib/shell/shell.ts";
+      initShell(window);
+    </script>
   </body>
 </html>

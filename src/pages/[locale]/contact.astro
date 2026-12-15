@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { LOCALES, type Locale } from "../../lib/i18n/locales.ts";
+import { t } from "../../lib/i18n/messages.ts";
+
+// Página provisional (#114); el contacto real llega en V1.0.
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<BaseLayout title={t(locale, "contact.title")} locale={locale} path="/contact">
+  <h1>{t(locale, "contact.title")}</h1>
+  <p>{t(locale, "contact.summary")}</p>
+</BaseLayout>

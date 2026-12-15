@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Persistent shell: Astro's ClientRouter with the appearance control, a music player and a lazy three.js stage kept alive across routes, an ADR-005 music prompt saved as `portfolio.audio.v1`, focus and route announcement after each navigation, synthetic Project Detail and Contact routes, and browser tests in Chromium, Firefox and WebKit (#114).
 - Local appearance preferences: theme, transparency and motion saved as a versioned `portfolio.appearance.v1` record, applied before first paint by a CSP-hashable inline script, a minimal header control that follows other tabs and the OS theme, and browser tests for first paint, reload, corrupt data, missing storage and axe in each mode (#106).
 - Bilingual routing: `/en` and `/es` pages, root `/` negotiating the locale with a private 307 (cookie, then `Accept-Language`, then English), a bilingual 404 for unsupported locales, canonical and `hreflang` metadata, a language switch that keeps the page, and typed EN/ES interface catalogs validated for missing keys (#89).
 - Supported browser floor in DOC-50 (Chrome/Edge 111, Firefox 114, Safari/iOS 16.4); the client bundle now targets it instead of Astro's `esnext`, and the build fails if the effective target drifts from the documented table (#99).

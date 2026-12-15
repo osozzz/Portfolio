@@ -1,0 +1,26 @@
+---
+import type { Locale } from "../../lib/i18n/locales.ts";
+import { t } from "../../lib/i18n/messages.ts";
+
+interface Props {
+  locale: Locale;
+  // Ruta sin el prefijo de idioma, igual que en BaseLayout.
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+// Navegación mínima del prototipo (#114); el dock real llega con #100.
+const links = [
+  ["", "nav.home"],
+  ["/projects/sample-project", "nav.project"],
+  ["/contact", "nav.contact"],
+] as const;
+---
+
+<nav aria-label={t(locale, "nav.label")}>
+  {links.map(([to, key]) => (
+    <a href={`/${locale}${to}`} aria-current={to === path ? "page" : undefined}>
+      {t(locale, key)}
+    </a>
+  ))}
+</nav>

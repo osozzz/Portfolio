@@ -11,7 +11,7 @@ import {
   TRANSPARENCIES,
 } from "../../lib/preferences/appearance";
 import type { appearanceLabels } from "../../lib/preferences/labels";
-import { $appearance, setAppearance, startAppearanceSync } from "../../lib/preferences/store";
+import { $appearance, setAppearance } from "../../lib/preferences/store";
 
 export type AppearanceLabels = ReturnType<typeof appearanceLabels>;
 
@@ -27,8 +27,8 @@ export function AppearanceControls({ labels }: { labels: AppearanceLabels }) {
   // Deshabilitado hasta hidratar: sin JavaScript no parece que funcione.
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    // La sincronización la arranca el shell (src/lib/shell/shell.ts), una vez por sesión.
     setReady(true);
-    return startAppearanceSync();
   }, []);
 
   return (

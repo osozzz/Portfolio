@@ -9,3 +9,36 @@ body {
 select {
   font: inherit;
 }
+
+/* Escena 3D de fondo (#114): detrás del contenido y sin recibir clics. */
+.three-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Movimiento "Reducido" elegido en el sitio (#106): también apaga la transición de ruta del
+   ClientRouter (#114), que por sí sola solo respeta prefers-reduced-motion del sistema. */
+:root[data-motion="reduced"]::view-transition-group(*),
+:root[data-motion="reduced"]::view-transition-old(*),
+:root[data-motion="reduced"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* Aviso de música (ADR-005): fuera del flujo para no mover el contenido al aparecer (CLS). Su diseño
+   final llega con el dock (#100). */
+.music-prompt {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  max-inline-size: 22rem;
+  padding: var(--space-3);
+  background: var(--color-surface-solid);
+  color: var(--color-ink-primary);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.music[data-playing="true"] .music-status {
+  font-weight: 600;
+}
