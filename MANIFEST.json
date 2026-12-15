@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1651340
+    "total_hashed_bytes": 1652317
   },
   "files": [
     {
@@ -1452,8 +1452,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-50-testing-quality-engineering-strategy.md",
-      "bytes": 78531,
-      "sha256": "554352ea383f92fe816c8ed8b10e73d7257faf4b0332584b27a282a4a20b2fef",
+      "bytes": 79508,
+      "sha256": "3d5ece7debadf2fc238d21b06975a9af76477ca60901b8856b75eabf782d1d6b",
       "record_id": "DOC-50",
       "record_type": "document",
       "title": "Testing & Quality Engineering Strategy",
@@ -1514,7 +1514,7 @@
         "TQE"
       ],
       "approved_at": "2026-11-25",
-      "last_updated": "2026-11-25"
+      "last_updated": "2026-12-15"
     },
     {
       "path": "docs/04-technical-architecture/DOC-51-repository-cicd-developer-experience-implementation.md",
