@@ -94,7 +94,7 @@ describe("route budgets (DOC-49)", () => {
   it("counts inline scripts regardless of tag case or closing-tag spacing", () => {
     const code = `console.log("${noise(200)}");`;
     const d = dist({
-      "index.html": page(`<SCRIPT>${code}</SCRIPT ><Script type="Module">${code}</script >`),
+      "index.html": page(`<SCRIPT>${code}</SCRIPT ><Script type="Module">${code}</script\t\n bar>`),
     });
     expect(measureRoutes(d)[0]?.jsBytes).toBe(gz(code) * 2);
   });

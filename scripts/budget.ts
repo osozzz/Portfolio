@@ -34,7 +34,7 @@ export function measureRoutes(distDir: string): RouteBudget[] {
     const html = readFileSync(page, "utf8");
     const missing: string[] = [];
     // Scripts inline ejecutables (clásicos y módulos, sin importar mayúsculas); ld+json no cuenta.
-    const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)]
       .filter(([, attrs = ""]) => !/(?:^|\s)src=/i.test(attrs))
       .filter(([, attrs = ""]) => {
         const type = /\btype="([^"]*)"/i.exec(attrs)?.[1]?.toLowerCase();
