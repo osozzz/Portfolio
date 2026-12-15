@@ -1,0 +1,12 @@
+# Cadena de herramientas del CV (DOC-37 §14, §32): versiones exactas, bloqueadas en uv.lock.
+[project]
+name = "alejosorno-cv"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "rendercv[full]==2.8",
+  "pypdf==7.3.1",
+]
+
+[tool.uv]
+package = false
