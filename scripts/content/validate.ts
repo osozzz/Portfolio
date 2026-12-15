@@ -4,6 +4,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
+import { CATALOGS, missingKeys } from "../../src/lib/i18n/messages.ts";
 
 const dir = process.argv[2] ?? "content/canonical";
 try {
@@ -14,6 +15,10 @@ try {
       canonical,
       (path) => existsSync(join("public", path)),
       readdirSync("public/credentials").map((f) => `/credentials/${f}`),
+    ),
+    // DOC-10 §5: ninguna clave de interfaz puede faltar en un idioma.
+    ...missingKeys(CATALOGS).map(
+      ({ locale, key }) => `src/i18n/${locale}.json: falta la clave "${key}"`,
     ),
   ];
   if (errors.length > 0) {
