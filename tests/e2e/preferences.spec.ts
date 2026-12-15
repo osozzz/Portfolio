@@ -131,3 +131,13 @@ test("with the theme on system, the page follows an OS change without reload", a
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("the selects grow with the text like their labels", async ({ page }) => {
+  await page.goto("/en");
+  const size = (sel: string) =>
+    page
+      .locator(sel)
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontSize);
+  expect(await size("header select")).toBe(await size("header label"));
+});

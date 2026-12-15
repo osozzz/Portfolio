@@ -27,7 +27,10 @@ beforeEach(() => {
   $appearance.set({ ...DEFAULT_APPEARANCE });
   for (const a of ["data-theme", "data-transparency", "data-motion"]) html.removeAttribute(a);
 });
-afterEach(() => stop());
+afterEach(() => {
+  stop();
+  stop = () => {};
+});
 
 describe("appearance store", () => {
   it("loads the saved value when sync starts", () => {
@@ -94,5 +97,29 @@ describe("appearance store", () => {
     stop = startAppearanceSync(fakeWin);
     expect(() => setAppearance({ theme: "dark" }, fakeWin)).not.toThrow();
     expect(html.getAttribute("data-theme")).toBe("dark");
+  });
+
+  it("does not overwrite a choice another tab saved without an event reaching this one", () => {
+    scheme(false);
+    stop = startAppearanceSync(window);
+    localStorage.setItem(APPEARANCE_KEY, JSON.stringify({ v: 1, theme: "dark" }));
+    setAppearance({ motion: "reduced" });
+    expect(JSON.parse(localStorage.getItem(APPEARANCE_KEY)!)).toMatchObject({
+      theme: "dark",
+      motion: "reduced",
+    });
+    expect(html.getAttribute("data-theme")).toBe("dark");
+  });
+
+  it("applies the stored value when sync starts, even if it changed after the bootstrap", () => {
+    scheme(false);
+    html.setAttribute("data-theme", "light");
+    localStorage.setItem(
+      APPEARANCE_KEY,
+      JSON.stringify({ v: 1, theme: "dark", transparency: "off" }),
+    );
+    stop = startAppearanceSync(window);
+    expect(html.getAttribute("data-theme")).toBe("dark");
+    expect(html.getAttribute("data-transparency")).toBe("off");
   });
 });

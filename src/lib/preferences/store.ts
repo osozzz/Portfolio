@@ -35,15 +35,22 @@ function apply(value: Appearance, win: Window): void {
 }
 
 export function setAppearance(patch: Partial<Appearance>, win: Window = window): void {
-  const next = { ...$appearance.get(), ...patch };
+  // Se fusiona sobre lo guardado ahora, no sobre la memoria: si otra pestaña cambió algo y su
+  // evento no llegó, no se pisa su elección. Sin almacenamiento, la memoria es la fuente.
+  const storage = storageOf(win);
+  const base = storage ? readAppearance(storage) : $appearance.get();
+  const next = { ...base, ...patch };
   $appearance.set(next);
   // Si el almacenamiento falla, el cambio vale para esta sesión.
-  writeAppearance(next, storageOf(win));
+  writeAppearance(next, storage);
   apply(next, win);
 }
 
 export function startAppearanceSync(win: Window = window): () => void {
-  $appearance.set(readAppearance(storageOf(win)));
+  // Aplica lo leído: el almacenamiento pudo cambiar entre el bootstrap y la hidratación.
+  const initial = readAppearance(storageOf(win));
+  $appearance.set(initial);
+  apply(initial, win);
   const onStorage = (e: StorageEvent) => {
     if (e.key !== APPEARANCE_KEY && e.key !== null) return;
     const value = parseAppearance(e.newValue);
