@@ -1044,6 +1044,14 @@ Implementation mapping (ADR-004): these sources are loaded through **Astro Conte
 
 This is a content architecture contract, not a final filesystem mandate. Technical Architecture may refine exact paths without collapsing source-of-truth boundaries.
 
+Implemented paths (#92):
+
+- `content/canonical/*.yaml` holds the eight files above plus `projects.yaml`. Projects stay in one file until case studies need `content/projects/<slug>/`.
+- Schemas and the loader live in `src/lib/content/schema.ts`; cross-collection integrity (§37–38), which Astro's `reference()` does not check at build time, lives in `src/lib/content/integrity.ts`.
+- `pnpm content:validate` runs `astro sync` and then `scripts/content/validate.ts` (schemas, integrity, and local credential files).
+- Pages read through `src/lib/server/content.ts` and the pure selectors in `src/lib/content/select.ts`. A selector returns only records that are published, public and in an exportable privacy class.
+- Credential badges and self-hosted documents live in `public/credentials/`. Issuer badges are the originals the issuer granted to the owner; the TOEFL score report is a redacted copy that keeps only name, date and scores.
+
 ---
 
 ## 36. Structured data format
