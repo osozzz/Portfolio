@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Bilingual CV pipeline: canonical content projected into RenderCV 2.8, EN/ES parity, one-page PDFs checked the way an ATS reads them, page previews, and the `quality / cv` check that publishes the PDFs as a run artifact (#93).
 - Canonical professional content: validated schemas, cross-collection integrity, public-only selectors, the owner's real profile, experience, education, certifications with badges, skills and projects, and the home page reading from it (#92).
 - Local database setup: an empty synthetic seed, `pnpm setup` for one-step local setup, and the required `quality / database` check (reset, pgTAP and lint of `public`) (#91).
 - Astro app with React islands, strict TypeScript, ESLint, Prettier, Vitest and a server/client import boundary enforced by lint and the Vite build (#117).
