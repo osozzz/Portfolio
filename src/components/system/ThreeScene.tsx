@@ -27,7 +27,13 @@ function Shape({ animate }: { animate: boolean }) {
 
 export default function ThreeScene({ animate }: { animate: boolean }) {
   return (
-    <Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 5] }}>
+    <Canvas
+      frameloop="demand"
+      dpr={[1, 1.5]}
+      camera={{ position: [0, 0, 5] }}
+      // R3F pone pointer-events:auto en línea; la escena es decorativa y no debe recibir punteros.
+      style={{ pointerEvents: "none" }}
+    >
       <ambientLight intensity={0.6} />
       <directionalLight position={[3, 4, 5]} intensity={1.2} />
       <Shape animate={animate} />

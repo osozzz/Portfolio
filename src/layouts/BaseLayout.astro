@@ -42,7 +42,7 @@ const href = (l: Locale) => new URL(`/${l}${path ?? ""}`, Astro.site ?? Astro.ur
     )}
   </head>
   <body>
-    <ThreeStage client:idle transition:persist="stage" />
+    {path !== undefined && <ThreeStage client:idle transition:persist="stage" />}
     <header>
       <a href="#content">{t(locale, "site.skipToContent")}</a>
       {path !== undefined && <SiteNav locale={locale} path={path} />}
@@ -52,15 +52,18 @@ const href = (l: Locale) => new URL(`/${l}${path ?? ""}`, Astro.site ?? Astro.ur
         transition:persist="appearance"
         labels={appearanceLabels(locale)}
       />
-      <MusicPlayer
-        client:load
-        transition:persist="music"
-        labels={audioLabels(locale)}
-        src={{
-          webm: "/audio/music/menu-chill-music.webm",
-          m4a: "/audio/music/menu-chill-music.m4a",
-        }}
-      />
+      {/* La 404 no tiene idioma: sin aviso de música ni escena 3D. */}
+      {path !== undefined && (
+        <MusicPlayer
+          client:load
+          transition:persist="music"
+          labels={audioLabels(locale)}
+          src={{
+            webm: "/audio/music/menu-chill-music.webm",
+            m4a: "/audio/music/menu-chill-music.m4a",
+          }}
+        />
+      )}
     </header>
     <main id="content" tabindex="-1">
       <slot />

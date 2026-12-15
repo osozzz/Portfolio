@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const loaded = vi.fn();
@@ -58,5 +58,22 @@ describe("ThreeStage", () => {
     $appearance.set({ ...DEFAULT_APPEARANCE, motion: "full" });
     render(<ThreeStage />);
     expect((await screen.findByTestId("scene")).dataset.animate).toBe("true");
+  });
+
+  it("follows a system motion change while it is open", async () => {
+    let listener: (() => void) | undefined;
+    let reduce = false;
+    window.matchMedia = ((q: string) => ({
+      get matches() {
+        return reduce && q.includes("reduce");
+      },
+      addEventListener: (_: string, cb: () => void) => (listener = cb),
+      removeEventListener() {},
+    })) as never;
+    render(<ThreeStage />);
+    expect((await screen.findByTestId("scene")).dataset.animate).toBe("true");
+    reduce = true;
+    act(() => listener?.());
+    expect(screen.getByTestId("scene").dataset.animate).toBe("false");
   });
 });

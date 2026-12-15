@@ -27,5 +27,8 @@
   "sample.title": "Proyecto de muestra",
   "sample.summary": "Proyecto sintético para probar el shell persistente. Los proyectos reales llegan con el detalle de proyecto.",
   "contact.title": "Contacto",
-  "contact.summary": "La página de contacto llega en V1.0."
+  "contact.summary": "La página de contacto llega en V1.0.",
+  "audio.playing": "Sonando",
+  "audio.paused": "En pausa",
+  "audio.off": "Apagada"
 }

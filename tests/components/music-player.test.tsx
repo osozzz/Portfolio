@@ -132,4 +132,45 @@ describe("MusicPlayer", () => {
     await userEvent.click(screen.getByRole("button", { name: "Yes" }));
     expect($music.get().playing).toBe(false);
   });
+
+  it("uses the Button primitive and states whether music is playing", async () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    const control = screen.getByRole("button", { name: "Music" });
+    expect(control.className).toContain("ui-button");
+    expect(screen.getByRole("button", { name: "Yes" }).className).toContain("ui-button");
+    expect(control.getAttribute("aria-describedby")).toBeTruthy();
+    const status = () =>
+      document.getElementById(control.getAttribute("aria-describedby")!)!.textContent;
+    expect(status()).toBe("Off");
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    expect(status()).toBe("Playing");
+    await userEvent.click(control);
+    expect(status()).toBe("Off");
+  });
+
+  it("a stored on after a refresh reads as paused", () => {
+    localStorage.setItem(AUDIO_KEY, '{"v":1,"music":"on"}');
+    render(<MusicPlayer labels={audioLabels("es")} src={src} />);
+    const control = screen.getByRole("button", { name: "Música" });
+    expect(document.getElementById(control.getAttribute("aria-describedby")!)!.textContent).toBe(
+      "En pausa",
+    );
+  });
+
+  it("follows another tab: off pauses here, an answer hides the prompt without playing", async () => {
+    const { container } = render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    const fromOtherTab = (value: string) =>
+      act(() => {
+        localStorage.setItem(AUDIO_KEY, value);
+        window.dispatchEvent(new StorageEvent("storage", { key: AUDIO_KEY, newValue: value }));
+      });
+    fromOtherTab('{"v":1,"music":"on"}');
+    expect(screen.queryByRole("button", { name: "Yes" })).toBeNull();
+    expect(play).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(container.querySelector("audio")).not.toBeNull();
+    fromOtherTab('{"v":1,"music":"off"}');
+    expect(pause).toHaveBeenCalled();
+    expect($music.get()).toEqual({ choice: "off", playing: false });
+  });
 });

@@ -25,3 +25,20 @@ select {
 :root[data-motion="reduced"]::view-transition-new(*) {
   animation: none !important;
 }
+
+/* Aviso de música (ADR-005): fuera del flujo para no mover el contenido al aparecer (CLS). Su diseño
+   final llega con el dock (#100). */
+.music-prompt {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  max-inline-size: 22rem;
+  padding: var(--space-3);
+  background: var(--color-surface-solid);
+  color: var(--color-ink-primary);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.music[data-playing="true"] .music-status {
+  font-weight: 600;
+}

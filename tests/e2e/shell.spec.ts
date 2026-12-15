@@ -301,3 +301,10 @@ test("the site's Reduced motion turns off the route transition even if the syste
   test.skip(durations === undefined, "this engine has no View Transition API");
   expect(durations!.filter((d) => d > 0)).toEqual([]);
 });
+
+test("the music prompt floats outside the page flow (no layout shift)", async ({ page }) => {
+  await page.goto("/en");
+  const prompt = page.locator(".music-prompt");
+  await expect(prompt).toBeVisible();
+  expect(await prompt.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+});

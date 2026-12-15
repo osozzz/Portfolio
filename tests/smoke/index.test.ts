@@ -59,6 +59,8 @@ describe("home page per locale", () => {
       (m) => m[1],
     );
     expect(islands.sort()).toEqual(["AppearanceControls", "MusicPlayer", "ThreeStage"]);
+    // El lienzo solo existe en el cliente: en el HTML quedaría con style en línea (CSP) y three en el servidor.
+    expect(html).not.toContain("<canvas");
     expect(html).toMatch(/<astro-island [^>]*component-export="ThreeStage"[^>]*client="idle"/);
     expect(html).not.toContain("is:inline");
     // El selector y el salto al contenido viven en un landmark (axe region).
@@ -98,5 +100,7 @@ describe("not found page", () => {
     expect(html).toContain('href="/en"');
     expect(html).toContain('href="/es"');
     expect(html).not.toContain('rel="canonical"');
+    // Sin idioma no hay aviso de música (solo saldría en inglés) ni escena 3D.
+    expect(html).not.toMatch(/component-export="(MusicPlayer|ThreeStage)"/);
   });
 });

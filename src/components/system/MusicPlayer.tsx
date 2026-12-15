@@ -1,14 +1,16 @@
 // Música de fondo con aviso (ADR-005). Nunca suena sola: solo arranca con un gesto. El aviso no es
 // modal, Sí y No pesan igual y no toma el foco. Se pausa con la pestaña oculta.
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   $music,
+  AUDIO_KEY,
   type MusicChoice,
   readMusicChoice,
   writeMusicChoice,
 } from "../../lib/preferences/audio";
 import type { audioLabels } from "../../lib/preferences/labels";
+import { Button } from "../primitives/Button";
 
 export type AudioLabels = ReturnType<typeof audioLabels>;
 const VOLUME = 0.35;
@@ -40,9 +42,20 @@ export function MusicPlayer({
   const pausedByHidden = useRef(false);
   const [ready, setReady] = useState(false);
 
+  const statusId = useId();
+
   useEffect(() => {
     $music.set({ ...$music.get(), choice: readMusicChoice(storage()) });
     setReady(true);
+    // Otra pestaña respondió o cambió la música: aquí se sigue la elección, pero nunca se arranca sola.
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== AUDIO_KEY && e.key !== null) return;
+      const choice = readMusicChoice(storage());
+      if (choice !== "on") audio.current?.pause();
+      $music.set({ choice, playing: choice === "on" && $music.get().playing });
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   // El <audio> se crea con el primer play, no en el HTML: WebKit retrasa el evento load mientras haya
@@ -119,23 +132,34 @@ export function MusicPlayer({
 
   const on = state.choice === "on";
   const toggle = () => (on && state.playing ? choose("off") : choose("on"));
+  // aria-pressed es la elección; el estado de reproducción se dice aparte (visible y como descripción).
+  const status = !on ? labels.off : state.playing ? labels.playing : labels.paused;
 
   return (
-    <div className="music">
+    <div className="music" data-playing={on && state.playing}>
       {/* Contenedor propio del <audio>: React nunca pinta hijos aquí, así no choca con el nodo creado a mano. */}
       <span ref={box} />
-      <button ref={control} type="button" aria-pressed={on} disabled={!ready} onClick={toggle}>
+      <Button
+        ref={control}
+        aria-pressed={on}
+        aria-describedby={statusId}
+        disabled={!ready}
+        onClick={toggle}
+      >
         {labels.control}
-      </button>
+      </Button>{" "}
+      <span id={statusId} className="music-status">
+        {status}
+      </span>
       {ready && state.choice === null && (
         <div className="music-prompt" role="group" aria-label={labels.control}>
           <p>{labels.prompt}</p>
-          <button type="button" className="music-answer" onClick={() => choose("on")}>
+          <Button className="music-answer" onClick={() => choose("on")}>
             {labels.yes}
-          </button>
-          <button type="button" className="music-answer" onClick={() => choose("off")}>
+          </Button>
+          <Button className="music-answer" onClick={() => choose("off")}>
             {labels.no}
-          </button>
+          </Button>
         </div>
       )}
     </div>
