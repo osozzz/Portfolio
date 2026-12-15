@@ -81,7 +81,7 @@ The site runs at `http://localhost:4321`. The bootstrap needs no environment var
 | `pnpm setup` | One-step local setup (see above); re-running it resets the local database |
 | `pnpm dev` | Development server with hot reload |
 | `pnpm build` | Builds the static site and the Vercel output |
-| `pnpm start` | Serves the output of `build` locally |
+| `pnpm start` | Serves the static output of `build` locally (the on-demand root `/` needs Vercel; open `/en` or `/es`) |
 | `pnpm typecheck` | Type-checks TypeScript and Astro (`astro check`) |
 | `pnpm lint` | ESLint, including the server/client boundary |
 | `pnpm format` | Formats with Prettier |

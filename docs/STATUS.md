@@ -27,8 +27,8 @@ One-screen summary of where the project stands. It links to the canonical docume
 | Issue | What |
 |---|---|
 | [#98](https://github.com/osozzz/Portfolio/issues/98) | Repository governance; waits on the Wiki ([#87](https://github.com/osozzz/Portfolio/issues/87)) |
-| [#99](https://github.com/osozzz/Portfolio/issues/99) | Development and validation foundation (browser support floor in DOC-50) |
-| [#89](https://github.com/osozzz/Portfolio/issues/89) | ES/EN routing and locale switching |
+| [#99](https://github.com/osozzz/Portfolio/issues/99) | Development and validation foundation; waits on [#87](https://github.com/osozzz/Portfolio/issues/87), [#89](https://github.com/osozzz/Portfolio/issues/89) and [#95](https://github.com/osozzz/Portfolio/issues/95) |
+| [#89](https://github.com/osozzz/Portfolio/issues/89) | ES/EN routing and locale switching (in review) |
 | [#95](https://github.com/osozzz/Portfolio/issues/95) | The nine architecture prototypes ([#100](https://github.com/osozzz/Portfolio/issues/100)–[#106](https://github.com/osozzz/Portfolio/issues/106), [#114](https://github.com/osozzz/Portfolio/issues/114), [#115](https://github.com/osozzz/Portfolio/issues/115)) |
 | [#128](https://github.com/osozzz/Portfolio/issues/128) | Held dependency versions |
 
@@ -36,8 +36,8 @@ One-screen summary of where the project stands. It links to the canonical docume
 
 | Date | Decision | Record |
 |---|---|---|
+| 15/12/2026 | `/en` and `/es` only; root `/` negotiates with a 307; unsupported locales are a 404; client bundle targets the DOC-50 browser floor | [DOC-10 §3A](01-product/DOC-10-localization-i18n.md), [DOC-50 §31](04-technical-architecture/DOC-50-testing-quality-engineering-strategy.md) |
 | 15/12/2026 | Design tokens in one CSS file; Storybook 11 for component review; visual regression documented, not yet active | [DOC-50 §44](04-technical-architecture/DOC-50-testing-quality-engineering-strategy.md), [#90](https://github.com/osozzz/Portfolio/issues/90) |
 | 15/12/2026 | CV generated from canonical content with RenderCV; PDFs are build outputs | [DOC-37](03-visual-design/DOC-37-rendercv-pipeline.md) |
 | 11/12/2026 | Domain is `alejosorno.space` | [DOC-48](04-technical-architecture/DOC-48-infrastructure-environments-dns-deployment-architecture.md) |
 | 11/12/2026 | Postgres 17 baseline with deny-by-default privileges | [ADR-010](decisions/ADR-010-postgres-baseline.md) |
-| 26/11/2026 | Contact without a form: a forwarded domain address | [ADR-009](decisions/ADR-009-contact-without-form.md) |
