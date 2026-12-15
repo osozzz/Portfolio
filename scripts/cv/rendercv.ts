@@ -1,8 +1,9 @@
 // Corre RenderCV (fijado en cv/uv.lock) sobre la proyección de un idioma. UTF-8 forzado porque la
 // consola de Windows (cp1252) hace caer a RenderCV al imprimir sus mensajes.
 import { spawnSync } from "node:child_process";
+import { LOCALES, type Locale } from "../../src/lib/i18n/locales.ts";
 
-export function rendercv(locale: "en" | "es", args: string[]): void {
+export function rendercv(locale: Locale, args: string[]): void {
   const run = spawnSync(
     "uv",
     ["run", "--project", "cv", "rendercv", "render", `cv/generated/cv.${locale}.yaml`, ...args],
@@ -20,6 +21,5 @@ export function rendercv(locale: "en" | "es", args: string[]): void {
 
 // Uso directo: valida el esquema de los dos idiomas generando solo el Typst.
 if (import.meta.main) {
-  for (const locale of ["en", "es"] as const)
-    rendercv(locale, ["-nomd", "-nohtml", "-nopdf", "-nopng"]);
+  for (const locale of LOCALES) rendercv(locale, ["-nomd", "-nohtml", "-nopdf", "-nopng"]);
 }

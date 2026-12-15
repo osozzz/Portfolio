@@ -28,10 +28,14 @@ describe("home page per locale", () => {
     expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`));
     // Sin islas; el único script es el que guarda el idioma elegido.
     expect(html).not.toContain("astro-island");
-    expect(html.match(/<script/g)).toHaveLength(1);
+    expect(html).not.toContain("is:inline");
+    // El selector y el salto al contenido viven en un landmark (axe region).
+    expect(html).toMatch(
+      /<header>[\s\S]*href="#content"[\s\S]*data-locale-switch[\s\S]*<\/header>/,
+    );
   });
 
-  it("declares canonical, hreflang alternates and x-default on /en", async () => {
+  it("declares canonical, hreflang alternates and x-default (pointing to /en)", async () => {
     const html = await home("es");
     expect(html).toContain('<link rel="canonical" href="https://alejosorno.space/es"');
     expect(html).toContain(

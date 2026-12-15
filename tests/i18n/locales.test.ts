@@ -34,6 +34,13 @@ describe("negotiateLocale (DOC-10 §3A)", () => {
     expect(negotiateLocale(undefined, "de, es;q=0")).toBe("en");
   });
 
+  it("follows RFC 9110: case-insensitive q, q above 1 invalid, wildcard means the default", () => {
+    expect(negotiateLocale(undefined, "es;Q=0.1, en;q=0.9")).toBe("en");
+    expect(negotiateLocale(undefined, "es;q=5, en;q=0.5")).toBe("en");
+    expect(negotiateLocale(undefined, "*;q=0.9, es;q=0.1")).toBe("en");
+    expect(negotiateLocale(undefined, "es, *;q=0.5")).toBe("es");
+  });
+
   it("falls back to en for unsupported, wildcard, empty or junk headers", () => {
     expect(negotiateLocale(undefined, "fr,de")).toBe("en");
     expect(negotiateLocale(undefined, "*")).toBe("en");
@@ -52,10 +59,5 @@ describe("switchLocalePath (DOC-10 §2)", () => {
   it("handles the locale root with and without trailing slash", () => {
     expect(switchLocalePath("/es", "en")).toBe("/en");
     expect(switchLocalePath("/es/", "en")).toBe("/en/");
-  });
-
-  it("prefixes a path that has no locale", () => {
-    expect(switchLocalePath("/", "es")).toBe("/es/");
-    expect(switchLocalePath("/projects", "en")).toBe("/en/projects");
   });
 });

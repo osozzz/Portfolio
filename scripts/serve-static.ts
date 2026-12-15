@@ -31,21 +31,38 @@ const TYPES: Record<string, string> = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".json": "application/json",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
   ".pdf": "application/pdf",
   ".webm": "audio/webm",
   ".m4a": "audio/mp4",
 };
 
+export const contentType = (file: string) => TYPES[extname(file)] ?? "application/octet-stream";
+
+// Solo localhost: no expone dist/client a la red. Sin 404.html responde un 404 en texto plano.
+export function serveStatic(root: string, port: number) {
+  const exists = (p: string) => existsSync(join(root, p)) && statSync(join(root, p)).isFile();
+  return createServer((req, res) => {
+    const { file, status } = resolveStatic(req.url ?? "/", exists);
+    if (!exists(file)) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
+      return;
+    }
+    res.writeHead(status, { "Content-Type": contentType(file) });
+    res.end(readFileSync(join(root, file)));
+  }).listen(port, "localhost");
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const root = "dist/client";
   const portFlag = process.argv.indexOf("--port");
   const port = portFlag > 0 ? Number(process.argv[portFlag + 1]) : 4321;
-  const exists = (p: string) => existsSync(join(root, p)) && statSync(join(root, p)).isFile();
-  createServer((req, res) => {
-    const { file, status } = resolveStatic(req.url ?? "/", exists);
-    res.writeHead(status, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" });
-    res.end(readFileSync(join(root, file)));
-  }).listen(port, () => console.log(`dist/client en http://localhost:${port}`));
+  serveStatic("dist/client", port).on("listening", () =>
+    console.log(`dist/client en http://localhost:${port}`),
+  );
 }

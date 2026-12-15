@@ -1,6 +1,6 @@
 ---
 import LocaleSwitch from "../components/system/LocaleSwitch.astro";
-import { LOCALES, type Locale } from "../lib/i18n/locales.ts";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "../lib/i18n/locales.ts";
 import { t } from "../lib/i18n/messages.ts";
 
 interface Props {
@@ -26,13 +26,15 @@ const href = (l: Locale) => new URL(`/${l}${path ?? ""}`, Astro.site ?? Astro.ur
         {LOCALES.map((l) => (
           <link rel="alternate" hreflang={l} href={href(l)} />
         ))}
-        <link rel="alternate" hreflang="x-default" href={href("en")} />
+        <link rel="alternate" hreflang="x-default" href={href(DEFAULT_LOCALE)} />
       </>
     )}
   </head>
   <body>
-    <a href="#content">{t(locale, "site.skipToContent")}</a>
-    {path !== undefined && <LocaleSwitch locale={locale} />}
+    <header>
+      <a href="#content">{t(locale, "site.skipToContent")}</a>
+      {path !== undefined && <LocaleSwitch locale={locale} />}
+    </header>
     <main id="content">
       <slot />
     </main>

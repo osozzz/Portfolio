@@ -11,6 +11,7 @@ import {
 } from "../../src/lib/cv/projection.ts";
 import { assertCanonical } from "../../src/lib/content/integrity.ts";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
+import { LOCALES } from "../../src/lib/i18n/locales.ts";
 
 const out = "cv/generated";
 // La fecha del CV es la del último cambio del contenido, no la del build (DOC-37 §14, §23).
@@ -51,7 +52,7 @@ try {
   for (const file of new Set(Object.values(selection.photo ?? {})))
     cpSync(`cv/photo/${file}`, `${out}/${file}`);
   const design = parse(readFileSync("cv/design/portfolio-theme.yaml", "utf8"));
-  for (const locale of ["en", "es"] as const) {
+  for (const locale of LOCALES) {
     const doc = {
       ...docs[locale],
       ...design,
