@@ -103,4 +103,12 @@ describe("tokens.css", () => {
       expect(off.get(`--material-${m}-fill`)).toBe("var(--color-surface-solid)");
     }
   });
+  // blur(0) sigue creando un bloque contenedor para hijos position:fixed; sin blur, sin backdrop-filter.
+  it("surfaces without blur drop backdrop-filter", () => {
+    expect(block('[data-material="solid"]').get("--surface-backdrop")).toBe("none");
+    expect(block(':root[data-transparency="off"] [data-material]').get("--surface-backdrop")).toBe(
+      "none",
+    );
+    expect(css).toMatch(/backdrop-filter:\s*var\(--surface-backdrop\)/);
+  });
 });

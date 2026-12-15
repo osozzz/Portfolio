@@ -177,12 +177,14 @@
   border: 1px solid var(--material-border);
   box-shadow: var(--material-shadow);
   color: var(--color-ink-primary);
-  backdrop-filter: blur(var(--surface-blur)) saturate(1.1);
+  --surface-backdrop: blur(var(--surface-blur)) saturate(1.1);
+  backdrop-filter: var(--surface-backdrop);
 }
 
 [data-material="solid"] {
   --surface-fill: var(--material-solid-fill);
   --surface-blur: 0px;
+  --surface-backdrop: none;
   box-shadow: none;
 }
 
@@ -199,6 +201,18 @@
 [data-material="hero"] {
   --surface-fill: var(--material-hero-fill);
   --surface-blur: var(--material-hero-blur);
+}
+
+/* Sin blur no hay backdrop-filter: incluso blur(0) vuelve a la superficie el bloque contenedor de
+   sus hijos position:fixed (diálogos, tooltips). */
+:root[data-transparency="off"] [data-material] {
+  --surface-backdrop: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency="full"]) [data-material] {
+    --surface-backdrop: none;
+  }
 }
 
 /* Sin backdrop-filter, un panel translúcido sería ilegible: relleno sólido (DOC-39 §55). */

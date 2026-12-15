@@ -35,7 +35,7 @@ describe("WidgetShell", () => {
         <p>Contenido</p>
       </WidgetShell>,
     );
-    expect(screen.getByText("Could not load")).toBeVisible();
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not load");
     expect(screen.queryByText("Contenido")).not.toBeInTheDocument();
   });
 
@@ -44,5 +44,9 @@ describe("WidgetShell", () => {
     expect(screen.getByRole("region")).toHaveAttribute("data-selected", "true");
     rerender(<WidgetShell size="L" title="Media" />);
     expect(screen.getByRole("region")).not.toHaveAttribute("data-selected");
+  });
+  it("requires a message for the error status", () => {
+    // @ts-expect-error: un error sin mensaje dejaría el widget en blanco.
+    render(<WidgetShell size="S" title="Status" status="error" />);
   });
 });

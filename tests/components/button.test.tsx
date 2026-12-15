@@ -70,4 +70,22 @@ describe("Button", () => {
     await userEvent.setup().tab();
     expect(screen.getByRole("button", { name: "Abrir" })).toHaveFocus();
   });
+  it("loading submit button does not submit its form", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <input aria-label="Nombre" />
+        <Button type="submit" loading>
+          Enviar
+        </Button>
+      </form>,
+    );
+    const button = screen.getByRole("button", { name: "Enviar" });
+    await user.click(button);
+    button.focus();
+    await user.keyboard("{Enter}");
+    await user.type(screen.getByRole("textbox", { name: "Nombre" }), "{Enter}");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 });

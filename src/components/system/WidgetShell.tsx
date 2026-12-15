@@ -2,11 +2,14 @@ import { useId, type ReactNode } from "react";
 import { Surface } from "../primitives/Surface";
 import "./widget-shell.css";
 
-type WidgetShellProps = {
+// Un error siempre trae su mensaje: sin él, el widget quedaría en blanco.
+type WidgetStatus =
+  | { status?: "ready" | "loading"; errorMessage?: never }
+  | { status: "error"; errorMessage: string };
+
+type WidgetShellProps = WidgetStatus & {
   size: "S" | "M" | "L";
   title: string;
-  status?: "ready" | "loading" | "error";
-  errorMessage?: string;
   // ponytail: selected es solo visual hasta que el modo de personalización (DOC-40 §14) defina su semántica.
   selected?: boolean;
   children?: ReactNode;
@@ -43,7 +46,12 @@ export function WidgetShell({
           <span />
         </div>
       )}
-      {status === "error" && <p className="ui-widget__error">{errorMessage}</p>}
+      {status === "error" && (
+        // role="alert": el paso de cargando a error se anuncia al lector de pantalla.
+        <p className="ui-widget__error" role="alert">
+          {errorMessage}
+        </p>
+      )}
       {status === "ready" && children}
     </Surface>
   );

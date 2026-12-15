@@ -1,5 +1,6 @@
 /* Botón (DOC-27, DOC-38 §27–28, DOC-40 §5–9, §16, §20). Solo consume tokens. */
 .ui-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -10,7 +11,9 @@
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font: var(--text-label);
+  color: var(--button-ink);
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     background-color var(--duration-1) var(--ease-standard),
     border-color var(--duration-1) var(--ease-standard);
@@ -23,7 +26,7 @@
 
 .ui-button[data-variant="primary"] {
   background: var(--color-signal);
-  color: var(--color-on-signal);
+  --button-ink: var(--color-on-signal);
 }
 
 .ui-button[data-variant="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -33,7 +36,7 @@
 .ui-button[data-variant="secondary"] {
   background: var(--material-liquid-fill);
   border-color: var(--material-border);
-  color: var(--color-ink-primary);
+  --button-ink: var(--color-ink-primary);
 }
 
 .ui-button[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -42,7 +45,7 @@
 
 .ui-button[data-variant="ghost"] {
   background: transparent;
-  color: var(--color-ink-primary);
+  --button-ink: var(--color-ink-primary);
 }
 
 .ui-button[data-variant="ghost"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -51,25 +54,35 @@
 
 .ui-button[data-variant="danger"] {
   background: var(--color-error);
-  color: var(--color-on-error);
+  --button-ink: var(--color-on-error);
+}
+
+.ui-button[data-variant="danger"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--color-error) 88%, var(--color-ink-primary));
 }
 
 /* Deshabilitado: retrocede sin depender de la opacidad y sigue legible (DOC-40 §16). */
 .ui-button:disabled {
   background: var(--color-surface-sunken);
   border: 1px dashed var(--color-line);
-  color: var(--color-ink-secondary);
+  --button-ink: var(--color-ink-secondary);
   cursor: not-allowed;
 }
 
+/* Cargando conserva la geometría (DOC-40 §20): la etiqueta sigue ocupando su espacio y sigue
+   siendo el nombre accesible, pero se vuelve transparente y el spinner queda centrado encima. */
 .ui-button[aria-busy="true"] {
+  color: transparent;
   cursor: progress;
 }
 
 .ui-button__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   inline-size: 1em;
   block-size: 1em;
-  border: 2px solid currentColor;
+  border: 2px solid var(--button-ink);
   border-inline-end-color: transparent;
   border-radius: var(--radius-pill);
   animation: ui-button-spin calc(var(--duration-3) * 3) linear infinite;
