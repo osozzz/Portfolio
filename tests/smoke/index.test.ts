@@ -29,7 +29,7 @@ describe("pre-paint appearance bootstrap", () => {
   it("is the first script in <head> and runs on its own, with no helpers or globals", async () => {
     const html = await home("en");
     const head = html.slice(0, html.indexOf("</head>"));
-    const scripts = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    const scripts = [...head.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)];
     expect(scripts.length).toBeGreaterThan(0);
     const code = scripts[0]![1]!;
     const attrs: Record<string, string> = {};
