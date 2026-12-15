@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Supported browser floor in DOC-50 (Chrome/Edge 111, Firefox 114, Safari/iOS 16.4); the client bundle now targets it instead of Astro's `esnext`, and the build fails if the effective target drifts from the documented table (#99).
 - `docs/STATUS.md`, a one-screen project status that `pnpm docs:validate` keeps fresh (fails after 30 days without an update) (#98).
 - Design tokens for color, spacing, radius, type, motion, focus and the four glass materials (with reduced and off transparency), the `Surface`, `Button` and `WidgetShell` components with component tests, and Storybook (with a docs page per component) to preview them in every theme and mode; its build runs in `quality / standard` (#90).
 - Bilingual CV pipeline: canonical content projected into RenderCV 2.8, EN/ES parity, one-page PDFs checked the way an ATS reads them, page previews, and the `quality / cv` check that publishes the PDFs as a run artifact (#93).

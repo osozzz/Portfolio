@@ -61,7 +61,7 @@ depends_on:
 decision_families:
   - TQE
 approved_at: 2026-11-25
-last_updated: 2026-11-25
+last_updated: 2026-12-15
 ---
 
 # DOC-50 — Testing & Quality Engineering Strategy
@@ -741,6 +741,22 @@ Baseline browser coverage:
 Broader cross-browser suites may run on merge/nightly/release if PR cost becomes excessive.
 
 A feature cannot silently become Chromium-only merely because development happened in Chrome.
+
+### Supported browser floor
+
+The production client bundle targets Vite 8's `baseline-widely-available` set (Baseline Widely Available on 2026-01-01):
+
+| Browser | Minimum version | Build target |
+|---|---|---|
+| Chrome | 111 | `chrome111` |
+| Edge | 111 | `edge111` |
+| Firefox | 114 | `firefox114` |
+| Safari | 16.4 | `safari16.4` |
+| Safari on iOS | 16.4 | `ios16.4` |
+
+Below this floor the site is not supported interactively, but the server-rendered HTML must stay readable and navigable without JavaScript.
+
+Astro 7 builds the client environment with `target: "esnext"`, so the floor is set explicitly by the `browserFloor()` Vite plugin (`browser-floor.mjs`). The same plugin fails any build whose effective client target differs from this table, and `tests/architecture/browser-floor.test.ts` checks that the plugin and this table stay identical. Raising the floor (for example on a Vite major) changes this table, the plugin constant and the CHANGELOG in the same PR.
 
 ---
 
