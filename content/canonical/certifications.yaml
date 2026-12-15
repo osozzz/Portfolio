@@ -31,7 +31,9 @@
   visibility: public
   privacy_class: PUBLIC
 - id: eafit-excel-diploma
-  name: "Diplomado: Gestión y análisis de datos usando Excel"
+  name:
+    en: "Diploma in Data Management and Analysis with Excel"
+    es: "Diplomado: Gestión y análisis de datos usando Excel"
   issuer: Universidad EAFIT
   issue_date: 2025-10-16
   credential_id: 268DE27AA002

@@ -134,7 +134,8 @@ export const educationSchema = z.strictObject({
 
 export const certificationSchema = z.strictObject({
   id,
-  name: text,
+  // El nombre oficial; en dos idiomas solo si el certificado no tiene un nombre único.
+  name: z.union([text, localized]),
   issuer: text,
   issue_date: date.nullable(),
   expiration_date: date.nullable().optional(),

@@ -1,0 +1,49 @@
+# Diseño del CV (DOC-37 §9): tema classic, una columna, Manrope y el acento del portafolio
+# (#287F7B) solo en el nombre y los títulos. Sin íconos esenciales ni fondos (DOC-37 §30).
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.2cm
+    bottom_margin: 1.2cm
+    left_margin: 1.6cm
+    right_margin: 1.6cm
+    show_footer: false
+    show_top_note: true
+  colors:
+    body: rgb(23, 28, 31)
+    name: rgb(40, 127, 123)
+    headline: rgb(95, 106, 112)
+    connections: rgb(23, 28, 31)
+    section_titles: rgb(40, 127, 123)
+    links: rgb(23, 28, 31)
+    top_note: rgb(95, 106, 112)
+  typography:
+    font_family: Manrope
+    alignment: left
+    line_spacing: 0.6em
+  links:
+    underline: false
+    show_external_link_icon: false
+  header:
+    # Solo el CV en español lleva foto (cv/selection.yaml); sin foto, estas medidas no aplican.
+    photo_width: 2.6cm
+    photo_position: left
+    space_below_name: 0.3cm
+    space_below_headline: 0.2cm
+    space_below_connections: 0.3cm
+    connections:
+      show_icons: false
+      display_urls_instead_of_usernames: true
+      separator: "·"
+      space_between_connections: 0.2cm
+  section_titles:
+    space_above: 0.38cm
+    space_below: 0.25cm
+  sections:
+    space_between_regular_entries: 0.75em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 3.4cm
+    # Ancho para "Bachelor's" / "Pregrado" sin que se monten sobre la institución.
+    degree_width: 1.9cm

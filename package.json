@@ -30,7 +30,12 @@
     "db:reset": "supabase db reset",
     "db:lint": "supabase db lint --schema public --fail-on warning",
     "db:types": "supabase gen types typescript --local > src/lib/server/db/database.types.ts",
-    "test:db": "supabase test db"
+    "test:db": "supabase test db",
+    "cv:project": "node scripts/cv/project.ts",
+    "cv:validate": "node scripts/cv/project.ts && node scripts/cv/rendercv.ts",
+    "cv:build": "node scripts/cv/project.ts && node scripts/cv/build.ts",
+    "cv:preview": "node scripts/cv/project.ts && node scripts/cv/build.ts --preview",
+    "cv:verify": "uv run --project cv python -I cv/scripts/verify.py"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",

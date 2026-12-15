@@ -1,0 +1,4 @@
+locale:
+  language: english
+  # Las mismas de src/lib/cv/projection.ts (una prueba lo exige).
+  month_abbreviations: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

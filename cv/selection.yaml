@@ -1,0 +1,30 @@
+# Qué habilidades entran al CV y en qué grupos (DOC-37 §26, CVP-004). El portafolio sigue mostrando
+# todas; aquí van las que respaldan el perfil de backend e integraciones, en 3 líneas.
+skills:
+  - label: { en: "Programming & frameworks", es: "Programación y frameworks" }
+    ids:
+      [skill-python, skill-typescript, skill-javascript, skill-java, skill-go, skill-dart,
+       skill-nextjs, skill-react, skill-django, skill-flutter]
+  - label: { en: "Data & cloud", es: "Datos y nube" }
+    ids: [skill-postgresql, skill-mongodb, skill-mysql, skill-aws, skill-gcp]
+  - label: { en: "Integrations & tools", es: "Integraciones y herramientas" }
+    ids:
+      [skill-rest-apis, skill-oauth, skill-webhooks, skill-zoho-creator, skill-docker, skill-git,
+       skill-ci-cd, skill-linux]
+
+# Resumen corto de cada proyecto, solo para el CV (el portafolio usa el pitch completo). La patente y
+# las tecnologías se agregan solas.
+projects:
+  domus:
+    en: "Web and mobile platform to run residential communities: billing, reservations, maintenance and resident notifications."
+    es: "Plataforma web y móvil para administrar conjuntos residenciales: facturación, reservas, mantenimiento y avisos a residentes."
+  pase-track:
+    en: "Auditable management system for a driving school, with scheduling, attendance and evaluations by role."
+    es: "Sistema auditable de gestión para una academia de conducción, con agenda, asistencia y evaluaciones por rol."
+  eventify:
+    en: "Website for an event services company in Medellín: weddings, corporate events and concerts."
+    es: "Sitio web para una empresa de servicios de eventos en Medellín: bodas, eventos corporativos y conciertos."
+
+# Foto solo en el CV en español (decisión del 15/12/2026); el archivo vive en cv/photo/, sin metadatos.
+photo:
+  es: alejandro-osorno.jpg

@@ -45,7 +45,7 @@ depends_on:
 decision_families:
   - RDX
 approved_at: 2026-11-25
-last_updated: 2026-12-06
+last_updated: 2026-12-14
 ---
 
 # DOC-51 — Repository, CI/CD & Developer Experience Implementation
@@ -740,6 +740,7 @@ pnpm verify:deep
 pnpm cv:project
 pnpm cv:validate
 pnpm cv:build
+pnpm cv:preview
 pnpm cv:verify
 
 pnpm supabase:start
@@ -2563,7 +2564,7 @@ The repository includes Storybook from V0. CI at minimum verifies that Storybook
 
 `public/cv/*.pdf` and generated preview artifacts are build outputs and are **not committed** in the V0/V1.x baseline. CI validates/renders both locales and attaches changed CV artifacts for review; the deployment build runs the same pinned RenderCV pipeline before the Astro build packages public artifacts.
 
-V0 bootstrap must prove the selected Vercel build image can run the pinned RenderCV toolchain reproducibly. If that gate fails, change the deployment artifact choreography deliberately; do not silently commit stale PDF binaries as a workaround.
+V0 bootstrap must prove the selected Vercel build image can run the pinned RenderCV toolchain reproducibly. #93 proves the pipeline from a clean checkout in GitHub Actions (`quality / cv`); the Vercel build-image check is still open and lands with the first deployment that serves the PDFs. If that gate fails, change the deployment artifact choreography deliberately; do not silently commit stale PDF binaries as a workaround.
 
 
 ---

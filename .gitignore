@@ -51,3 +51,8 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# CV: proyecciones y PDF generados (DOC-37 §15–16)
+cv/generated/
+public/cv/
+cv/.venv/

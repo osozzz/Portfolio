@@ -18,7 +18,7 @@ depends_on:
   - DOC-36
 decision_families:
   - CVP
-last_updated: 2026-11-25
+last_updated: 2026-12-14
 approved_at: 2026-11-25
 ---
 
@@ -81,36 +81,31 @@ RenderCV source files are treated as **build inputs/projections**, not a second 
 
 ---
 
-## 4. Proposed repository structure
+## 4. Repository structure
+
+As implemented in #93 (the original proposal kept committed projections in `cv/source/`; CVP-031 replaced that with generated ones):
 
 ```text
 cv/
 ├── README.md
-├── source/
-│   ├── cv.en.yaml
-│   └── cv.es.yaml
+├── pyproject.toml, uv.lock, .python-version   # pinned toolchain (CVP-028)
+├── fonts/                                     # Manrope Regular/Bold + OFL.txt
 ├── design/
 │   └── portfolio-theme.yaml
 ├── locale/
 │   ├── en.yaml
 │   └── es.yaml
-├── settings/
-│   └── settings.yaml
-├── generated/
-│   └── .gitkeep
-└── scripts/
-    ├── project-cv-content.*
-    ├── validate-cv.*
-    ├── build-cv.*
-    └── verify-artifacts.*
+├── scripts/
+│   └── verify.py                              # ATS-style PDF checks + meta.json
+└── generated/                                 # git-ignored: projections, fonts copy, previews, meta.json
+
+src/lib/cv/projection.ts                       # canonical → RenderCV projection + EN/ES parity
+scripts/cv/{project,rendercv,build}.ts         # pnpm cv:* entry points
 
 public/
-└── cv/
+└── cv/                                        # git-ignored build output
     ├── Alejandro-Osorno-CV-EN.pdf
-    ├── Alejandro-Osorno-CV-ES.pdf
-    └── previews/
-        ├── en/
-        └── es/
+    └── Alejandro-Osorno-CV-ES.pdf
 ```
 
 Exact script language is a technical implementation decision. The repository-level contract is what matters.
@@ -813,6 +808,12 @@ Those can be decided without changing the canonical-source architecture.
 | `CVP-025` | Dependency/license/security governance applies to the CV toolchain |
 | `CVP-026` | Implementation tooling must consult DOC-36 and DOC-37 before CV changes |
 | `CVP-027` | Future role-specific or additional-language variants require explicit product decisions |
+| `CVP-028` | The toolchain is RenderCV 2.8 with pypdf 7.3.1 on Python 3.13, pinned in `cv/pyproject.toml` and `cv/uv.lock`; CI installs uv 0.13.9 and runs with `UV_LOCKED=1` |
+| `CVP-029` | The design is RenderCV's `classic` theme: one column, Manrope (OFL, bundled), 10 pt body, accent `#287F7B` only on the name and section titles; spacing may tighten, the type size may not |
+| `CVP-030` | Each locale fits on one A4 page; `cv:verify` fails on a second page, and the projection compacts (spoken languages as the last Skills line, project stack inside its summary) before any data is dropped |
+| `CVP-031` | RenderCV projections are generated into the git-ignored `cv/generated/` on every run and never committed or hand-edited |
+| `CVP-032` | `cv:verify` writes `cv/generated/meta.json` (locale, path, content date, content revision, pages); the content date is the last commit that touched `content/canonical/` |
+| `CVP-033` | ATS readiness comes from real text, standard section titles, real keywords and PDF metadata, checked by text extraction; hidden text and keyword stuffing are never used |
 
 ---
 

@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 92,
-    "total_hashed_bytes": 1644927
+    "total_hashed_bytes": 1646605
   },
   "files": [
     {
@@ -905,8 +905,8 @@
     },
     {
       "path": "docs/03-visual-design/DOC-37-rendercv-pipeline.md",
-      "bytes": 21058,
-      "sha256": "255eace086324ee9683f708df6511f48f82ede8f80d8528b6cba916da6ee4f48",
+      "bytes": 22537,
+      "sha256": "6ef4e6e7c1e6d6f5c8690aeb032c8955d022bfada518fe8e0eb8966da71d8db3",
       "record_id": "DOC-37",
       "record_type": "document",
       "title": "RenderCV Pipeline",
@@ -926,7 +926,7 @@
       "decision_families": [
         "CVP"
       ],
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-14",
       "approved_at": "2026-11-25"
     },
     {
@@ -1518,8 +1518,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-51-repository-cicd-developer-experience-implementation.md",
-      "bytes": 85866,
-      "sha256": "94951a43401974649fa09ad931741448039ddbf394e584da985413aa2ff0d793",
+      "bytes": 86065,
+      "sha256": "c35b18f16b4d2b4730958d04b65a96485380fa377eeeea72f5dd123201a57c5a",
       "record_id": "DOC-51",
       "record_type": "document",
       "title": "Repository, CI/CD & Developer Experience Implementation",
@@ -1564,7 +1564,7 @@
         "RDX"
       ],
       "approved_at": "2026-11-25",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-14"
     },
     {
       "path": "docs/04-technical-architecture/README.md",
