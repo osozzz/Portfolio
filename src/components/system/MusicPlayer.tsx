@@ -35,6 +35,9 @@ export function MusicPlayer({
   const state = useSyncExternalStore(subscribe, $music.get, () => initial);
   const box = useRef<HTMLSpanElement>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const control = useRef<HTMLButtonElement>(null);
+  // Solo se reanuda al volver a la pestaña lo que pausó la pestaña, no lo que pausó la persona.
+  const pausedByHidden = useRef(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -58,6 +61,11 @@ export function MusicPlayer({
       source.type = type;
       el.append(source);
     }
+    // El estado sigue al elemento real: teclas multimedia, audífonos o el sistema también pausan.
+    el.addEventListener("play", () => $music.set({ ...$music.get(), playing: true }));
+    el.addEventListener("pause", () => {
+      if (!pausedByHidden.current) $music.set({ ...$music.get(), playing: false });
+    });
     box.current.append(el);
     audio.current = el;
     return el;
@@ -82,6 +90,8 @@ export function MusicPlayer({
   }
 
   function choose(choice: MusicChoice) {
+    // Responder el aviso lo desmonta; el foco pasa al control de sonido en vez de caer al body.
+    if (document.activeElement?.closest(".music-prompt")) control.current?.focus();
     writeMusicChoice(choice, storage());
     $music.set({ ...$music.get(), choice });
     if (choice === "on") start();
@@ -94,10 +104,14 @@ export function MusicPlayer({
   // Pestaña oculta: pausa; al volver, sigue si la música estaba sonando.
   useEffect(() => {
     const onVisibility = () => {
-      const { choice, playing } = $music.get();
-      if (!playing || choice !== "on") return;
-      if (document.hidden) audio.current?.pause();
-      else void audio.current?.play()?.catch(() => {});
+      if (document.hidden) {
+        if (!$music.get().playing) return;
+        pausedByHidden.current = true;
+        audio.current?.pause();
+      } else if (pausedByHidden.current) {
+        pausedByHidden.current = false;
+        void audio.current?.play()?.catch(() => $music.set({ ...$music.get(), playing: false }));
+      }
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
@@ -110,7 +124,7 @@ export function MusicPlayer({
     <div className="music">
       {/* Contenedor propio del <audio>: React nunca pinta hijos aquí, así no choca con el nodo creado a mano. */}
       <span ref={box} />
-      <button type="button" aria-pressed={on} disabled={!ready} onClick={toggle}>
+      <button ref={control} type="button" aria-pressed={on} disabled={!ready} onClick={toggle}>
         {labels.control}
       </button>
       {ready && state.choice === null && (

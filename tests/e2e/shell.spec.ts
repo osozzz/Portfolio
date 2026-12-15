@@ -132,15 +132,16 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("audio")).toHaveCount(0);
       await control.click();
       await expect(page.locator("audio")).toHaveCount(1);
+      // Si el motor puede decodificar la pista, debe estar sonando; un error de códec no cuenta como pausa.
       await expect
         .poll(() =>
           page
             .locator("audio")
             .evaluate((a: HTMLAudioElement) =>
-              a.paused || a.error !== null ? "stopped" : "playing",
+              a.error ? "error" : a.paused ? "paused" : "playing",
             ),
         )
-        .toMatch(/playing|stopped/);
+        .not.toBe("paused");
     });
 
     test("reduced motion keeps the shell alive", async ({ page }) => {
@@ -209,4 +210,94 @@ test("switching language re-renders persisted islands with the new labels", asyn
   await expect(page.getByRole("button", { name: "Música" })).toBeVisible();
   await expect(page.getByRole("group", { name: "Apariencia" })).toBeVisible();
   expect(await islandIds(page)).toEqual(before);
+});
+
+test("without WebGL the stage disappears quietly and the shell keeps working", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (type.startsWith("webgl")) return null;
+      return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof original;
+  });
+  await page.goto("/en");
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  expect(errors).toEqual([]);
+  await go(page, "en", "contact");
+  await arrived(page);
+  await expect(page.getByRole("button", { name: "Music" })).toBeEnabled();
+});
+
+for (const vt of [true, false]) {
+  test(`the chosen appearance survives every swap without a flash (view transitions: ${vt})`, async ({
+    page,
+  }) => {
+    await page.addInitScript((keepVT) => {
+      localStorage.setItem(
+        "portfolio.appearance.v1",
+        JSON.stringify({ v: 1, theme: "dark", transparency: "off", motion: "reduced" }),
+      );
+      if (!keepVT)
+        delete (Document.prototype as { startViewTransition?: unknown }).startViewTransition;
+      // Registra el tema en cada cuadro pintado: un destello sería un cuadro con otro valor.
+      const w = window as unknown as { __frames: (string | null)[] };
+      w.__frames = [];
+      const tick = () => {
+        w.__frames.push(document.documentElement.getAttribute("data-theme"));
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, vt);
+    await page.goto("/en");
+    for (const to of ["project", "contact", "home"] as const) {
+      await go(page, "en", to);
+      await arrived(page);
+      const html = page.locator("html");
+      await expect(html).toHaveAttribute("data-theme", "dark");
+      await expect(html).toHaveAttribute("data-transparency", "off");
+      await expect(html).toHaveAttribute("data-motion", "reduced");
+    }
+    const frames = await page.evaluate(
+      () => (window as unknown as { __frames: (string | null)[] }).__frames,
+    );
+    expect(frames.length).toBeGreaterThan(0);
+    expect([...new Set(frames)]).toEqual(["dark"]);
+  });
+}
+
+test("the site's Reduced motion turns off the route transition even if the system allows motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    localStorage.setItem("portfolio.appearance.v1", JSON.stringify({ v: 1, motion: "reduced" }));
+    const w = window as unknown as { __vt?: number[] };
+    const original = document.startViewTransition?.bind(document);
+    if (!original) return;
+    document.startViewTransition = ((arg: never) => {
+      const t = original(arg);
+      void t.ready.then(() => {
+        w.__vt = document
+          .getAnimations()
+          .filter((a) =>
+            (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition"),
+          )
+          .map((a) => Number(a.effect?.getComputedTiming().duration ?? 0));
+      });
+      return t;
+    }) as typeof document.startViewTransition;
+  });
+  await page.goto("/en");
+  await go(page, "en", "project");
+  await arrived(page);
+  const durations = await page.evaluate(() => (window as unknown as { __vt?: number[] }).__vt);
+  test.skip(durations === undefined, "this engine has no View Transition API");
+  expect(durations!.filter((d) => d > 0)).toEqual([]);
 });

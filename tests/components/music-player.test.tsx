@@ -106,4 +106,30 @@ describe("MusicPlayer", () => {
     expect(pause).toHaveBeenCalled();
     expect(readMusicChoice(localStorage)).toBe("off");
   });
+  it("answering the prompt moves focus to the sound control", async () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "No" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Music" }));
+  });
+
+  it("follows pauses that come from outside (media keys) and does not resume them", async () => {
+    const { container } = render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    const audio = container.querySelector("audio")!;
+    act(() => void audio.dispatchEvent(new Event("pause")));
+    expect($music.get().playing).toBe(false);
+    act(() => setHidden(true));
+    act(() => setHidden(false));
+    expect(play).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(readMusicChoice(localStorage)).toBe("on");
+  });
+
+  it("a rejected play() leaves the player stopped", async () => {
+    play.mockImplementationOnce(() => Promise.reject(new Error("NotAllowedError")));
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    expect($music.get().playing).toBe(false);
+  });
 });

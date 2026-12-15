@@ -17,3 +17,11 @@ select {
   z-index: -1;
   pointer-events: none;
 }
+
+/* Movimiento "Reducido" elegido en el sitio (#106): también apaga la transición de ruta del
+   ClientRouter (#114), que por sí sola solo respeta prefers-reduced-motion del sistema. */
+:root[data-motion="reduced"]::view-transition-group(*),
+:root[data-motion="reduced"]::view-transition-old(*),
+:root[data-motion="reduced"]::view-transition-new(*) {
+  animation: none !important;
+}
