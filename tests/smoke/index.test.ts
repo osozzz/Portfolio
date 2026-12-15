@@ -1,4 +1,6 @@
+import { getContainerRenderer } from "@astrojs/react/container-renderer";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { loadRenderers } from "astro:container";
 import { describe, expect, it, vi } from "vitest";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 import HomePage from "../../src/pages/[locale]/index.astro";
@@ -10,7 +12,9 @@ vi.mock("../../src/lib/server/content.ts", () => ({
 }));
 
 async function home(locale: "en" | "es") {
-  const container = await AstroContainer.create();
+  const container = await AstroContainer.create({
+    renderers: await loadRenderers([getContainerRenderer()]),
+  });
   // Con getStaticPaths, Astro tipa las props de la página como never; el contenedor la renderiza igual.
   return container.renderToString(
     HomePage as unknown as Parameters<typeof container.renderToString>[0],
@@ -26,8 +30,9 @@ describe("home page per locale", () => {
     const html = await home(locale);
     expect(html).toContain("Alejandro Osorno");
     expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`));
-    // Sin islas; el único script es el que guarda el idioma elegido.
-    expect(html).not.toContain("astro-island");
+    // Una sola isla: el control de apariencia (#106). El resto es HTML estático.
+    expect(html.match(/<astro-island /g)).toHaveLength(1);
+    expect(html).toMatch(/<astro-island [^>]*component-export="AppearanceControls"/);
     expect(html).not.toContain("is:inline");
     // El selector y el salto al contenido viven en un landmark (axe region).
     expect(html).toMatch(
@@ -57,7 +62,9 @@ describe("home page per locale", () => {
 
 describe("not found page", () => {
   it("is bilingual, has no canonical and links to both homes", async () => {
-    const container = await AstroContainer.create();
+    const container = await AstroContainer.create({
+      renderers: await loadRenderers([getContainerRenderer()]),
+    });
     const html = await container.renderToString(NotFoundPage);
     expect(html).toContain("Page not found");
     expect(html).toContain("No encontramos esta página");
