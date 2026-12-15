@@ -54,9 +54,12 @@ describe("home page per locale", () => {
     const html = await home(locale);
     expect(html).toContain("Alejandro Osorno");
     expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`));
-    // Una sola isla: el control de apariencia (#106). El resto es HTML estático.
-    expect(html.match(/<astro-island /g)).toHaveLength(1);
-    expect(html).toMatch(/<astro-island [^>]*component-export="AppearanceControls"/);
+    // Tres islas persistentes del shell (#106, #114): apariencia, música y escena 3D. El resto es HTML estático.
+    const islands = [...html.matchAll(/<astro-island [^>]*component-export="(\w+)"/g)].map(
+      (m) => m[1],
+    );
+    expect(islands.sort()).toEqual(["AppearanceControls", "MusicPlayer", "ThreeStage"]);
+    expect(html).toMatch(/<astro-island [^>]*component-export="ThreeStage"[^>]*client="idle"/);
     expect(html).not.toContain("is:inline");
     // El selector y el salto al contenido viven en un landmark (axe region).
     expect(html).toMatch(

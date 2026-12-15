@@ -9,3 +9,11 @@ body {
 select {
   font: inherit;
 }
+
+/* Escena 3D de fondo (#114): detrás del contenido y sin recibir clics. */
+.three-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
