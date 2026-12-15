@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, type Locale } from "../../../lib/i18n/locales.ts";
+import { t } from "../../../lib/i18n/messages.ts";
+
+// Un proyecto sintético por idioma (#114); los reales llegan con el detalle de proyecto (#101).
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale, slug: "sample-project" } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<BaseLayout title={t(locale, "sample.title")} locale={locale} path="/projects/sample-project">
+  <h1>{t(locale, "sample.title")}</h1>
+  <p>{t(locale, "sample.summary")}</p>
+</BaseLayout>
