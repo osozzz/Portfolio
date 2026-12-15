@@ -91,6 +91,14 @@ describe("route budgets (DOC-49)", () => {
     expect(measureRoutes(d)[0]?.jsBytes).toBe(gz(code));
   });
 
+  it("counts inline scripts regardless of tag case or closing-tag spacing", () => {
+    const code = `console.log("${noise(200)}");`;
+    const d = dist({
+      "index.html": page(`<SCRIPT>${code}</SCRIPT ><Script type="Module">${code}</script >`),
+    });
+    expect(measureRoutes(d)[0]?.jsBytes).toBe(gz(code) * 2);
+  });
+
   it("measures the static folder of an adapter build when it exists", () => {
     expect(staticRoot(dist({ "client/en/index.html": page("") }))).toMatch(/client$/);
     const flat = dist({ "index.html": page("") });
