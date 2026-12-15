@@ -53,6 +53,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
+      - run: pnpm storybook:build
       - run: pnpm test:perf
       - run: pnpm test:e2e
       - run: pnpm test:a11y
@@ -73,11 +74,11 @@ jobs:
             echo "|---|---|"
             echo "| FAST (format, lint, typecheck, content, docs, unit) | ${{ needs.fast.result }} |"
             if [ "${{ needs.fast.result }}" = "success" ]; then
-              echo "| Production build, route budgets, Chromium smoke, axe | ${{ job.status }} |"
+              echo "| Production build, Storybook build, route budgets, Chromium smoke, axe | ${{ job.status }} |"
             else
-              echo "| Production build, route budgets, Chromium smoke, axe | NOT RUN — quality / fast failed |"
+              echo "| Production build, Storybook build, route budgets, Chromium smoke, axe | NOT RUN — quality / fast failed |"
             fi
-            echo "| Component tests | NOT RUN — Storybook not set up yet (#90) |"
+            echo "| Component tests | Runs in FAST (test:component, inside test:unit) |"
             echo "| Database reset, pgTAP and lint | Runs in quality / database |"
             echo "| Canonical content validation | Runs in FAST (content:validate) |"
             echo "| RenderCV build checks | Runs in quality / cv |"

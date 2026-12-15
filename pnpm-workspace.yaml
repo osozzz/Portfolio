@@ -7,3 +7,7 @@ overrides:
   path-to-regexp@6.1.0: 6.3.0
   tar: 8.1.8
   css-what: 8.1.0
+# esbuild (lo trae Storybook) funciona con su binario de optionalDependencies; su postinstall
+# solo lo verifica, así que no hace falta dejar correr scripts de instalación.
+allowBuilds:
+  esbuild: false

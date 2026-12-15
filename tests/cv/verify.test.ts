@@ -61,7 +61,8 @@ const verify = (dir: string) =>
     { env, encoding: "utf8" },
   );
 
-describe.skipIf(!hasUv)("cv/scripts/verify.py", () => {
+// Cada prueba lanza uv y Python; con toda la suite en paralelo el primer arranque supera los 5 s por defecto.
+describe.skipIf(!hasUv)("cv/scripts/verify.py", { timeout: 60_000 }, () => {
   it("rejects a CV longer than one page", () => {
     const run = verify(workspace(2));
     expect(run.status).toBe(1);

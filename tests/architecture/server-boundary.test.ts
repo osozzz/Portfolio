@@ -16,7 +16,8 @@ const importing = (source: string) => `import db from "${source}";\nexport defau
 const astroScript = (source: string) =>
   `<script>\n  import db from "${source}";\n  console.log(db);\n</script>\n`;
 
-describe("server/client boundary", () => {
+// Cada prueba corre ESLint de verdad; con toda la suite en paralelo puede pasar de los 5 s por defecto.
+describe("server/client boundary", { timeout: 30_000 }, () => {
   it("rejects server imports from client code", async () => {
     expect(await boundaryErrors("src/components/Demo.tsx", importing("../lib/server/db"))).toBe(1);
     // El servidor sí puede importar su propio código.

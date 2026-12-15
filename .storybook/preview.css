@@ -1,0 +1,6 @@
+/* Lienzo de las historias: el mismo fondo, tinta y texto base que usará el sitio. */
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font: var(--text-body);
+}

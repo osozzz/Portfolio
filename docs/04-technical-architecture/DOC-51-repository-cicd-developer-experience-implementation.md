@@ -2560,6 +2560,8 @@ Correctness does not depend on Vercel and database jobs finishing in a fixed ord
 
 The repository includes Storybook from V0. CI at minimum verifies that Storybook builds successfully. Stories are required for system primitives/components whose state matrix cannot be reviewed efficiently only through full pages. Storybook deployment to a public hosted URL is **not** required by the baseline.
 
+Delivered in #90: Storybook 11 (`@storybook/react-vite`, CSF 4) with toolbar globals for theme, locale, motion and transparency and the four width modes, stories and an autodocs page (`@storybook/addon-docs`) for `Surface`, `Button` and `WidgetShell` that links each component to its contract, telemetry, update checks and what's-new notifications disabled, `public/` not copied into the build, and `pnpm storybook:build` inside `verify:standard` and `quality / standard`. Component tests (`pnpm test:component`) use Vitest, Testing Library and jsdom and run in FAST.
+
 ## RenderCV generated-artifact repository policy
 
 `public/cv/*.pdf` and generated preview artifacts are build outputs and are **not committed** in the V0/V1.x baseline. CI validates/renders both locales and attaches changed CV artifacts for review; the deployment build runs the same pinned RenderCV pipeline before the Astro build packages public artifacts.

@@ -1001,6 +1001,8 @@ Representative baselines include:
 
 Visual tests run in a controlled environment because fonts, browser version and OS rendering differences can create noise.
 
+**Current state (V0, #90): not configured.** No visual baseline exists yet and no screenshot service is active. The planned path reuses what is already in the repository: Playwright `toHaveScreenshot` against the static Storybook build (`storybook-static/iframe.html?id=<story-id>&globals=<theme/motion/transparency>`), in the same pinned Chromium that `quality / standard` installs, with baselines generated in CI rather than on developer machines. It activates with the first stable screen from the architecture prototypes (#95); until then, review uses the stories and the component tests (`pnpm test:component`).
+
 ---
 
 ## 45. Visual baseline governance
