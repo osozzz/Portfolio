@@ -1,0 +1,12 @@
+---
+// Script bloqueante en <head>: aplica la apariencia guardada antes del primer pintado. Queda
+// expuesto como window.__applyAppearance para volver a aplicarlo tras navegar con el
+// ClientRouter (#114). Su hash se registra para un CSP sin unsafe-inline (DOC-47 §27).
+import { createHash } from "node:crypto";
+import { applyAppearance } from "../../lib/preferences/bootstrap.ts";
+
+const code = `window.__applyAppearance=${applyAppearance.toString()};window.__applyAppearance(document,window);`;
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(code).digest("base64")}`);
+---
+
+<script is:inline set:html={code} />

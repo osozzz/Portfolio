@@ -1,4 +1,4 @@
-/* Lienzo de las historias: el mismo fondo, tinta y texto base que usará el sitio. */
+/* Lienzo base del sitio y de Storybook: fondo, tinta y texto desde los tokens. */
 body {
   background: var(--color-canvas);
   color: var(--color-ink-primary);

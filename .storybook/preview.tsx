@@ -1,7 +1,7 @@
 import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
 import "../src/styles/tokens.css";
-import "./preview.css";
+import "../src/styles/global.css";
 
 // Modos del sistema (DOC-42 §Storybook): tema, idioma, movimiento y transparencia.
 // El decorador los aplica en <html> igual que lo hará el sitio.
