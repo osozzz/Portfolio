@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t } from "../lib/i18n/messages.ts";
+
+// Cualquier ruta sin idioma válido (p. ej. /fr) llega aquí: no se adivina el idioma (DOC-10 §3A).
+---
+
+<BaseLayout title={`${t("en", "notFound.title")} · ${t("es", "notFound.title")}`} locale="en">
+  <h1>{t("en", "notFound.title")}</h1>
+  <p>
+    {t("en", "notFound.body")} <a href="/en">{t("en", "notFound.home")}</a>
+  </p>
+  <section lang="es">
+    <h2>{t("es", "notFound.title")}</h2>
+    <p>
+      {t("es", "notFound.body")} <a href="/es">{t("es", "notFound.home")}</a>
+    </p>
+  </section>
+</BaseLayout>

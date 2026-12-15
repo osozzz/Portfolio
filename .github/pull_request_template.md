@@ -17,6 +17,7 @@ Closes #
 - [ ] Accessibility was checked for affected UI.
 - [ ] Responsive behavior was checked for affected UI.
 - [ ] Visual changes include screenshots/recordings when useful.
+- [ ] If routing changed: `curl -sI <preview-url>/` on the Vercel preview returns `307` with `cache-control: private, no-store`.
 
 ## Impact
 

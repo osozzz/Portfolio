@@ -33,11 +33,17 @@ export function measureRoutes(distDir: string): RouteBudget[] {
   return pages.map((page) => {
     const html = readFileSync(page, "utf8");
     const missing: string[] = [];
-    const inline = attr(html, /<script\b[^>]*\btype="module"[^>]*>([\s\S]*?)<\/script>/g).filter(
-      Boolean,
-    );
+    // Scripts inline ejecutables (clásicos y módulos, sin importar mayúsculas); ld+json no cuenta.
+    const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)]
+      .filter(([, attrs = ""]) => !/(?:^|\s)src=/i.test(attrs))
+      .filter(([, attrs = ""]) => {
+        const type = /\btype="([^"]*)"/i.exec(attrs)?.[1]?.toLowerCase();
+        return type === undefined || type === "module" || type === "text/javascript";
+      })
+      .map(([, , code = ""]) => code)
+      .filter((code) => code.trim());
     const entries = [
-      ...attr(html, /<script\b[^>]*\bsrc="([^"]+)"/g),
+      ...attr(html, /<script\b[^>]*\ssrc="([^"]+)"/gi),
       ...attr(html, /<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g),
       ...attr(html, /\b(?:component|renderer|before-hydration)-url="([^"]+)"/g),
       ...inline.flatMap((code) => attr(code, STATIC_IMPORT)),
@@ -94,13 +100,19 @@ export function checkBudgets(routes: RouteBudget[]): { failures: string[]; warni
 }
 
 // CLI: node scripts/budget.ts (requiere un pnpm build previo).
+// Con un adaptador (Vercel), lo que se sirve como archivo estático queda en dist/client.
+export function staticRoot(distDir: string): string {
+  const client = join(distDir, "client");
+  return existsSync(client) ? client : distDir;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const dist = join(process.cwd(), "dist");
   if (!existsSync(dist)) {
     console.error("dist/ not found: run pnpm build first");
     process.exit(1);
   }
-  const routes = measureRoutes(dist);
+  const routes = measureRoutes(staticRoot(dist));
   console.table(
     routes.map((r) => ({ route: r.route, "JS (gzip)": r.jsBytes, "CSS (gzip)": r.cssBytes })),
   );

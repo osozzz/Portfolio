@@ -11,7 +11,7 @@ depends_on:
   - DOC-09
 decision_families:
   - L10N
-last_updated: 2026-11-25
+last_updated: 2026-12-15
 approved_at: 2026-11-25
 ---
 
@@ -72,6 +72,10 @@ Canonical content always lives under locale-prefixed routes. Root `/` is a redir
 Root responds with a **307 temporary redirect** to `/en` or `/es`, uses no geolocation, and is not itself canonical content. The redirect response is private/non-cacheable (`Cache-Control: private, no-store`) and varies on `Cookie, Accept-Language` as applicable.
 
 Language switching on a locale-prefixed page updates `portfolio_locale` and preserves the equivalent route/context. `hreflang` includes `en` and `es`; `x-default` points to the deterministic default `/en`, not to the negotiation endpoint.
+
+An unsupported locale prefix (for example `/fr` or `/fr/projects`) returns **404** with the bilingual not-found page. The locale is never guessed and no redirect is issued, so no duplicate URL exists for search engines.
+
+`portfolio_locale` is set only by an explicit choice in the language switch: `Path=/; Max-Age=31536000; SameSite=Lax`, plus `Secure` over HTTPS. It stores nothing but `en` or `es`, is never sent to third parties and only affects the root redirect, so it is a strictly functional preference that needs no consent banner; the V1.0 privacy notice (ADR-008) lists it. Without JavaScript the switch still navigates; only the root stops remembering the choice. An invalid cookie value is ignored, never reflected into the redirect.
 
 
 ## 4. Content source model

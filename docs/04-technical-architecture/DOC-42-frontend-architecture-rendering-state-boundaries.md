@@ -42,7 +42,7 @@ depends_on:
   - ADR-002
 decision_families:
   - FEA
-last_updated: 2026-11-25
+last_updated: 2026-12-15
 approved_at: 2026-11-25
 ---
 
@@ -1257,6 +1257,8 @@ Root `/` is redirect-only and follows DOC-10 exactly: explicit `portfolio_locale
 Once on a localized route, locale switching preserves the semantic destination and relevant route parameters where that route exists in both locales.
 
 Technical route slugs remain the approved stable English slugs unless a future ADR explicitly introduces localized pathnames.
+
+Implementation (V0, #89): the locale registry, root negotiation and equivalent-path logic live in `src/lib/i18n/locales.ts`; message catalogs in `src/i18n/{en,es}.json` with `t()` in `src/lib/i18n/messages.ts`, and `pnpm content:validate` fails on a key missing in either locale. Root `/` is the on-demand endpoint `src/pages/index.ts`; pages live under `src/pages/[locale]/` and are prerendered per locale. Because `astro preview` does not support the Vercel adapter once a route is on-demand, browser tests serve `dist/client` with `scripts/serve-static.ts`, and the root redirect is tested directly against the endpoint.
 
 ---
 

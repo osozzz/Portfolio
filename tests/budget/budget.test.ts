@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
-import { checkBudgets, measureRoutes } from "../../scripts/budget.ts";
+import { checkBudgets, measureRoutes, staticRoot } from "../../scripts/budget.ts";
 
 const KB = 1024;
 const dirs: string[] = [];
@@ -79,6 +79,30 @@ describe("route budgets (DOC-49)", () => {
       (f) => gzipSync(readText(d, `_astro/${f}`)).length,
     );
     expect(route?.jsBytes).toBe(files.reduce((a, b) => a + b, 0) + gz(inline));
+  });
+
+  it("counts classic inline scripts too, but not JSON data blocks", () => {
+    const code = `document.cookie = "a=${noise(200)}";`;
+    const d = dist({
+      "index.html": page(
+        `<script>${code}</script><script type="application/ld+json">{"a":"${noise(300)}"}</script>`,
+      ),
+    });
+    expect(measureRoutes(d)[0]?.jsBytes).toBe(gz(code));
+  });
+
+  it("counts inline scripts regardless of tag case or closing-tag spacing", () => {
+    const code = `console.log("${noise(200)}");`;
+    const d = dist({
+      "index.html": page(`<SCRIPT>${code}</SCRIPT ><Script type="Module">${code}</script\t\n bar>`),
+    });
+    expect(measureRoutes(d)[0]?.jsBytes).toBe(gz(code) * 2);
+  });
+
+  it("measures the static folder of an adapter build when it exists", () => {
+    expect(staticRoot(dist({ "client/en/index.html": page("") }))).toMatch(/client$/);
+    const flat = dist({ "index.html": page("") });
+    expect(staticRoot(flat)).toBe(flat);
   });
 
   it("fails when a referenced local asset is missing", () => {

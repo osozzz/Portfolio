@@ -22,13 +22,13 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1652317
+    "total_hashed_bytes": 1654079
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 8083,
-      "sha256": "b0c3719e42485b8f714166bb54c84727e9538dae9374255f4bdf5b2d57309f93"
+      "bytes": 8149,
+      "sha256": "590db1377a870eac91be84bbf39cc8ea818e35ae7f8399a18a43b48d26afdd1e"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "docs/01-product/DOC-10-localization-i18n.md",
-      "bytes": 5794,
-      "sha256": "baa933aa3a420aee5b840f8256368e51913a871efb72792b66d2bc9f7c16f02f",
+      "bytes": 6542,
+      "sha256": "a489caeb567da0426427dcf36ccc771f053a414d52a93f57fcf90dc1c4da5cdf",
       "record_id": "DOC-10",
       "record_type": "document",
       "title": "Localization, Language & Bilingual Behavior",
@@ -262,7 +262,7 @@
       "decision_families": [
         "L10N"
       ],
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-15",
       "approved_at": "2026-11-25"
     },
     {
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-42-frontend-architecture-rendering-state-boundaries.md",
-      "bytes": 88574,
-      "sha256": "a5ad1bff94f4f9e85650ad10cbcb48b0dd0dc214f1e9d77e78fd16ae3d2e0cc4",
+      "bytes": 89199,
+      "sha256": "be8e0d59eb37b772403e8c95ad13e7a9422c0b35ceaaa36f80ed7da5ab9d7a08",
       "record_id": "DOC-42",
       "record_type": "document",
       "title": "Frontend Architecture, Rendering & State Boundaries",
@@ -1125,7 +1125,7 @@
       "decision_families": [
         "FEA"
       ],
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-15",
       "approved_at": "2026-11-25"
     },
     {
@@ -2088,8 +2088,8 @@
     },
     {
       "path": "docs/STATUS.md",
-      "bytes": 3084,
-      "sha256": "82e77deceba8e7a1612b4dac6be42710a6bacef7104f4a804b4e07488d8a8d8f"
+      "bytes": 3407,
+      "sha256": "e0bd6d857b6b5c4a4f6289620093a0d9e012bd0687c13269ff111d088da13e06"
     }
   ]
 }

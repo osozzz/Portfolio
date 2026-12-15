@@ -3,7 +3,8 @@
 import { isPublic } from "./integrity.ts";
 import { languageSchema, type Canonical } from "./schema.ts";
 
-export type Locale = "en" | "es";
+export type { Locale } from "../i18n/locales.ts";
+import type { Locale } from "../i18n/locales.ts";
 type Localized = { en: string; es: string };
 const pick = (l: Localized, locale: Locale) => l[locale];
 const pickOrNull = (l: Localized | null | undefined, locale: Locale) => (l ? l[locale] : null);
