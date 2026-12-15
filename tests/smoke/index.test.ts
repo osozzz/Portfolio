@@ -1,23 +1,64 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it, vi } from "vitest";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
-import IndexPage from "../../src/pages/index.astro";
+import HomePage from "../../src/pages/[locale]/index.astro";
+import NotFoundPage from "../../src/pages/404.astro";
 
 // En Vitest getCollection llega vacío; la página lee los mismos YAML con el cargador validado.
 vi.mock("../../src/lib/server/content.ts", () => ({
   getCanonical: async () => loadCanonical("content/canonical"),
 }));
 
-describe("home page", () => {
-  it("renders the home page as static HTML", async () => {
-    const container = await AstroContainer.create();
-    const html = await container.renderToString(IndexPage);
+async function home(locale: "en" | "es") {
+  const container = await AstroContainer.create();
+  // Con getStaticPaths, Astro tipa las props de la página como never; el contenedor la renderiza igual.
+  return container.renderToString(
+    HomePage as unknown as Parameters<typeof container.renderToString>[0],
+    {
+      params: { locale },
+      request: new Request(`https://alejosorno.space/${locale}`),
+    },
+  );
+}
 
-    expect(html).toContain("<h1");
+describe("home page per locale", () => {
+  it.each(["en", "es"] as const)("renders /%s as static HTML in its language", async (locale) => {
+    const html = await home(locale);
     expect(html).toContain("Alejandro Osorno");
-    expect(html).toMatch(/<html[^>]*lang="es"/);
-    // Cero JavaScript en el navegador: ni islas ni scripts en el arranque.
+    expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`));
+    // Sin islas; el único script es el que guarda el idioma elegido.
     expect(html).not.toContain("astro-island");
-    expect(html).not.toContain("<script");
+    expect(html.match(/<script/g)).toHaveLength(1);
+  });
+
+  it("declares canonical, hreflang alternates and x-default on /en", async () => {
+    const html = await home("es");
+    expect(html).toContain('<link rel="canonical" href="https://alejosorno.space/es"');
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="en" href="https://alejosorno.space/en"',
+    );
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="es" href="https://alejosorno.space/es"',
+    );
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="x-default" href="https://alejosorno.space/en"',
+    );
+  });
+
+  it("links to the same page in the other language", async () => {
+    expect(await home("es")).toMatch(/<a[^>]*href="\/en"[^>]*>View in English<\/a>/);
+    expect(await home("en")).toMatch(/<a[^>]*href="\/es"[^>]*>Ver en español<\/a>/);
+  });
+});
+
+describe("not found page", () => {
+  it("is bilingual, has no canonical and links to both homes", async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(NotFoundPage);
+    expect(html).toContain("Page not found");
+    expect(html).toContain("No encontramos esta página");
+    expect(html).toContain('href="/en"');
+    expect(html).toContain('href="/es"');
+    expect(html).not.toContain('rel="canonical"');
   });
 });

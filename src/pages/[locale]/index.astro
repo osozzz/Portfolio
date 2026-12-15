@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { selectProfile } from "../../lib/content/select.ts";
+import { LOCALES, type Locale } from "../../lib/i18n/locales.ts";
+import { getCanonical } from "../../lib/server/content.ts";
+
+// Una página estática por idioma (DOC-42 §6).
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const profile = selectProfile(await getCanonical(), locale);
+---
+
+<BaseLayout title={profile.display_name} locale={locale} path="">
+  <h1>{profile.display_name}</h1>
+</BaseLayout>

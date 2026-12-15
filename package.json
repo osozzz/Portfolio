@@ -10,7 +10,7 @@
     "setup": "node scripts/setup.ts",
     "dev": "astro dev",
     "build": "astro build",
-    "start": "astro preview",
+    "start": "node scripts/serve-static.ts",
     "storybook": "storybook dev -p 6006 --no-version-updates",
     "storybook:build": "storybook build",
     "typecheck": "astro check",
