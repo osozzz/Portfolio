@@ -15,5 +15,9 @@
   "appearance.automatic": "Automático",
   "appearance.full": "Completo",
   "appearance.reduced": "Reducido",
-  "appearance.off": "Sólido"
+  "appearance.off": "Sólido",
+  "audio.prompt": "¿Quieres música de fondo mientras exploras?",
+  "audio.yes": "Sí",
+  "audio.no": "No",
+  "audio.control": "Música"
 }

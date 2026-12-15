@@ -22,3 +22,11 @@ export function appearanceLabels(locale: Locale) {
     string
   >;
 }
+
+export function audioLabels(locale: Locale) {
+  const keys = ["prompt", "yes", "no", "control"] as const;
+  return Object.fromEntries(keys.map((k) => [k, t(locale, `audio.${k}`)])) as Record<
+    (typeof keys)[number],
+    string
+  >;
+}

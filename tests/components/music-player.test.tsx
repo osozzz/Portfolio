@@ -1,0 +1,94 @@
+// @vitest-environment jsdom
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { MusicPlayer } from "../../src/components/system/MusicPlayer";
+import { $music, AUDIO_KEY, readMusicChoice } from "../../src/lib/preferences/audio";
+import { audioLabels } from "../../src/lib/preferences/labels";
+
+const src = {
+  webm: "/audio/music/menu-chill-music.webm",
+  m4a: "/audio/music/menu-chill-music.m4a",
+};
+let play: ReturnType<typeof vi.fn<() => Promise<void>>>;
+let pause: ReturnType<typeof vi.fn<() => void>>;
+
+function setHidden(hidden: boolean) {
+  Object.defineProperty(document, "hidden", { configurable: true, get: () => hidden });
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  $music.set({ choice: null, playing: false });
+  window.matchMedia = (() => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  })) as never;
+  play = vi.fn<() => Promise<void>>(() => Promise.resolve());
+  pause = vi.fn<() => void>();
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play);
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause);
+  setHidden(false);
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe("MusicPlayer", () => {
+  it("asks once, never autoplays, and is not a dialog", () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    expect(screen.getByText("Play background music while you explore?")).toBeTruthy();
+    const yes = screen.getByRole("button", { name: "Yes" });
+    const no = screen.getByRole("button", { name: "No" });
+    expect(yes.className).toBe(no.className);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(document.body);
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  it("Yes plays, stores on and hides the prompt", async () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(readMusicChoice(localStorage)).toBe("on");
+    expect(screen.queryByRole("button", { name: "Yes" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Music" }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("No stays silent and stores off", async () => {
+    render(<MusicPlayer labels={audioLabels("es")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "No" }));
+    expect(play).not.toHaveBeenCalled();
+    expect(readMusicChoice(localStorage)).toBe("off");
+    expect(screen.getByRole("button", { name: "Música" }).getAttribute("aria-pressed")).toBe(
+      "false",
+    );
+  });
+
+  it("a stored on does not autoplay; one press resumes", async () => {
+    localStorage.setItem(AUDIO_KEY, '{"v":1,"music":"on"}');
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    expect(screen.queryByRole("button", { name: "Yes" })).toBeNull();
+    expect(play).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it("pauses while the tab is hidden and resumes when visible", async () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    act(() => setHidden(true));
+    expect(pause).toHaveBeenCalled();
+    act(() => setHidden(false));
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it("pressing the control while playing turns music off", async () => {
+    render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(pause).toHaveBeenCalled();
+    expect(readMusicChoice(localStorage)).toBe("off");
+  });
+});

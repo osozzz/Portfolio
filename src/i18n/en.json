@@ -15,5 +15,9 @@
   "appearance.automatic": "Automatic",
   "appearance.full": "Full",
   "appearance.reduced": "Reduced",
-  "appearance.off": "Solid"
+  "appearance.off": "Solid",
+  "audio.prompt": "Play background music while you explore?",
+  "audio.yes": "Yes",
+  "audio.no": "No",
+  "audio.control": "Music"
 }
