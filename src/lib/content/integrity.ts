@@ -35,6 +35,11 @@ export function checkIntegrity(c: Canonical): string[] {
       errors.push(`${r.id}: está publicado y público pero su privacy_class es ${r.privacy_class}.`);
   }
 
+  // El perfil es único y obligatorio: si no es público, la validación falla en vez de esconderlo
+  // (la clase privada ya la reporta la regla de arriba).
+  if (!wantsPublic(c.profile))
+    errors.push(`profile ${c.profile.id}: el perfil tiene que estar publicado y público.`);
+
   for (const [name, records] of Object.entries(collections)) {
     const seen = new Set<string>();
     for (const r of records) {
@@ -111,4 +116,14 @@ export function checkAssets(c: Canonical, exists: (path: string) => boolean): st
       .filter((p) => !exists(p))
       .map((p) => `${cert.id}: ${p} no existe en public/.`),
   );
+}
+
+// Control del build: las páginas solo leen contenido íntegro, aunque un deploy se salte el CI.
+export function assertCanonical(c: Canonical): Canonical {
+  const errors = checkIntegrity(c);
+  if (errors.length > 0)
+    throw new Error(
+      `El contenido canónico tiene errores:\n${errors.map((e) => `- ${e}`).join("\n")}`,
+    );
+  return c;
 }

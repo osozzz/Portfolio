@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
+import { assertCanonical, checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
 import { loadCanonical, type Canonical } from "../../src/lib/content/schema.ts";
 
 const valid = join(import.meta.dirname, "fixtures", "valid");
@@ -160,5 +160,22 @@ describe("credential assets", () => {
     };
     const errors = checkAssets(c, (path) => path === "/credentials/here.pdf");
     expect(errors).toEqual(["cert-newer: /credentials/missing.svg no existe en public/."]);
+  });
+});
+
+describe("profile and build guard", () => {
+  it("rejects a profile that is not public", () => {
+    const c = fresh();
+    c.profile = { ...c.profile, publication_state: "draft", visibility: "private" };
+    expect(checkIntegrity(c)).toContain(
+      "profile ada-example: el perfil tiene que estar publicado y público.",
+    );
+  });
+
+  it("assertCanonical throws with every integrity error", () => {
+    const c = fresh();
+    c.profile = { ...c.profile, visibility: "private" };
+    expect(() => assertCanonical(c)).toThrow(/el perfil tiene que estar publicado y público/);
+    expect(assertCanonical(fresh())).toBeDefined();
   });
 });
