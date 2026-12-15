@@ -61,7 +61,7 @@
 
 /* Tema claro (DOC-34 §6–10). */
 :root,
-[data-theme="light"] {
+:root[data-theme="light"] {
   color-scheme: light;
   --color-canvas: #eef2f2;
   --color-canvas-raised: #f5f7f7;
@@ -92,8 +92,9 @@
   --material-shadow: 0 8px 24px rgba(23, 28, 31, 0.08);
 }
 
-/* Tema oscuro: mismas variables, otra iluminación (DOC-34 §4, §7). */
-[data-theme="dark"] {
+/* Tema oscuro: mismas variables, otra iluminación (DOC-34 §4, §7). El tema vive en <html>: los
+   rellenos de material se calculan en :root, así que un tema anidado no está soportado. */
+:root[data-theme="dark"] {
   color-scheme: dark;
   --color-canvas: #0b0e10;
   --color-canvas-raised: #111619;
@@ -144,7 +145,8 @@
   --material-hero-blur: 0px;
 }
 
-/* La preferencia del sistema aplica salvo que el usuario elija "Full" en el sitio. */
+/* La preferencia del sistema aplica salvo que el usuario elija "Full" en el sitio. Si elige
+   "Reduced" y el sistema pide reducir la transparencia, gana el sistema (lo más conservador). */
 @media (prefers-reduced-transparency: reduce) {
   :root:not([data-transparency="full"]) {
     --material-frost-fill: var(--color-surface-solid);

@@ -1,4 +1,5 @@
-/* Contenedor de widgets (DOC-38 §14: huellas iniciales S 3–4, M 4–6, L 6–8 columnas). */
+/* Contenedor de widgets. La huella (columnas y filas) la decide el layout del campo (DOC-38 §15);
+   aquí solo vive la superficie. */
 .ui-widget {
   display: flex;
   flex-direction: column;
@@ -6,21 +7,6 @@
   padding: var(--space-6);
   border-radius: var(--radius-lg);
   font: var(--text-body);
-}
-
-.ui-widget[data-size="S"] {
-  grid-column: span 4;
-  min-block-size: 16rem;
-}
-
-.ui-widget[data-size="M"] {
-  grid-column: span 6;
-  min-block-size: 24rem;
-}
-
-.ui-widget[data-size="L"] {
-  grid-column: span 8;
-  min-block-size: 32rem;
 }
 
 .ui-widget__title {

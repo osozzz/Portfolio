@@ -4,12 +4,14 @@ import { defineMain } from "@storybook/react-vite/node";
 export default defineMain({
   framework: "@storybook/react-vite",
   stories: ["../src/**/*.stories.tsx"],
+  addons: ["@storybook/addon-docs"],
   // Sin telemetría: no mandamos datos de uso a terceros (ADR-008).
-  core: { disableTelemetry: true },
+  core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   async viteFinal(config) {
     const { mergeConfig } = await import("vite");
     const { default: react } = await import("@vitejs/plugin-react");
     // El proyecto no tiene vite.config propio (lo arma Astro), así que el plugin de React se agrega aquí.
-    return mergeConfig(config, { plugins: [react()] });
+    // publicDir: false: las historias no necesitan public/ (CV, credenciales, audio) en storybook-static.
+    return mergeConfig(config, { plugins: [react()], publicDir: false });
   },
 });

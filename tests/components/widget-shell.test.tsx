@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { WidgetShell } from "../../src/components/system/WidgetShell";
@@ -48,5 +49,10 @@ describe("WidgetShell", () => {
   it("requires a message for the error status", () => {
     // @ts-expect-error: un error sin mensaje dejaría el widget en blanco.
     render(<WidgetShell size="S" title="Status" status="error" />);
+  });
+  // DOC-38 §15: el motor de layout elige la huella; el contenedor solo declara su tamaño semántico.
+  it("leaves the footprint to the layout", () => {
+    const css = readFileSync("src/components/system/widget-shell.css", "utf8");
+    expect(css).not.toMatch(/grid-column|min-block-size/);
   });
 });

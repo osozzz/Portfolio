@@ -12,6 +12,7 @@ export function Button({
   variant = "secondary",
   loading = false,
   type = "button",
+  className,
   onClick,
   children,
   ...rest
@@ -28,7 +29,7 @@ export function Button({
     <button
       {...rest}
       type={type}
-      className="ui-button"
+      className={className ? `ui-button ${className}` : "ui-button"}
       data-variant={variant}
       aria-busy={loading || undefined}
       aria-disabled={loading || rest["aria-disabled"]}

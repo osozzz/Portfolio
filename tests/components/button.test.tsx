@@ -88,4 +88,8 @@ describe("Button", () => {
     await user.type(screen.getByRole("textbox", { name: "Nombre" }), "{Enter}");
     expect(onSubmit).not.toHaveBeenCalled();
   });
+  it("keeps the caller className", () => {
+    render(<Button className="extra">Acción</Button>);
+    expect(screen.getByRole("button")).toHaveClass("ui-button", "extra");
+  });
 });

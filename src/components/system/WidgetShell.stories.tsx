@@ -1,6 +1,12 @@
 import preview from "../../../.storybook/preview";
 import { WidgetShell } from "./WidgetShell";
 
+const footprint = {
+  S: { columns: 4, height: "16rem" },
+  M: { columns: 6, height: "24rem" },
+  L: { columns: 8, height: "32rem" },
+} as const;
+
 const meta = preview.meta({
   title: "System/WidgetShell",
   component: WidgetShell,
@@ -18,6 +24,7 @@ const meta = preview.meta({
     title: "Now building",
     children: <p style={{ margin: 0 }}>Placeholder content.</p>,
   },
+  // La huella la pone el layout del campo (DOC-38 §14–15); aquí, las iniciales de Expanded/Wide.
   render: (args) => (
     <div
       style={{
@@ -26,7 +33,15 @@ const meta = preview.meta({
         gap: "var(--space-4)",
       }}
     >
-      <WidgetShell {...args} />
+      <div
+        style={{
+          gridColumn: `span ${footprint[args.size].columns}`,
+          display: "grid",
+          minBlockSize: footprint[args.size].height,
+        }}
+      >
+        <WidgetShell {...args} />
+      </div>
     </div>
   ),
 });

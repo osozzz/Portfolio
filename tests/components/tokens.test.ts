@@ -111,4 +111,41 @@ describe("tokens.css", () => {
     );
     expect(css).toMatch(/backdrop-filter:\s*var\(--surface-backdrop\)/);
   });
+  // El tema va en <html>; anclar a :root evita que un tema anidado herede rellenos del otro tema.
+  it("theme selectors are anchored to :root", () => {
+    expect(css).not.toMatch(/(^|[\s,])\[data-theme=/m);
+  });
+
+  it("system reduced-transparency preference removes blur", () => {
+    const pref = block(':root:not([data-transparency="full"]) {');
+    for (const m of ["frost", "liquid", "hero"]) {
+      expect(pref.get(`--material-${m}-blur`)).toBe("0px");
+      expect(pref.get(`--material-${m}-fill`)).toBe("var(--color-surface-solid)");
+    }
+  });
+
+  it("without backdrop-filter support surfaces are solid", () => {
+    const start = css.indexOf("@supports not (backdrop-filter");
+    expect(start).toBeGreaterThan(-1);
+    expect(css.slice(start, css.indexOf("}", start))).toContain(
+      "--surface-fill: var(--color-surface-solid)",
+    );
+  });
+
+  for (const [theme, t] of [
+    ["light", light],
+    ["dark", dark],
+  ] as const) {
+    it(`${theme}: on-signal passes 4.5:1 on hover and state inks on surfaces`, () => {
+      expect(
+        contrast(t.get("--color-on-signal")!, t.get("--color-signal-hover")!),
+      ).toBeGreaterThanOrEqual(4.5);
+      for (const state of ["success", "warning", "error", "info"])
+        for (const bg of ["canvas", "surface-solid"])
+          expect(
+            contrast(t.get(`--color-${state}-ink`)!, t.get(`--color-${bg}`)!),
+            `${state}/${bg}`,
+          ).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 });

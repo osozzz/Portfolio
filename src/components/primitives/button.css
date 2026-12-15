@@ -85,18 +85,8 @@
   border: 2px solid var(--button-ink);
   border-inline-end-color: transparent;
   border-radius: var(--radius-pill);
+  /* Con movimiento reducido --duration-3 vale 0 y el anillo queda quieto. */
   animation: ui-button-spin calc(var(--duration-3) * 3) linear infinite;
-}
-
-/* Con movimiento reducido las duraciones valen 0; el anillo queda quieto. */
-:root[data-motion="reduced"] .ui-button__spinner {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]) .ui-button__spinner {
-    animation: none;
-  }
 }
 
 @keyframes ui-button-spin {

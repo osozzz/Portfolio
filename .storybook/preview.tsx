@@ -1,10 +1,14 @@
+import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
 import "../src/styles/tokens.css";
+import "./preview.css";
 
 // Modos del sistema (DOC-42 §Storybook): tema, idioma, movimiento y transparencia.
 // El decorador los aplica en <html> igual que lo hará el sitio.
 export default definePreview({
-  addons: [],
+  addons: [addonDocs()],
+  // Cada componente tiene su página de docs con el contrato (DOC-27, DOC-38, DOC-39, DOC-40).
+  tags: ["autodocs"],
   globalTypes: {
     theme: {
       description: "Tema",
@@ -36,9 +40,6 @@ export default definePreview({
       root.dataset["motion"] = globals["motion"];
       root.dataset["transparency"] = globals["transparency"];
       root.lang = globals["locale"];
-      document.body.style.background = "var(--color-canvas)";
-      document.body.style.color = "var(--color-ink-primary)";
-      document.body.style.font = "var(--text-body)";
       return <Story />;
     },
   ],
