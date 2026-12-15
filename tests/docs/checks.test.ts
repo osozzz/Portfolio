@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { checkDocs, parseFrontMatter } from "../../scripts/docs/checks.ts";
+import { checkDocs, parseFrontMatter, statusProblems } from "../../scripts/docs/checks.ts";
 import { buildManifest, manifestProblems, type Manifest } from "../../scripts/docs/manifest.ts";
 
 const doc = (id: string, extra = "", body = "Body.\n") =>
@@ -158,5 +158,31 @@ describe("manifest", () => {
     writeFileSync(join(root, "docs", "a", "DOC-01-a.md"), doc("DOC-01") + "\n");
     const messages = manifestProblems(root, current).map((p) => p.message);
     expect(messages).toContain("MANIFEST.json is out of date: run pnpm docs:manifest");
+  });
+});
+
+describe("docs/STATUS.md freshness", () => {
+  const status = (fm: string) => file("docs/STATUS.md", `---\n${fm}---\n\n# Status\n`);
+  const today = "2026-12-15";
+
+  it("passes when last_updated is within 30 days", () => {
+    expect(statusProblems([status("last_updated: 2026-11-15\n")], today)).toEqual([]);
+  });
+
+  it("fails when last_updated is older than 30 days", () => {
+    expect(statusProblems([status("last_updated: 2026-11-14\n")], today)[0]?.message).toMatch(/31 days old/);
+  });
+
+  it("fails when the file is missing", () => {
+    expect(statusProblems([file("docs/README.md", "# Docs\n")], today)[0]?.message).toMatch(/missing/);
+  });
+
+  it("fails without a valid last_updated", () => {
+    expect(statusProblems([status("title: Status\n")], today)).toHaveLength(1);
+    expect(statusProblems([status("last_updated: 2026-13-40\n")], today)).toHaveLength(1);
+  });
+
+  it("fails when last_updated is in the future", () => {
+    expect(statusProblems([status("last_updated: 2026-12-16\n")], today)[0]?.message).toMatch(/future/);
   });
 });

@@ -4,6 +4,8 @@ This directory is the Markdown-first source-of-truth package for the interactive
 
 > **Current state:** DOC-00–DOC-52 and ADR-001–ADR-009 are `APPROVED`. `REVIEW-FINAL-DOC00-51-AUDIT-002` is `PASS` with no unresolved P0–P3 findings. `AMENDMENT-PRE-REPO-GOVERNANCE-002` adds human issue ownership, required Project/Wiki boundaries and tool-neutral authorship rules. The baseline was reopened and revised under `PROPOSAL-REOPEN-001` / `AMENDMENT-REOPEN-001` (Astro, music, three.js, non-goals, Colombian legal baseline, SRS); `REVIEW-CROSS-DOCUMENT-CONSISTENCY-003` is `PASS`. Contact was then revised to work without a form under `PROPOSAL-CONTACT-001` / `AMENDMENT-CONTACT-001` (ADR-009); `REVIEW-CROSS-DOCUMENT-CONSISTENCY-004` is `PASS`. The V0 gate is **CLEARED_FOR_REPOSITORY_BOOTSTRAP**; DOC-51 requires repository/project setup before normal feature code.
 
+For where the project stands today (gates, active work, recent decisions), see [STATUS.md](STATUS.md).
+
 ## Governing north star
 
 > **It should feel like software you inhabit, while remaining as easy to understand as a good website.**

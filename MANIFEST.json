@@ -21,14 +21,14 @@
     "draft_numbered_documents": 0,
     "approved_adrs": 10,
     "review_records": 13,
-    "files_hashed": 92,
-    "total_hashed_bytes": 1648059
+    "files_hashed": 93,
+    "total_hashed_bytes": 1651340
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 7990,
-      "sha256": "e74353a32adb5d861dd0753de7e0b3b3e92c8d595f8464653fe28343fab2b799"
+      "bytes": 8083,
+      "sha256": "b0c3719e42485b8f714166bb54c84727e9538dae9374255f4bdf5b2d57309f93"
     },
     {
       "path": "docs/00-project/DOC-00-master-guide.md",
@@ -1573,8 +1573,8 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 8964,
-      "sha256": "fd4291ce90f174bcdcf083e0279ebf858cd7ba90dce6880dda29220b39339fd8"
+      "bytes": 9068,
+      "sha256": "c45b0afebd265fff506b110e9ea7eba887937f8776f9d22f5bcdf16ecefbcd82"
     },
     {
       "path": "docs/decisions/ADR-001-controlled-widget-field-personalization.md",
@@ -2085,6 +2085,11 @@
       "supersedes": [
         "DOC-44 DTA-080 for pg_stat_statements and index_advisor (now part of the baseline, with the reason recorded here)"
       ]
+    },
+    {
+      "path": "docs/STATUS.md",
+      "bytes": 3084,
+      "sha256": "82e77deceba8e7a1612b4dac6be42710a6bacef7104f4a804b4e07488d8a8d8f"
     }
   ]
 }
