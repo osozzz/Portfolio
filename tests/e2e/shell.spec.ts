@@ -9,21 +9,35 @@ const NAV = {
 } as const;
 type Locale = keyof typeof NAV;
 
-// Cuenta los contextos WebGL creados en toda la sesión de la página.
+// Cuenta los contextos WebGL creados de verdad en toda la sesión de la página (un intento que
+// devuelve null no cuenta). __glAvailable dice si el motor tiene WebGL: el Firefox de CI no lo tiene.
 async function countWebGL(page: Page) {
   await page.addInitScript(() => {
-    const w = window as unknown as { __gl: number };
-    w.__gl = 0;
+    const w = window as unknown as { __gl: number; __glAvailable: boolean };
     const original = HTMLCanvasElement.prototype.getContext;
+    const probe = document.createElement("canvas");
+    w.__glAvailable = Boolean(original.call(probe, "webgl2") ?? original.call(probe, "webgl"));
+    w.__gl = 0;
     HTMLCanvasElement.prototype.getContext = function (
       this: HTMLCanvasElement,
       type: string,
       ...rest: unknown[]
     ) {
-      if (type === "webgl" || type === "webgl2") w.__gl++;
-      return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      const ctx = (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      if ((type === "webgl" || type === "webgl2") && ctx) w.__gl++;
+      return ctx;
     } as typeof original;
   });
+}
+
+// Espera el lienzo si el motor tiene WebGL; si no, lo anota (la escena se quita sola) y sigue.
+async function stageReady(page: Page) {
+  const available = await page.evaluate(
+    () => (window as unknown as { __glAvailable: boolean }).__glAvailable,
+  );
+  if (available) await page.locator(".three-stage canvas").waitFor();
+  else test.info().annotations.push({ type: "webgl", description: "no WebGL in this engine" });
+  return available;
 }
 const glContexts = (page: Page) =>
   page.evaluate(() => (window as unknown as { __gl: number }).__gl);
@@ -73,7 +87,7 @@ for (const locale of ["en", "es"] as const) {
 
     test("islands, music and the 3D stage persist across routes", async ({ page }) => {
       await page.goto(`/${locale}`);
-      await page.locator(".three-stage canvas").waitFor();
+      const gl = await stageReady(page);
       await page.getByRole("button", { name: NAV[locale].yes }).click();
       const audio = page.locator("audio");
       await audio.evaluate((a) => ((a as HTMLAudioElement & { __mark?: boolean }).__mark = true));
@@ -85,7 +99,7 @@ for (const locale of ["en", "es"] as const) {
         await arrived(page);
         expect(await islandIds(page)).toEqual(before);
       }
-      expect(await glContexts(page)).toBe(1);
+      expect(await glContexts(page)).toBe(gl ? 1 : 0);
       await expect(page.locator("audio")).toHaveCount(1);
       // Mismo nodo de audio (no uno nuevo) y sin pausa provocada por la navegación.
       expect(
@@ -185,7 +199,7 @@ for (const locale of ["en", "es"] as const) {
       page,
     }) => {
       await page.goto(`/${locale}`);
-      await page.locator(".three-stage canvas").waitFor();
+      const gl = await stageReady(page);
       await page.getByRole("button", { name: NAV[locale].yes }).click();
       await tagIslands(page);
       const nav = page.getByRole("navigation");
@@ -195,7 +209,7 @@ for (const locale of ["en", "es"] as const) {
       await nav.getByRole("link", { name: NAV[locale].contact, exact: true }).click();
       await page.waitForURL(/contact/);
       await arrived(page);
-      expect(await glContexts(page)).toBe(1);
+      expect(await glContexts(page)).toBe(gl ? 1 : 0);
       await expect(page.locator("audio")).toHaveCount(1);
     });
   });
