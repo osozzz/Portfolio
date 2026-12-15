@@ -1,0 +1,99 @@
+/* Botón (DOC-27, DOC-38 §27–28, DOC-40 §5–9, §16, §20). Solo consume tokens. */
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: var(--text-label);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-1) var(--ease-standard),
+    border-color var(--duration-1) var(--ease-standard);
+}
+
+.ui-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ui-button[data-variant="primary"] {
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.ui-button[data-variant="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--color-signal-hover);
+}
+
+.ui-button[data-variant="secondary"] {
+  background: var(--material-liquid-fill);
+  border-color: var(--material-border);
+  color: var(--color-ink-primary);
+}
+
+.ui-button[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--color-signal-line);
+}
+
+.ui-button[data-variant="ghost"] {
+  background: transparent;
+  color: var(--color-ink-primary);
+}
+
+.ui-button[data-variant="ghost"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--color-signal-soft);
+}
+
+.ui-button[data-variant="danger"] {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
+
+/* Deshabilitado: retrocede sin depender de la opacidad y sigue legible (DOC-40 §16). */
+.ui-button:disabled {
+  background: var(--color-surface-sunken);
+  border: 1px dashed var(--color-line);
+  color: var(--color-ink-secondary);
+  cursor: not-allowed;
+}
+
+.ui-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.ui-button__spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: ui-button-spin calc(var(--duration-3) * 3) linear infinite;
+}
+
+/* Con movimiento reducido las duraciones valen 0; el anillo queda quieto. */
+:root[data-motion="reduced"] .ui-button__spinner {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .ui-button__spinner {
+    animation: none;
+  }
+}
+
+@keyframes ui-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-button {
+    border: 1px solid ButtonText;
+  }
+}
