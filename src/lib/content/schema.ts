@@ -23,6 +23,14 @@ const date = z
   );
 
 // Sin texto vacío en ningún idioma: falta una traducción = error, nunca se mezcla (DOC-36 §19).
+// Archivos de credenciales que sirve el sitio: solo dentro de public/credentials/.
+const credentialAsset = z
+  .string()
+  .regex(
+    /^\/credentials\/[a-z0-9-]+\.(pdf|svg|png|webp)$/,
+    "Usa /credentials/<nombre>.<pdf|svg|png|webp>.",
+  );
+
 export const localized = z.strictObject({ en: text, es: text });
 const ids = z.array(id).default([]);
 
@@ -128,10 +136,12 @@ export const certificationSchema = z.strictObject({
   issue_date: date.nullable(),
   expiration_date: date.nullable().optional(),
   credential_id: z.string().nullable().optional(),
+  // Verificación externa (https) o un documento propio servido desde public/credentials/.
   verification_url: z
-    .url({ protocol: /^https$/ })
+    .union([z.url({ protocol: /^https$/ }), credentialAsset])
     .nullable()
     .optional(),
+  badge_image: credentialAsset.nullable().optional(),
   description: localized.nullable().optional(),
   skill_ids: ids,
   ...axes,

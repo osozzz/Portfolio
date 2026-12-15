@@ -1,0 +1,69 @@
+- id: domus
+  slug: domus
+  name: Domus
+  status: in-development
+  category: personal-product
+  featured: true
+  featured_order: 1
+  start_date: 2025
+  end_date: null
+  client_name: null
+  # Solicitud de patente en trámite: nunca decir "patentado".
+  patent_status: pending
+  pitch:
+    en: Web and mobile platform for residential community management, covering maintenance, staff, finances and resident communication, with automated billing, reservations and real-time notifications.
+    es: Plataforma web y móvil para administrar conjuntos residenciales, con mantenimientos, personal, finanzas y comunicación con residentes, y facturación, reservas y notificaciones en tiempo real automatizadas.
+  role_summary:
+    en: End-to-end architecture and implementation in Flutter and Dart.
+    es: Arquitectura e implementación de punta a punta en Flutter y Dart.
+  technology_ids: [skill-flutter, skill-dart]
+  repository_url: null
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: pase-track
+  slug: pase-track
+  name: Pase-Track
+  status: in-development
+  category: professional
+  featured: true
+  featured_order: 2
+  start_date: null
+  end_date: null
+  client_name: null
+  patent_status: null
+  pitch:
+    en: Management system for a driving school, covering scheduling, attendance, fines and practical evaluations under strict, fully auditable rules, with a separate portal for each role.
+    es: Sistema de gestión para una academia de conducción, con agenda, asistencia, multas y evaluaciones prácticas bajo reglas estrictas y auditables, y un portal separado para cada rol.
+  technology_ids: [skill-nextjs, skill-typescript, skill-postgresql]
+  related_experience_ids: [sutura-studios]
+  repository_url: null
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: eventify
+  slug: eventify
+  name: Eventify
+  status: live
+  category: professional
+  featured: true
+  featured_order: 3
+  start_date: 2025-01
+  end_date: null
+  client_name: Eventify
+  patent_status: null
+  pitch:
+    en: Web platform for an event services company in Medellín, offering equipment and end-to-end management for weddings, corporate events, concerts and celebrations.
+    es: Plataforma web para una empresa de servicios de eventos en Medellín, con equipos y gestión integral para bodas, eventos corporativos, conciertos y celebraciones.
+  role_summary:
+    en: Built with Next.js, React and TypeScript, styled with Tailwind; accessible, responsive and SEO-ready, with custom Canvas animations.
+    es: Construida con Next.js, React y TypeScript, con estilos en Tailwind; accesible, responsive y lista para SEO, con animaciones propias en Canvas.
+  technology_ids: [skill-nextjs, skill-react, skill-typescript, skill-tailwind]
+  # Sin enlace por decisión de Alejandro (14/12/2026).
+  repository_url: null
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

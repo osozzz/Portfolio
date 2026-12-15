@@ -1,0 +1,84 @@
+# Insignias: las .png son las originales que emitió cada entidad (Credly, Xertify, Zoho); las .svg son propias.
+- id: scrum-fundamentals
+  name: Scrum Fundamentals Certified (SFC)
+  issuer: SCRUMstudy
+  issue_date: 2026-02-27
+  credential_id: "1147733"
+  verification_url: https://c46e136a583f7e334124-ac22991740ab4ff17e21daf2ed577041.ssl.cf1.rackcdn.com/Certificate/ScrumFundamentalsCertified-JuanBustamante-1147733-20260227.pdf
+  # SCRUMstudy no emite insignia digital; esta es propia.
+  badge_image: /credentials/scrum-fundamentals.svg
+  description:
+    en: "Scrum framework fundamentals: roles, events and artifacts."
+    es: "Fundamentos del marco Scrum: roles, eventos y artefactos."
+  skill_ids: [skill-scrum]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: zoho-creator-developer
+  name: Zoho Creator Developer
+  issuer: Zoho
+  issue_date: 2026-02-19
+  credential_id: CCBU09656
+  verification_url: https://intranetorgin59689.zohocreatorportal.in/zohointranet/new-zoho-creator-partner-program/pdf/Certificate?s_Name=Alejandro%20Osorno,CCBU09656,19-Feb-2026
+  badge_image: /credentials/zoho-creator-developer.png
+  description:
+    en: "Zoho Creator development through the Partner Program: apps, logic and automation."
+    es: "Desarrollo en Zoho Creator del Partner Program: aplicaciones, lógica y automatización."
+  skill_ids: [skill-zoho-creator]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: eafit-excel-diploma
+  name: "Diplomado: Gestión y análisis de datos usando Excel"
+  issuer: Universidad EAFIT
+  issue_date: 2025-10-16
+  credential_id: 268DE27AA002
+  # Xertify muestra la cédula del certificado; Alejandro decidió enlazarlo para que se pueda validar.
+  verification_url: https://wallet.xertify.co/certificates/268DE27AA002?v=943f9344-b538-41e1-b342-8923ed8c1203
+  badge_image: /credentials/eafit-excel-diploma.png
+  description:
+    en: 96-hour extension program in data management and analysis with Excel.
+    es: Programa de extensión de 96 horas en gestión y análisis de datos con Excel.
+  skill_ids: [skill-excel]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: networking-basics
+  name: Networking Basics
+  issuer: Cisco
+  issue_date: 2024-10-30
+  verification_url: https://www.credly.com/badges/f513a548-14ce-437b-b200-108f3253bb1d/public_url
+  badge_image: /credentials/networking-basics.png
+  description:
+    en: "Networking principles: configuration, protocols and security basics."
+    es: "Principios de redes: configuración, protocolos y bases de seguridad."
+  skill_ids: [skill-networking]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: github-foundations
+  name: GitHub Foundations
+  issuer: GitHub
+  issue_date: 2024-06-28
+  verification_url: https://www.credly.com/badges/fedefb05-7671-4a92-9d1e-8662e467d329/public_url
+  badge_image: /credentials/github-foundations.png
+  description:
+    en: Version control and collaborative development with Git and GitHub.
+    es: Control de versiones y desarrollo colaborativo con Git y GitHub.
+  skill_ids: [skill-git, skill-github]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: toefl-ibt
+  name: TOEFL iBT
+  issuer: ETS
+  issue_date: 2023-06-24
+  # Copia del reporte con los datos personales censurados; ETS no emite insignia para exámenes antes de 06/2024.
+  verification_url: /credentials/toefl-ibt-2023.pdf
+  badge_image: /credentials/toefl-ibt.svg
+  description:
+    en: "Total 100/120 (Reading 29, Listening 27, Speaking 23, Writing 21), C1 level."
+    es: "Total 100/120 (Reading 29, Listening 27, Speaking 23, Writing 21), nivel C1."
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

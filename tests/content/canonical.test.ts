@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkIntegrity } from "../../src/lib/content/integrity.ts";
+import { checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
 import { loadCanonical, type Canonical } from "../../src/lib/content/schema.ts";
 
 const valid = join(import.meta.dirname, "fixtures", "valid");
@@ -125,5 +125,40 @@ describe("checkIntegrity", () => {
     const errors = checkIntegrity(c);
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatch(pattern);
+  });
+});
+
+describe("credential assets", () => {
+  it("accepts a local badge and a local document", () => {
+    const dir = withFile("certifications", (t) =>
+      t.replace(
+        "verification_url: https://example.com/verify/newer",
+        "verification_url: /credentials/newer.pdf\n  badge_image: /credentials/newer.svg",
+      ),
+    );
+    const cert = loadCanonical(dir).certifications[0];
+    expect(cert?.badge_image).toBe("/credentials/newer.svg");
+    expect(cert?.verification_url).toBe("/credentials/newer.pdf");
+  });
+
+  it("rejects a local path outside /credentials/", () => {
+    const dir = withFile("certifications", (t) =>
+      t.replace(
+        "verification_url: https://example.com/verify/newer",
+        "verification_url: /secret/report.pdf",
+      ),
+    );
+    expect(() => loadCanonical(dir)).toThrow(/certifications\.yaml/);
+  });
+
+  it("reports a local asset that does not exist under public/", () => {
+    const c = fresh();
+    c.certifications[0] = {
+      ...c.certifications[0]!,
+      badge_image: "/credentials/missing.svg",
+      verification_url: "/credentials/here.pdf",
+    };
+    const errors = checkAssets(c, (path) => path === "/credentials/here.pdf");
+    expect(errors).toEqual(["cert-newer: /credentials/missing.svg no existe en public/."]);
   });
 });

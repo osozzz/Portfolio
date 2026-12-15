@@ -1,11 +1,17 @@
 // Valida el contenido canónico (DOC-36 §37): esquemas por archivo y luego integridad entre colecciones.
 // Uso: node scripts/content/validate.ts [carpeta]; por defecto, content/canonical.
-import { checkIntegrity } from "../../src/lib/content/integrity.ts";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { checkAssets, checkIntegrity } from "../../src/lib/content/integrity.ts";
 import { loadCanonical } from "../../src/lib/content/schema.ts";
 
 const dir = process.argv[2] ?? "content/canonical";
 try {
-  const errors = checkIntegrity(loadCanonical(dir));
+  const canonical = loadCanonical(dir);
+  const errors = [
+    ...checkIntegrity(canonical),
+    ...checkAssets(canonical, (path) => existsSync(join("public", path))),
+  ];
   if (errors.length > 0) {
     console.error(`El contenido canónico tiene ${errors.length} error(es):`);
     errors.forEach((e) => console.error(`- ${e}`));

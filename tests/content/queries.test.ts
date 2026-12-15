@@ -56,6 +56,13 @@ describe("content selectors", () => {
     expect(ids).toEqual(["cert-newer", "cert-older"]);
   });
 
+  it("passes the badge image through, or null when there is none", () => {
+    const c = fresh();
+    c.certifications[0] = { ...c.certifications[0]!, badge_image: "/credentials/newer.svg" };
+    const badges = selectCertifications(c, "en").map((x) => x.badge_image);
+    expect(badges).toEqual(["/credentials/newer.svg", null]);
+  });
+
   it("orders projects by featured_order", () => {
     const names = selectPublicProjects(fresh(), "en").map((p) => p.name);
     expect(names).toEqual(["Alpha", "Beta"]);

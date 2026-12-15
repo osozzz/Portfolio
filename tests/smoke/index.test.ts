@@ -1,6 +1,12 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { loadCanonical } from "../../src/lib/content/schema.ts";
 import IndexPage from "../../src/pages/index.astro";
+
+// En Vitest getCollection llega vacío; la página lee los mismos YAML con el cargador validado.
+vi.mock("../../src/lib/server/content.ts", () => ({
+  getCanonical: async () => loadCanonical("content/canonical"),
+}));
 
 describe("home page", () => {
   it("renders the home page as static HTML", async () => {

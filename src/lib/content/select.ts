@@ -81,6 +81,7 @@ export function selectCertifications(c: Canonical, locale: Locale) {
       issuer: x.issuer,
       issue_date: x.issue_date,
       verification_url: x.verification_url ?? null,
+      badge_image: x.badge_image ?? null,
       description: pickOrNull(x.description, locale),
     }));
 }

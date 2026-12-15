@@ -1,0 +1,52 @@
+- id: vision-tecno
+  organization: Visión Tecno S.A.S.
+  role:
+    en: Developer Analyst
+    es: Analista Desarrollador
+  positions:
+    - role:
+        en: Intern
+        es: Practicante
+      start_date: 2025-06-03
+    - role:
+        en: Developer Analyst
+        es: Analista Desarrollador
+      start_date: 2025-12-04
+  start_date: 2025-06-03
+  end_date: null
+  current: true
+  location_mode: hybrid
+  public_location:
+    en: Medellín, Colombia
+    es: Medellín, Colombia
+  summary:
+    en: I started as an intern and was promoted to Developer Analyst. I build automations and integrations for commercial and business processes on Zoho and other platforms.
+    es: Empecé como practicante y me promovieron a Analista Desarrollador. Construyo automatizaciones e integraciones para procesos comerciales y empresariales en Zoho y otras plataformas.
+  highlight_ids: [vt-companies, vt-integrations, vt-leads]
+  technology_ids: [skill-zoho-creator, skill-rest-apis, skill-oauth, skill-webhooks]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+  source_note: Fechas y cargos confirmados por Alejandro el 14/12/2026.
+  last_verified_at: 2026-12-14
+- id: sutura-studios
+  organization: Sutura Studios
+  role:
+    en: Founder
+    es: Fundador
+  start_date: 2026-11
+  end_date: null
+  current: true
+  location_mode: null
+  public_location:
+    en: Medellín, Colombia
+    es: Medellín, Colombia
+  summary:
+    en: The software studio I founded. We build web products for clients and products of our own.
+    es: El estudio de software que fundé. Construimos productos web para clientes y productos propios.
+  related_project_ids: [pase-track]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+  source_note: Confirmado por Alejandro el 14/12/2026.
+  last_verified_at: 2026-12-14

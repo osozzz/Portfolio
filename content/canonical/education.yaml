@@ -1,0 +1,16 @@
+- id: eafit-systems-engineering
+  institution: Universidad EAFIT
+  program:
+    en: Systems Engineering
+    es: Ingeniería de Sistemas
+  degree_type: bachelor
+  start_date: 2022
+  end_date: null
+  # Grado esperado en el semestre 2027-I.
+  expected_end_date: 2027
+  current: true
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+  source_note: Confirmado por Alejandro el 14/12/2026.
+  last_verified_at: 2026-12-14

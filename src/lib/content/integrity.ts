@@ -102,3 +102,13 @@ export function checkIntegrity(c: Canonical): string[] {
 
   return errors;
 }
+
+// Los archivos locales que nombran las certificaciones tienen que existir en public/.
+export function checkAssets(c: Canonical, exists: (path: string) => boolean): string[] {
+  return c.certifications.flatMap((cert) =>
+    [cert.badge_image, cert.verification_url]
+      .filter((p): p is string => typeof p === "string" && p.startsWith("/"))
+      .filter((p) => !exists(p))
+      .map((p) => `${cert.id}: ${p} no existe en public/.`),
+  );
+}

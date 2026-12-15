@@ -1,0 +1,18 @@
+# Perfil público de Alejandro (DOC-36 §6). Sin teléfono ni correo personal: el contacto vive en links.yaml.
+- id: alejandro-osorno
+  display_name: Alejandro Osorno
+  short_name: Alejandro
+  professional_headline:
+    en: Software developer focused on backend and integrations
+    es: Desarrollador de software enfocado en backend e integraciones
+  summary:
+    en: Systems Engineering student at EAFIT with a backend focus and hands-on frontend experience, so I can work full-stack when a project needs it. I like turning ideas into useful, measurable and scalable software, with clear architecture, APIs, integrations and automation.
+    es: Estudiante de Ingeniería de Sistemas en EAFIT, con foco en backend y experiencia práctica en frontend, así que puedo trabajar full-stack cuando el proyecto lo pide. Me gusta convertir ideas en software útil, medible y escalable, con una arquitectura clara, APIs, integraciones y automatización.
+  location_public:
+    en: Medellín, Colombia
+    es: Medellín, Colombia
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+  source_note: CV ES/EN 2026; ubicación y datos confirmados por Alejandro el 14/12/2026.
+  last_verified_at: 2026-12-14
