@@ -1,7 +1,9 @@
 // Aplica la apariencia guardada a <html> antes del primer pintado (DOC-42 §29, DOC-34 §51).
 // Se inyecta en línea con su propio código fuente (Function.prototype.toString), así que debe ser
 // autocontenida: sin imports ni variables externas. Las reglas son las de appearance.ts, y una
-// prueba de paridad evita que se separen.
+// prueba de paridad evita que se separen. Lo compila el bundle del servidor, que no pasa por la
+// guarda del piso de navegadores (browser-floor.mjs): la prueba de humo ejecuta el script emitido
+// por sí solo para atrapar helpers inyectados o sintaxis que el piso no soporte.
 export function applyAppearance(doc: Document, win: Window): void {
   let saved: Record<string, unknown> | null = null;
   try {

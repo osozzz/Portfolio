@@ -51,7 +51,7 @@ describe("readAppearance / writeAppearance", () => {
   it("round-trips through storage with the versioned key", () => {
     const s = memory();
     const value = { theme: "dark", transparency: "off", motion: "reduced" } as const;
-    expect(writeAppearance(value, s)).toBe(true);
+    writeAppearance(value, s);
     expect(JSON.parse(s.data.get(APPEARANCE_KEY)!)).toEqual({ v: 1, ...value });
     expect(readAppearance(s)).toEqual(value);
   });
@@ -65,14 +65,14 @@ describe("readAppearance / writeAppearance", () => {
     expect(readAppearance(throwing)).toEqual(DEFAULT_APPEARANCE);
   });
 
-  it("reports false when writing throws or storage is missing", () => {
+  it("does not throw when writing fails or storage is missing", () => {
     const throwing = {
       setItem: () => {
         throw new DOMException("full", "QuotaExceededError");
       },
     };
-    expect(writeAppearance(DEFAULT_APPEARANCE, throwing)).toBe(false);
-    expect(writeAppearance(DEFAULT_APPEARANCE, undefined)).toBe(false);
+    expect(writeAppearance(DEFAULT_APPEARANCE, throwing)).toBeUndefined();
+    expect(writeAppearance(DEFAULT_APPEARANCE, undefined)).toBeUndefined();
   });
 });
 

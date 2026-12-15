@@ -54,13 +54,12 @@ export function readAppearance(storage?: Pick<Storage, "getItem">): Appearance {
   }
 }
 
-export function writeAppearance(value: Appearance, storage?: Pick<Storage, "setItem">): boolean {
-  if (!storage) return false;
+// Si no se puede guardar (cuota, modo privado), el cambio vale solo para esta sesión.
+export function writeAppearance(value: Appearance, storage?: Pick<Storage, "setItem">): void {
   try {
-    storage.setItem(APPEARANCE_KEY, JSON.stringify({ v: VERSION, ...value }));
-    return true;
+    storage?.setItem(APPEARANCE_KEY, JSON.stringify({ v: VERSION, ...value }));
   } catch {
-    return false;
+    // sin almacenamiento: nada que hacer
   }
 }
 

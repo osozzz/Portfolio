@@ -53,4 +53,12 @@ describe("AppearanceControls", () => {
     }
     expect(appearanceLabels("es").theme).toBe(t("es", "appearance.theme"));
   });
+
+  it("is disabled until hydrated, so it never looks usable without JavaScript", () => {
+    expect(renderToString(<AppearanceControls labels={labels} />)).toMatch(
+      /<fieldset disabled="">/,
+    );
+    render(<AppearanceControls labels={labels} />);
+    expect(screen.getByRole("group", { name: "Appearance" })).toBeEnabled();
+  });
 });

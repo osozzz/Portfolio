@@ -1,7 +1,7 @@
 // Control mínimo de apariencia en el encabezado (#106). Su diseño final llega con Settings.
 // En el servidor y en el primer render del cliente muestra los valores por defecto
 // (getServerSnapshot), así la hidratación no choca; después se sincroniza con lo guardado.
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import {
   type Appearance,
@@ -24,10 +24,15 @@ const fields = [
 
 export function AppearanceControls({ labels }: { labels: AppearanceLabels }) {
   const value = useSyncExternalStore(subscribe, $appearance.get, () => DEFAULT_APPEARANCE);
-  useEffect(() => startAppearanceSync(), []);
+  // Deshabilitado hasta hidratar: sin JavaScript no parece que funcione.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setReady(true);
+    return startAppearanceSync();
+  }, []);
 
   return (
-    <fieldset>
+    <fieldset disabled={!ready}>
       <legend>{labels.group}</legend>
       {fields.map(([key, options]) => (
         <label key={key}>

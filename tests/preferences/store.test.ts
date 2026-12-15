@@ -2,7 +2,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { APPEARANCE_KEY, DEFAULT_APPEARANCE } from "../../src/lib/preferences/appearance";
-import { $appearance, setAppearance, startAppearanceSync } from "../../src/lib/preferences/store";
+import {
+  $appearance,
+  reapplyAppearance,
+  setAppearance,
+  startAppearanceSync,
+} from "../../src/lib/preferences/store";
 
 // matchMedia controlable: jsdom no lo trae.
 function scheme(initialDark: boolean) {
@@ -121,5 +126,15 @@ describe("appearance store", () => {
     stop = startAppearanceSync(window);
     expect(html.getAttribute("data-theme")).toBe("dark");
     expect(html.getAttribute("data-transparency")).toBe("off");
+  });
+
+  it("re-applies the live value to another document (the swap target of #114)", () => {
+    scheme(false);
+    stop = startAppearanceSync(window);
+    setAppearance({ theme: "dark", motion: "reduced" });
+    const next = document.implementation.createHTMLDocument("next");
+    reapplyAppearance(next);
+    expect(next.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(next.documentElement.getAttribute("data-motion")).toBe("reduced");
   });
 });

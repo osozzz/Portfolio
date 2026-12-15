@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1655155
+    "total_hashed_bytes": 1655709
   },
   "files": [
     {
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-42-frontend-architecture-rendering-state-boundaries.md",
-      "bytes": 90374,
-      "sha256": "fbf3ae05c425bf7294d6897e1dcaa382187801171e170cfa067e00aad5da4ad6",
+      "bytes": 90928,
+      "sha256": "ad62b84bef03adf096da708e023c4bf63cf8b83dbd47a84e4ae56caa8842989c",
       "record_id": "DOC-42",
       "record_type": "document",
       "title": "Frontend Architecture, Rendering & State Boundaries",

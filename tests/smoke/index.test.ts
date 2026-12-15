@@ -25,6 +25,30 @@ async function home(locale: "en" | "es") {
   );
 }
 
+describe("pre-paint appearance bootstrap", () => {
+  it("is the first script in <head> and runs on its own, with no helpers or globals", async () => {
+    const html = await home("en");
+    const head = html.slice(0, html.indexOf("</head>"));
+    const scripts = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    expect(scripts.length).toBeGreaterThan(0);
+    const code = scripts[0]![1]!;
+    const attrs: Record<string, string> = {};
+    const fakeDocument = {
+      documentElement: {
+        setAttribute: (k: string, v: string) => (attrs[k] = v),
+        removeAttribute: (k: string) => delete attrs[k],
+      },
+    };
+    const fakeWindow = {
+      localStorage: { getItem: () => JSON.stringify({ v: 1, theme: "dark", motion: "reduced" }) },
+      matchMedia: () => ({ matches: false }),
+    };
+    new Function("document", "window", code)(fakeDocument, fakeWindow);
+    expect(attrs).toEqual({ "data-theme": "dark", "data-motion": "reduced" });
+    expect(code).not.toContain("__applyAppearance");
+  });
+});
+
 describe("home page per locale", () => {
   it.each(["en", "es"] as const)("renders /%s as static HTML in its language", async (locale) => {
     const html = await home(locale);

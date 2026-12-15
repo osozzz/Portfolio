@@ -141,3 +141,29 @@ test("the selects grow with the text like their labels", async ({ page }) => {
       .evaluate((el) => getComputedStyle(el).fontSize);
   expect(await size("header select")).toBe(await size("header label"));
 });
+
+test("an explicit theme ignores an OS change", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await save(page, JSON.stringify({ v: 1, theme: "light" }));
+  await page.goto("/en");
+  await hydrated(page);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.waitForTimeout(100);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("when only writing fails (quota), the control still works for the session", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("full", "QuotaExceededError");
+    };
+  });
+  const errors = watchErrors(page);
+  await page.goto("/en");
+  await hydrated(page);
+  await page.getByRole("combobox", { name: "Theme" }).selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(errors).toEqual([]);
+});

@@ -25,8 +25,8 @@ function storageOf(win: Window): Storage | undefined {
   }
 }
 
-function apply(value: Appearance, win: Window): void {
-  const el = win.document.documentElement;
+function apply(value: Appearance, win: Window, doc: Document = win.document): void {
+  const el = doc.documentElement;
   el.setAttribute("data-theme", resolveTheme(value.theme, win.matchMedia?.(DARK).matches ?? false));
   for (const key of ["transparency", "motion"] as const) {
     if (value[key] === "automatic") el.removeAttribute(`data-${key}`);
@@ -41,9 +41,14 @@ export function setAppearance(patch: Partial<Appearance>, win: Window = window):
   const base = storage ? readAppearance(storage) : $appearance.get();
   const next = { ...base, ...patch };
   $appearance.set(next);
-  // Si el almacenamiento falla, el cambio vale para esta sesión.
   writeAppearance(next, storage);
   apply(next, win);
+}
+
+// Vuelve a aplicar el valor vivo a otro documento. El ClientRouter (#114) reemplaza los atributos de
+// <html> al navegar: debe llamarlo en astro:before-swap con event.newDocument.
+export function reapplyAppearance(doc: Document, win: Window = window): void {
+  apply($appearance.get(), win, doc);
 }
 
 export function startAppearanceSync(win: Window = window): () => void {
