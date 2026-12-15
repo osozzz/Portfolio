@@ -18,14 +18,20 @@ const href = switchLocalePath(Astro.url.pathname, other);
   // Script procesado por Astro: corre una vez aunque haya View Transitions y queda listo para CSP con hash.
   // Al elegir idioma conserva la consulta y el fragmento (el HTML estático no los conoce) y guarda la
   // elección para que la raíz la respete (DOC-10 §3A). Sin JS, el enlace funciona igual.
-  document.addEventListener("click", (event) => {
-    const link =
-      event.target instanceof Element ? event.target.closest("a[data-locale-switch]") : null;
-    if (!(link instanceof HTMLAnchorElement)) return;
-    const locale = link.dataset.localeSwitch;
-    if (locale !== "en" && locale !== "es") return;
-    link.href = link.pathname + location.search + location.hash;
-    const secure = location.protocol === "https:" ? "; Secure" : "";
-    document.cookie = `portfolio_locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
-  });
+  // En fase de captura: el ClientRouter (#114) también escucha clics en document y debe leer el href ya
+  // completado, no el canónico sin consulta.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link =
+        event.target instanceof Element ? event.target.closest("a[data-locale-switch]") : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const locale = link.dataset.localeSwitch;
+      if (locale !== "en" && locale !== "es") return;
+      link.href = link.pathname + location.search + location.hash;
+      const secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `portfolio_locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    },
+    { capture: true },
+  );
 </script>

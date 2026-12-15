@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1655709
+    "total_hashed_bytes": 1657913
   },
   "files": [
     {
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-42-frontend-architecture-rendering-state-boundaries.md",
-      "bytes": 90928,
-      "sha256": "ad62b84bef03adf096da708e023c4bf63cf8b83dbd47a84e4ae56caa8842989c",
+      "bytes": 92592,
+      "sha256": "62b2bc4665ebc800ce8030608348ee097b61888430c28264b6597658f1ab6b3e",
       "record_id": "DOC-42",
       "record_type": "document",
       "title": "Frontend Architecture, Rendering & State Boundaries",
@@ -1297,8 +1297,8 @@
     },
     {
       "path": "docs/04-technical-architecture/DOC-47-security-architecture-threat-model.md",
-      "bytes": 86461,
-      "sha256": "5971d37c4c328bb95fef5c81d7daec672db414136e27e34794e7c810e895e7d8",
+      "bytes": 86907,
+      "sha256": "5537418644c413af617230dcefb5033da016c794aaaf7f8d713e147e1ad957c2",
       "record_id": "DOC-47",
       "record_type": "document",
       "title": "Security Architecture & Threat Model",
@@ -1346,7 +1346,7 @@
       "decision_families": [
         "SECARC"
       ],
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-15",
       "approved_at": "2026-11-25"
     },
     {
@@ -2088,8 +2088,8 @@
     },
     {
       "path": "docs/STATUS.md",
-      "bytes": 3308,
-      "sha256": "5a023bcae0202f1937aa925f730e9043302c1393a9d4da60ba2dbc42226ab143"
+      "bytes": 3402,
+      "sha256": "5c8f79ec448f78b41450c8b72ab482f37f9d7df2de6828b6c2c874dd3cb276ac"
     }
   ]
 }

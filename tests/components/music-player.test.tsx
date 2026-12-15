@@ -47,6 +47,21 @@ describe("MusicPlayer", () => {
     expect(play).not.toHaveBeenCalled();
   });
 
+  it("creates no audio element until music starts (WebKit delays load on a parsed <audio>)", async () => {
+    const { container } = render(<MusicPlayer labels={audioLabels("en")} src={src} />);
+    expect(container.querySelector("audio")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Yes" }));
+    const audio = container.querySelector("audio");
+    expect(audio?.loop).toBe(true);
+    expect([...audio!.querySelectorAll("source")].map((s) => s.getAttribute("type"))).toEqual([
+      "audio/webm",
+      "audio/mp4",
+    ]);
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    await userEvent.click(screen.getByRole("button", { name: "Music" }));
+    expect(container.querySelectorAll("audio")).toHaveLength(1);
+  });
+
   it("Yes plays, stores on and hides the prompt", async () => {
     render(<MusicPlayer labels={audioLabels("en")} src={src} />);
     await userEvent.click(screen.getByRole("button", { name: "Yes" }));

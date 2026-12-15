@@ -48,7 +48,7 @@ depends_on:
 
 decision_families:
   - SECARC
-last_updated: 2026-11-25
+last_updated: 2026-12-15
 approved_at: 2026-11-25
 ---
 
@@ -591,6 +591,8 @@ Before production, a prototype gate must compare:
 The chosen mechanism must preserve the approved caching/rendering architecture without weakening script policy casually.
 
 CSP initially runs in `Report-Only` during hardening, then moves to enforcement before public UGC/Admin launch.
+
+Gate input (#114). The persistent shell uses Astro's `<ClientRouter />`, which Astro 7.5 documents as incompatible with its built-in `security.csp`. The gate must therefore choose between a header-based CSP set by the host (hashes or nonces computed outside Astro's CSP feature) and dropping the router, which would undo the persistent-shell decision in ADR-004. The pre-paint appearance script (#106) already has a stable hash for either path.
 
 ---
 

@@ -33,7 +33,8 @@ export function MusicPlayer({
   src: { webm: string; m4a: string };
 }) {
   const state = useSyncExternalStore(subscribe, $music.get, () => initial);
-  const audio = useRef<HTMLAudioElement>(null);
+  const box = useRef<HTMLSpanElement>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -41,8 +42,29 @@ export function MusicPlayer({
     setReady(true);
   }, []);
 
+  // El <audio> se crea con el primer play, no en el HTML: WebKit retrasa el evento load mientras haya
+  // un <audio> analizado en la página, y así nada se descarga antes de que la persona responda.
+  function element(): HTMLAudioElement | null {
+    if (audio.current || !box.current) return audio.current;
+    const el = document.createElement("audio");
+    el.loop = true;
+    el.preload = "none";
+    for (const [url, type] of [
+      [src.webm, "audio/webm"],
+      [src.m4a, "audio/mp4"],
+    ] as const) {
+      const source = document.createElement("source");
+      source.src = url;
+      source.type = type;
+      el.append(source);
+    }
+    box.current.append(el);
+    audio.current = el;
+    return el;
+  }
+
   function start() {
-    const el = audio.current;
+    const el = element();
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.volume = reduce ? VOLUME : 0;
@@ -86,10 +108,8 @@ export function MusicPlayer({
 
   return (
     <div className="music">
-      <audio ref={audio} loop preload="none">
-        <source src={src.webm} type="audio/webm" />
-        <source src={src.m4a} type="audio/mp4" />
-      </audio>
+      {/* Contenedor propio del <audio>: React nunca pinta hijos aquí, así no choca con el nodo creado a mano. */}
+      <span ref={box} />
       <button type="button" aria-pressed={on} disabled={!ready} onClick={toggle}>
         {labels.control}
       </button>

@@ -28,7 +28,7 @@ One-screen summary of where the project stands. It links to the canonical docume
 | Issue | What |
 |---|---|
 | [#99](https://github.com/osozzz/Portfolio/issues/99) | Development and validation foundation; waits on [#95](https://github.com/osozzz/Portfolio/issues/95) |
-| [#95](https://github.com/osozzz/Portfolio/issues/95) | The nine architecture prototypes ([#100](https://github.com/osozzz/Portfolio/issues/100)–[#106](https://github.com/osozzz/Portfolio/issues/106), [#114](https://github.com/osozzz/Portfolio/issues/114), [#115](https://github.com/osozzz/Portfolio/issues/115)); gate 7, local preferences ([#106](https://github.com/osozzz/Portfolio/issues/106)), passed |
+| [#95](https://github.com/osozzz/Portfolio/issues/95) | The nine architecture prototypes ([#100](https://github.com/osozzz/Portfolio/issues/100)–[#106](https://github.com/osozzz/Portfolio/issues/106), [#114](https://github.com/osozzz/Portfolio/issues/114), [#115](https://github.com/osozzz/Portfolio/issues/115)); gate 7, local preferences ([#106](https://github.com/osozzz/Portfolio/issues/106)), passed; gate 1, persistent shell ([#114](https://github.com/osozzz/Portfolio/issues/114)), in review |
 | [#128](https://github.com/osozzz/Portfolio/issues/128) | Held dependency versions |
 
 ## Recent decisions
