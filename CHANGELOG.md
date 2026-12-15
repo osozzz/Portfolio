@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- `docs/STATUS.md`, a one-screen project status that `pnpm docs:validate` keeps fresh (fails after 30 days without an update) (#98).
 - Design tokens for color, spacing, radius, type, motion, focus and the four glass materials (with reduced and off transparency), the `Surface`, `Button` and `WidgetShell` components with component tests, and Storybook (with a docs page per component) to preview them in every theme and mode; its build runs in `quality / standard` (#90).
 - Bilingual CV pipeline: canonical content projected into RenderCV 2.8, EN/ES parity, one-page PDFs checked the way an ATS reads them, page previews, and the `quality / cv` check that publishes the PDFs as a run artifact (#93).
 - Canonical professional content: validated schemas, cross-collection integrity, public-only selectors, the owner's real profile, experience, education, certifications with badges, skills and projects, and the home page reading from it (#92).

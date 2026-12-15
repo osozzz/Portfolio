@@ -114,3 +114,37 @@ export function checkDocs(files: DocFile[]): Problem[] {
   }
   return [...problems, ...indexProblems(files, statusById)];
 }
+
+const STATUS_FILE = "docs/STATUS.md";
+const STATUS_MAX_AGE_DAYS = 30;
+
+// Fecha YYYY-MM-DD real (2026-13-40 no pasa) a milisegundos UTC; null si no es válida.
+function utcDay(value: unknown): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value ?? ""));
+  if (!m) return null;
+  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return new Date(ms).toISOString().startsWith(m[0]) ? ms : null;
+}
+
+/** docs/STATUS.md es el resumen vivo de una pantalla (DOC-08, #98): debe existir y su
+ * last_updated no puede tener más de 30 días. `today` llega como YYYY-MM-DD para no depender del reloj. */
+export function statusProblems(files: DocFile[], today: string): Problem[] {
+  const status = files.find((f) => f.path === STATUS_FILE);
+  if (!status) return [{ file: STATUS_FILE, message: "docs/STATUS.md is missing" }];
+  const updated = utcDay(parseFrontMatter(status.text)?.last_updated);
+  const now = utcDay(today);
+  if (updated === null || now === null) {
+    return [{ file: STATUS_FILE, message: "last_updated must be a valid YYYY-MM-DD date" }];
+  }
+  const age = (now - updated) / 86_400_000;
+  if (age < 0) return [{ file: STATUS_FILE, message: "last_updated is in the future" }];
+  if (age > STATUS_MAX_AGE_DAYS) {
+    return [
+      {
+        file: STATUS_FILE,
+        message: `last_updated is ${age} days old; update docs/STATUS.md (max ${STATUS_MAX_AGE_DAYS})`,
+      },
+    ];
+  }
+  return [];
+}

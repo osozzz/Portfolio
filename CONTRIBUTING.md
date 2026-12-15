@@ -94,7 +94,7 @@ A PR should include:
 - concise summary;
 - tests/verification performed;
 - screenshots or recordings when visual behavior changes;
-- documentation/ADR impact;
+- documentation/ADR impact, including [docs/STATUS.md](docs/STATUS.md) when a gate, the active work or a decision changes (`pnpm docs:validate` fails when its `last_updated` is more than 30 days old);
 - migration impact;
 - security/privacy impact;
 - known limitations.

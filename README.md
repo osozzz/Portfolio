@@ -17,6 +17,8 @@ This portfolio is inspired by **iiSU's spatial navigation, widget-centric layout
 
 The product, interface, visual system, technical architecture, security model, testing strategy, and delivery workflow have been specified and audited before implementation.
 
+Gates, active work and recent decisions are summarized in [docs/STATUS.md](docs/STATUS.md).
+
 ## Product spaces
 
 The global navigation is organized around six spaces:
