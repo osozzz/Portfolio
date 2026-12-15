@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Design tokens for color, spacing, radius, type, motion, focus and the four glass materials (with reduced and off transparency), the `Surface`, `Button` and `WidgetShell` components with component tests, and Storybook to preview them in every theme and mode; its build runs in `quality / standard` (#90).
 - Bilingual CV pipeline: canonical content projected into RenderCV 2.8, EN/ES parity, one-page PDFs checked the way an ATS reads them, page previews, and the `quality / cv` check that publishes the PDFs as a run artifact (#93).
 - Canonical professional content: validated schemas, cross-collection integrity, public-only selectors, the owner's real profile, experience, education, certifications with badges, skills and projects, and the home page reading from it (#92).
 - Local database setup: an empty synthetic seed, `pnpm setup` for one-step local setup, and the required `quality / database` check (reset, pgTAP and lint of `public`) (#91).

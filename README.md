@@ -85,6 +85,9 @@ The site runs at `http://localhost:4321`. The bootstrap needs no environment var
 | `pnpm format` | Formats with Prettier |
 | `pnpm format:check` | Checks formatting without changing files |
 | `pnpm test:unit` | Unit, architecture, content and docs-tooling tests with Vitest |
+| `pnpm test:component` | Component tests (Vitest, Testing Library, jsdom) |
+| `pnpm storybook` | Storybook on port 6006 to preview components by theme, motion and transparency |
+| `pnpm storybook:build` | Static Storybook build in `storybook-static/` (runs in CI) |
 | `pnpm test:e2e` | Chromium smoke test against the built site (Playwright; run `pnpm build` first) |
 | `pnpm test:a11y` | axe accessibility check (WCAG 2.2 AA tags) against the built site |
 | `pnpm test:perf` | Initial JS/CSS budget per route over `dist/` (DOC-49) |

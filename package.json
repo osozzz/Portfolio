@@ -26,7 +26,7 @@
     "test:perf": "node scripts/budget.ts",
     "test:e2e": "playwright test tests/e2e/smoke.spec.ts",
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
-    "verify:standard": "pnpm verify:fast && pnpm build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y",
+    "verify:standard": "pnpm verify:fast && pnpm build && pnpm storybook:build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y",
     "db:start": "supabase start",
     "db:start:ci": "supabase start -x logflare,vector,kong,gotrue,mailpit,realtime,postgrest,storage-api,imgproxy,edge-runtime,postgres-meta,studio,supavisor",
     "db:stop": "supabase stop",
