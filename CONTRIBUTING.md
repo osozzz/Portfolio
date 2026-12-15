@@ -35,7 +35,7 @@ Do not create permanent `develop`, `staging`, or release branches.
 A repository ruleset named `main` protects the default branch (DOC-51 §18):
 
 - changes reach `main` only through a pull request; every review conversation must be resolved;
-- required checks, bound to GitHub Actions: `fast`, `standard`, `database`, `dependency-review` and `codeql`. They are shown as `quality / fast`, `quality / standard`, `quality / database`, `security / dependency-review` and `security / codeql`;
+- required checks, bound to GitHub Actions: `fast`, `standard`, `database`, `cv`, `dependency-review` and `codeql`. They are shown as `quality / fast`, `quality / standard`, `quality / database`, `quality / cv`, `security / dependency-review` and `security / codeql`;
 - the branch must be up to date with `main` before merging (use "Update branch");
 - squash merge only; history stays linear; force pushes and deleting `main` are blocked;
 - merged branches are deleted automatically.
