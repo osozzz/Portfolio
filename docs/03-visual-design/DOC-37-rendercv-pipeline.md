@@ -808,13 +808,13 @@ Those can be decided without changing the canonical-source architecture.
 | `CVP-025` | Dependency/license/security governance applies to the CV toolchain |
 | `CVP-026` | Implementation tooling must consult DOC-36 and DOC-37 before CV changes |
 | `CVP-027` | Future role-specific or additional-language variants require explicit product decisions |
-
 | `CVP-028` | The toolchain is RenderCV 2.8 with pypdf 7.3.1 on Python 3.13, pinned in `cv/pyproject.toml` and `cv/uv.lock`; CI installs uv 0.13.9 and runs with `UV_LOCKED=1` |
 | `CVP-029` | The design is RenderCV's `classic` theme: one column, Manrope (OFL, bundled), 10 pt body, accent `#287F7B` only on the name and section titles; spacing may tighten, the type size may not |
 | `CVP-030` | Each locale fits on one A4 page; `cv:verify` fails on a second page, and the projection compacts (spoken languages as the last Skills line, project stack inside its summary) before any data is dropped |
 | `CVP-031` | RenderCV projections are generated into the git-ignored `cv/generated/` on every run and never committed or hand-edited |
 | `CVP-032` | `cv:verify` writes `cv/generated/meta.json` (locale, path, content date, content revision, pages); the content date is the last commit that touched `content/canonical/` |
 | `CVP-033` | ATS readiness comes from real text, standard section titles, real keywords and PDF metadata, checked by text extraction; hidden text and keyword stuffing are never used |
+
 ---
 
 ## 38. Change-control gate

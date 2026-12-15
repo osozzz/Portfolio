@@ -3,7 +3,12 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { parse, stringify } from "yaml";
-import { checkParity, projectCv } from "../../src/lib/cv/projection.ts";
+import {
+  checkParity,
+  checkSelection,
+  projectCv,
+  type CvSelection,
+} from "../../src/lib/cv/projection.ts";
 import { assertCanonical } from "../../src/lib/content/integrity.ts";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 
@@ -21,7 +26,16 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(contentDate)) {
 
 try {
   const canonical = assertCanonical(loadCanonical("content/canonical"));
-  const docs = { en: projectCv(canonical, "en"), es: projectCv(canonical, "es") };
+  const selection = parse(readFileSync("cv/selection.yaml", "utf8")) as CvSelection;
+  const unknown = checkSelection(canonical, selection);
+  if (unknown.length > 0) {
+    console.error(unknown.map((e) => `- ${e}`).join("\n"));
+    process.exit(1);
+  }
+  const docs = {
+    en: projectCv(canonical, "en", selection),
+    es: projectCv(canonical, "es", selection),
+  };
   const parity = checkParity(docs.en, docs.es);
   if (parity.length > 0) {
     console.error(

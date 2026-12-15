@@ -4,10 +4,10 @@ design:
   theme: classic
   page:
     size: a4
-    top_margin: 1.0cm
-    bottom_margin: 1.0cm
-    left_margin: 1.4cm
-    right_margin: 1.4cm
+    top_margin: 1.1cm
+    bottom_margin: 1.1cm
+    left_margin: 1.5cm
+    right_margin: 1.5cm
     show_footer: false
     show_top_note: true
   colors:
@@ -21,7 +21,7 @@ design:
   typography:
     font_family: Manrope
     alignment: left
-    line_spacing: 0.55em
+    line_spacing: 0.6em
   links:
     underline: false
     show_external_link_icon: false
@@ -35,10 +35,10 @@ design:
       separator: "·"
       space_between_connections: 0.2cm
   section_titles:
-    space_above: 0.25cm
-    space_below: 0.15cm
+    space_above: 0.3cm
+    space_below: 0.2cm
   sections:
-    space_between_regular_entries: 0.5em
+    space_between_regular_entries: 0.6em
     show_time_spans_in: []
   entries:
     date_and_location_width: 3.4cm

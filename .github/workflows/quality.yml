@@ -161,8 +161,10 @@ jobs:
       # cv:validate proyecta desde content/canonical/ y valida el esquema de RenderCV en los dos idiomas.
       - run: pnpm cv:validate
       - run: pnpm cv:build
-      - run: pnpm cv:verify
+      # cv:preview vuelve a proyectar y borra cv/generated/; va antes de cv:verify para que el
+      # artefacto conserve meta.json.
       - run: pnpm cv:preview
+      - run: pnpm cv:verify
       - run: pnpm vitest run tests/cv
       - name: Upload CV artifacts
         if: always()

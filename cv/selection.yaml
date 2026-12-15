@@ -1,0 +1,13 @@
+# Qué habilidades entran al CV y en qué grupos (DOC-37 §26, CVP-004). El portafolio sigue mostrando
+# todas; aquí van las que respaldan el perfil de backend e integraciones, en 3 líneas.
+skills:
+  - label: { en: "Programming & frameworks", es: "Programación y frameworks" }
+    ids:
+      [skill-python, skill-typescript, skill-javascript, skill-java, skill-go, skill-dart,
+       skill-nextjs, skill-react, skill-django, skill-flutter]
+  - label: { en: "Data & cloud", es: "Datos y nube" }
+    ids: [skill-postgresql, skill-mongodb, skill-mysql, skill-aws, skill-gcp]
+  - label: { en: "Integrations & tools", es: "Integraciones y herramientas" }
+    ids:
+      [skill-rest-apis, skill-oauth, skill-webhooks, skill-zoho-creator, skill-docker, skill-git,
+       skill-ci-cd, skill-linux]

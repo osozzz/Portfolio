@@ -77,7 +77,7 @@ export function selectCertifications(c: Canonical, locale: Locale) {
     .sort((a, b) => newestFirst(a.issue_date ?? "", b.issue_date ?? "", a.id, b.id))
     .map((x) => ({
       id: x.id,
-      name: x.name,
+      name: typeof x.name === "string" ? x.name : pick(x.name, locale),
       issuer: x.issuer,
       issue_date: x.issue_date,
       verification_url: x.verification_url ?? null,

@@ -15,6 +15,11 @@ import {
 import type { Canonical } from "../content/schema.ts";
 
 type Entry = Record<string, unknown>;
+// Lo que solo decide el CV (DOC-37 §26, CVP-004): qué habilidades entran y en qué grupos.
+// Vive en cv/selection.yaml; el portafolio sigue mostrando todas.
+export type CvSelection = {
+  skills: { label: { en: string; es: string }; ids: string[] }[];
+};
 export type CvDocument = {
   cv: {
     name: string;
@@ -35,13 +40,6 @@ const t = {
     expected: "Expected graduation:",
     patent: "Patent pending.",
     stack: "Stack:",
-    groups: [
-      "Programming",
-      "Frameworks",
-      "Data & cloud",
-      "Integrations & platforms",
-      "Tools & methods",
-    ],
     languages: "Languages",
     levels: {
       native: "Native",
@@ -58,13 +56,6 @@ const t = {
     expected: "Grado esperado:",
     patent: "Patente en trámite.",
     stack: "Tecnologías:",
-    groups: [
-      "Programación",
-      "Frameworks",
-      "Datos y nube",
-      "Integraciones y plataformas",
-      "Herramientas y métodos",
-    ],
     languages: "Idiomas",
     levels: {
       native: "Nativo",
@@ -76,23 +67,18 @@ const t = {
   },
 };
 
-// Categorías de habilidades agrupadas para que quepan en pocas líneas (DOC-37 §26).
-const groups = [
-  ["language"],
-  ["framework"],
-  ["database", "cloud"],
-  ["integration", "platform"],
-  ["tool", "design", "methodology"],
-];
-
 // Mismas abreviaturas que usa RenderCV en sus fechas, para que todo el CV se lea igual.
 const monthYear = (date: string, locale: Locale) =>
   date.length >= 7
     ? `${t[locale].months[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`
     : date.slice(0, 4);
+// RenderCV lee "2022" como enero de 2022; un año solo va como número para que imprima "2022" y no
+// invente un mes que el contenido canónico no tiene (CVP-023).
+const when = (d: string) => (/^\d{4}$/.test(d) ? Number(d) : d);
+const until = (d: string | null | undefined) => (d ? when(d) : "present");
 const username = (url: string) => url.replace(/\/+$/, "").split("/").at(-1)!;
 
-export function projectCv(c: Canonical, locale: Locale): CvDocument {
+export function projectCv(c: Canonical, locale: Locale, selection: CvSelection): CvDocument {
   const l = t[locale];
   const profile = selectProfile(c, locale);
   const links = selectLinks(c);
@@ -128,9 +114,8 @@ export function projectCv(c: Canonical, locale: Locale): CvDocument {
           id: e.id,
           company: e.organization,
           position: e.role,
-          start_date: e.start_date,
-          end_date: e.end_date ?? "present",
-          ...(e.public_location ? { location: e.public_location } : {}),
+          start_date: when(e.start_date),
+          end_date: until(e.end_date),
           summary: e.summary,
           highlights: e.highlights,
         })),
@@ -139,8 +124,8 @@ export function projectCv(c: Canonical, locale: Locale): CvDocument {
           institution: e.institution,
           area: e.program,
           ...(e.degree_type ? { degree: l.degree[e.degree_type] ?? e.degree_type } : {}),
-          start_date: e.start_date,
-          end_date: e.end_date ?? "present",
+          start_date: when(e.start_date),
+          end_date: until(e.end_date),
           ...(e.expected_end_date ? { summary: `${l.expected} ${e.expected_end_date}` } : {}),
         })),
         [projects!]: selectPublicProjects(c, locale).map((p) => {
@@ -151,7 +136,7 @@ export function projectCv(c: Canonical, locale: Locale): CvDocument {
             id: p.id,
             name: p.name,
             ...(p.start_date
-              ? { start_date: p.start_date, end_date: p.end_date ?? "present" }
+              ? { start_date: when(p.start_date), end_date: until(p.end_date) }
               : {}),
             summary: parts.filter(Boolean).join(" "),
           };
@@ -162,15 +147,24 @@ export function projectCv(c: Canonical, locale: Locale): CvDocument {
           details: `${x.issuer}, ${monthYear(x.issue_date!, locale)}`,
         })),
         [skillsTitle!]: [
-          ...groups.flatMap((cats, i) => {
-            const names = skills.filter((s) => cats.includes(s.category)).map((s) => s.name);
-            return names.length ? [{ label: l.groups[i]!, details: names.join(", ") }] : [];
-          }),
+          ...selection.skills.map((g) => ({
+            label: g.label[locale],
+            details: g.ids.flatMap((id) => skillName.get(id) ?? []).join(", "),
+          })),
           ...(spoken ? [{ id: "languages", label: l.languages, details: spoken }] : []),
         ],
       },
     },
   };
+}
+
+// Cada habilidad elegida tiene que existir y ser pública; si no, el CV callaría un error de datos.
+export function checkSelection(c: Canonical, selection: CvSelection): string[] {
+  const known = new Set(selectSkills(c).map((s) => s.id));
+  return selection.skills
+    .flatMap((g) => g.ids)
+    .filter((id) => !known.has(id))
+    .map((id) => `cv/selection.yaml: ${id} no es una habilidad pública.`);
 }
 
 // Paridad estructural EN/ES (DOC-37 §8): mismos registros, mismas fechas, mismos enlaces.
