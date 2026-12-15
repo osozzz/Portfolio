@@ -1,0 +1,218 @@
+/*
+ * Tokens de diseño aprobados (DOC-34, DOC-35, DOC-38, DOC-39, DOC-40, DOC-29).
+ * Los componentes solo consumen estas variables; nada de colores, blur o radios sueltos.
+ * Los modos se controlan con data-theme, data-motion y data-transparency en <html>.
+ */
+
+:root {
+  /* Espaciado, base de 4 px (DOC-38 §3). */
+  --space-0: 0;
+  --space-0_5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radios (DOC-38 §5). */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+  --radius-pill: 999px;
+
+  /* Tipografía (DOC-35 §4). La carga de la fuente llega con la primera pantalla. */
+  --font-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-label: 600 0.875rem / 1.3 var(--font-sans);
+  --text-body: 400 1rem / 1.6 var(--font-sans);
+  --text-heading-sm: 600 1.125rem / 1.25 var(--font-sans);
+
+  /* Movimiento: puntos medios de las bandas M1–M3 (DOC-29). */
+  --duration-1: 120ms;
+  --duration-2: 200ms;
+  --duration-3: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Foco y objetivos táctiles (DOC-40 §6, DOC-38 §27). */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --target-min: 44px;
+
+  /* Materiales (DOC-39 §12–13): blur en el punto medio del rango FULL. MAT-3 protege el
+     contenido con más relleno que MAT-2, no menos. */
+  --material-solid-fill: var(--color-surface-solid);
+  --material-frost-fill: color-mix(in srgb, var(--color-surface-solid) 86%, transparent);
+  --material-liquid-fill: color-mix(in srgb, var(--color-surface-solid) 72%, transparent);
+  --material-hero-fill: color-mix(in srgb, var(--color-surface-solid) 80%, transparent);
+  --material-frost-blur: 12px;
+  --material-liquid-blur: 22px;
+  --material-hero-blur: 34px;
+}
+
+/* Tema claro (DOC-34 §6–10). */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-canvas: #eef2f2;
+  --color-canvas-raised: #f5f7f7;
+  --color-surface-solid: #fcfdfd;
+  --color-surface-sunken: #e6ebec;
+  --color-ink-primary: #171c1f;
+  --color-ink-secondary: #59646a;
+  --color-ink-muted: #5f6a70;
+  --color-line: rgba(23, 28, 31, 0.12);
+  --color-signal: #287f7b;
+  --color-signal-hover: #1f6f6b;
+  --color-signal-soft: rgba(40, 127, 123, 0.12);
+  --color-signal-line: rgba(40, 127, 123, 0.34);
+  --color-signal-ink: #1f6f6b;
+  --color-on-signal: #ffffff;
+  --color-focus: #2167d5;
+  --color-focus-outer: rgba(33, 103, 213, 0.22);
+  --color-success: #267a53;
+  --color-warning: #9a6718;
+  --color-error: #b33f4b;
+  --color-info: #356fa8;
+  --color-success-ink: #236b49;
+  --color-warning-ink: #8a580f;
+  --color-error-ink: #a93642;
+  --color-info-ink: #2e6397;
+  --color-on-error: #ffffff;
+  --material-border: rgba(23, 28, 31, 0.1);
+  --material-shadow: 0 8px 24px rgba(23, 28, 31, 0.08);
+}
+
+/* Tema oscuro: mismas variables, otra iluminación (DOC-34 §4, §7). */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0b0e10;
+  --color-canvas-raised: #111619;
+  --color-surface-solid: #171c20;
+  --color-surface-sunken: #080a0c;
+  --color-ink-primary: #f2f5f5;
+  --color-ink-secondary: #a5afb4;
+  --color-ink-muted: #828d93;
+  --color-line: rgba(242, 245, 245, 0.12);
+  --color-signal: #78d3cc;
+  --color-signal-hover: #8de0d9;
+  --color-signal-soft: rgba(120, 211, 204, 0.14);
+  --color-signal-line: rgba(120, 211, 204, 0.38);
+  --color-signal-ink: #78d3cc;
+  --color-on-signal: #0b0e10;
+  --color-focus: #83b9ff;
+  --color-focus-outer: rgba(131, 185, 255, 0.28);
+  --color-success: #69c99a;
+  --color-warning: #e3b45c;
+  --color-error: #f07c86;
+  --color-info: #7eb5e5;
+  --color-success-ink: #69c99a;
+  --color-warning-ink: #e3b45c;
+  --color-error-ink: #f07c86;
+  --color-info-ink: #7eb5e5;
+  --color-on-error: #0b0e10;
+  --material-border: rgba(242, 245, 245, 0.1);
+  --material-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Transparencia reducida: menos blur y rellenos más densos (DOC-39 §9, §56). */
+:root[data-transparency="reduced"] {
+  --material-frost-fill: color-mix(in srgb, var(--color-surface-solid) 94%, transparent);
+  --material-liquid-fill: color-mix(in srgb, var(--color-surface-solid) 84%, transparent);
+  --material-hero-fill: color-mix(in srgb, var(--color-surface-solid) 90%, transparent);
+  --material-frost-blur: 4px;
+  --material-liquid-blur: 8px;
+  --material-hero-blur: 11px;
+}
+
+/* Transparencia apagada: superficies sólidas, sin depender del fondo (DOC-39 §9). */
+:root[data-transparency="off"] {
+  --material-frost-fill: var(--color-surface-solid);
+  --material-liquid-fill: var(--color-surface-solid);
+  --material-hero-fill: var(--color-surface-solid);
+  --material-frost-blur: 0px;
+  --material-liquid-blur: 0px;
+  --material-hero-blur: 0px;
+}
+
+/* La preferencia del sistema aplica salvo que el usuario elija "Full" en el sitio. */
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency="full"]) {
+    --material-frost-fill: var(--color-surface-solid);
+    --material-liquid-fill: var(--color-surface-solid);
+    --material-hero-fill: var(--color-surface-solid);
+    --material-frost-blur: 0px;
+    --material-liquid-blur: 0px;
+    --material-hero-blur: 0px;
+  }
+}
+
+/* Movimiento reducido: sin duraciones (DOC-29, DOC-40 §44). */
+:root[data-motion="reduced"] {
+  --duration-1: 0ms;
+  --duration-2: 0ms;
+  --duration-3: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --duration-1: 0ms;
+    --duration-2: 0ms;
+    --duration-3: 0ms;
+  }
+}
+
+/* Superficies por nivel de material (DOC-39 §3). */
+[data-material] {
+  background: var(--surface-fill);
+  border: 1px solid var(--material-border);
+  box-shadow: var(--material-shadow);
+  color: var(--color-ink-primary);
+  backdrop-filter: blur(var(--surface-blur)) saturate(1.1);
+}
+
+[data-material="solid"] {
+  --surface-fill: var(--material-solid-fill);
+  --surface-blur: 0px;
+  box-shadow: none;
+}
+
+[data-material="frost"] {
+  --surface-fill: var(--material-frost-fill);
+  --surface-blur: var(--material-frost-blur);
+}
+
+[data-material="liquid"] {
+  --surface-fill: var(--material-liquid-fill);
+  --surface-blur: var(--material-liquid-blur);
+}
+
+[data-material="hero"] {
+  --surface-fill: var(--material-hero-fill);
+  --surface-blur: var(--material-hero-blur);
+}
+
+/* Sin backdrop-filter, un panel translúcido sería ilegible: relleno sólido (DOC-39 §55). */
+@supports not (backdrop-filter: blur(1px)) {
+  [data-material] {
+    --surface-fill: var(--color-surface-solid);
+  }
+}
+
+/* Colores forzados: manda la plataforma (DOC-39 §58). */
+@media (forced-colors: active) {
+  [data-material] {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
