@@ -4,5 +4,16 @@
   "locale.switchTo": "Ver en español",
   "notFound.title": "Page not found",
   "notFound.body": "This page doesn't exist or moved.",
-  "notFound.home": "Go to the home page"
+  "notFound.home": "Go to the home page",
+  "appearance.group": "Appearance",
+  "appearance.theme": "Theme",
+  "appearance.transparency": "Transparency",
+  "appearance.motion": "Motion",
+  "appearance.system": "System",
+  "appearance.light": "Light",
+  "appearance.dark": "Dark",
+  "appearance.automatic": "Automatic",
+  "appearance.full": "Full",
+  "appearance.reduced": "Reduced",
+  "appearance.off": "Solid"
 }

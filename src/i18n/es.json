@@ -4,5 +4,16 @@
   "locale.switchTo": "View in English",
   "notFound.title": "No encontramos esta página",
   "notFound.body": "La página no existe o cambió de lugar.",
-  "notFound.home": "Ir al inicio"
+  "notFound.home": "Ir al inicio",
+  "appearance.group": "Apariencia",
+  "appearance.theme": "Tema",
+  "appearance.transparency": "Transparencia",
+  "appearance.motion": "Movimiento",
+  "appearance.system": "Sistema",
+  "appearance.light": "Claro",
+  "appearance.dark": "Oscuro",
+  "appearance.automatic": "Automático",
+  "appearance.full": "Completo",
+  "appearance.reduced": "Reducido",
+  "appearance.off": "Sólido"
 }

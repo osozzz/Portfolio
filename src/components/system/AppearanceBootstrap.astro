@@ -1,0 +1,11 @@
+---
+// Script bloqueante en <head>: aplica la apariencia guardada antes del primer pintado. Tras navegar
+// con el ClientRouter (#114) se reaplica desde el store (reapplyAppearance), no desde aquí. Cuando
+// se active el CSP (compuerta de DOC-47 §27), el sha256 de este script se agrega en
+// security.csp.scriptDirective.hashes, calculado sobre la salida del build.
+import { applyAppearance } from "../../lib/preferences/bootstrap.ts";
+
+const code = `(${applyAppearance.toString()})(document,window);`;
+---
+
+<script is:inline set:html={code} />
