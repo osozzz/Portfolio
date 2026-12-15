@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 92,
-    "total_hashed_bytes": 1643557
+    "total_hashed_bytes": 1644927
   },
   "files": [
     {
@@ -850,8 +850,8 @@
     },
     {
       "path": "docs/03-visual-design/DOC-36-content-architecture-canonical-professional-data.md",
-      "bytes": 40605,
-      "sha256": "eb2ea72cd4cec90b17b04a8ad478adfa8aa1644dd13bf820cff401e82609f25e",
+      "bytes": 41975,
+      "sha256": "a0f3ad7766bfc67ad8ac4e74fdb4b279ef73d8b16131ae99c6f7ce239b3b9a84",
       "record_id": "DOC-36",
       "record_type": "document",
       "title": "Content Architecture & Canonical Professional Data",

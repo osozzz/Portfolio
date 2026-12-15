@@ -1,0 +1,41 @@
+- id: project-alpha
+  slug: alpha
+  name: Alpha
+  status: live
+  category: professional
+  featured: true
+  featured_order: 1
+  start_date: 2025-01
+  end_date: null
+  client_name: Example Client
+  patent_status: null
+  pitch:
+    en: A fictional client platform.
+    es: Una plataforma ficticia de un cliente.
+  technology_ids: [skill-python]
+  related_experience_ids: [exp-current]
+  repository_url: null
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: project-beta
+  slug: beta
+  name: Beta
+  status: in-development
+  category: personal-product
+  featured: true
+  featured_order: 2
+  start_date: 2025
+  end_date: null
+  client_name: null
+  patent_status: pending
+  pitch:
+    en: A fictional product.
+    es: Un producto ficticio.
+  technology_ids: [skill-flutter]
+  repository_url: null
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

@@ -1,0 +1,31 @@
+- id: vt-companies
+  statement:
+    en: Supported 20+ companies adopting automations and integrations across CRM, ERP and operations.
+    es: Acompañé a más de 20 empresas en la adopción de automatizaciones e integraciones de CRM, ERP y operación.
+  evidence_level: supported
+  evidence_note: Alejandro puede respaldarlo; sin nombres de clientes.
+  metric_value: 20
+  metric_unit: companies
+  related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: vt-integrations
+  statement:
+    en: Built integrations with REST APIs, OAuth authentication and webhooks, plus process automations.
+    es: Implementé integraciones con APIs REST, autenticación OAuth y webhooks, además de automatizaciones de procesos.
+  evidence_level: qualitative
+  related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: vt-leads
+  statement:
+    en: Helped improve lead capture and conversion through workflow optimization, tracking and automation.
+    es: Ayudé a mejorar la captación y la conversión de leads con optimización de flujos, seguimiento y automatización.
+  evidence_level: qualitative
+  evidence_note: La cifra es confidencial por contrato; se publica sin número.
+  related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

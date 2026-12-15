@@ -1,0 +1,9 @@
+- id: highlight-integrations
+  statement:
+    en: Shipped integrations for several teams.
+    es: Entregó integraciones para varios equipos.
+  evidence_level: qualitative
+  related_experience_ids: [exp-current]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

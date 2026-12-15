@@ -1,0 +1,62 @@
+- id: exp-current
+  organization: Example Co
+  role:
+    en: Developer
+    es: Desarrolladora
+  positions:
+    - role:
+        en: Intern
+        es: Practicante
+      start_date: 2025-06
+    - role:
+        en: Developer
+        es: Desarrolladora
+      start_date: 2025-12
+  start_date: 2025-06
+  end_date: null
+  current: true
+  location_mode: hybrid
+  public_location:
+    en: Example City
+    es: Ciudad Ejemplo
+  summary:
+    en: Builds integrations.
+    es: Construye integraciones.
+  highlight_ids: [highlight-integrations]
+  technology_ids: [skill-python]
+  related_project_ids: [project-alpha]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: exp-past
+  organization: Old Example
+  role:
+    en: Assistant
+    es: Asistente
+  start_date: 2023
+  end_date: 2024
+  current: false
+  location_mode: null
+  public_location: null
+  summary:
+    en: Earlier role.
+    es: Rol anterior.
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: exp-hidden
+  organization: Hidden Example
+  role:
+    en: Draft role
+    es: Rol en borrador
+  start_date: 2026-01
+  end_date: null
+  current: true
+  location_mode: remote
+  public_location: null
+  summary:
+    en: Not ready.
+    es: No está listo.
+  publication_state: draft
+  visibility: public
+  privacy_class: PUBLIC

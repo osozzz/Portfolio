@@ -1,7 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { selectProfile } from "../lib/content/select.ts";
+import { getCanonical } from "../lib/server/content.ts";
+
+const profile = selectProfile(await getCanonical(), "es");
 ---
 
-<BaseLayout title="Alejandro Osorno">
-  <h1>Alejandro Osorno</h1>
+<BaseLayout title={profile.display_name}>
+  <h1>{profile.display_name}</h1>
 </BaseLayout>

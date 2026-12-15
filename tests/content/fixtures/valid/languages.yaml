@@ -1,0 +1,17 @@
+- id: lang-es
+  name:
+    en: Spanish
+    es: Español
+  level: native
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: lang-en
+  name:
+    en: English
+    es: Inglés
+  level: full-professional
+  cefr: C1
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC

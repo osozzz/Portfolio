@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
 import { z } from "astro/zod";
+import { collectionSchemas } from "./lib/content/schema.ts";
 
 // Registro de licencias de audio (ADR-005, DOC-30 AFD-042): toda pista que se use debe estar aquí.
 const audioLicenses = defineCollection({
@@ -30,4 +31,23 @@ const audioLicenses = defineCollection({
     }),
 });
 
-export const collections = { audioLicenses };
+// Contenido profesional canónico (DOC-36): una colección por archivo de content/canonical/.
+// La integridad entre colecciones la revisa scripts/content/validate.ts, no Astro.
+const canonical = (name: keyof typeof collectionSchemas) =>
+  defineCollection({
+    loader: file(`content/canonical/${name}.yaml`),
+    schema: collectionSchemas[name],
+  });
+
+export const collections = {
+  audioLicenses,
+  profile: canonical("profile"),
+  links: canonical("links"),
+  experience: canonical("experience"),
+  highlights: canonical("highlights"),
+  education: canonical("education"),
+  certifications: canonical("certifications"),
+  languages: canonical("languages"),
+  skills: canonical("skills"),
+  projects: canonical("projects"),
+};
