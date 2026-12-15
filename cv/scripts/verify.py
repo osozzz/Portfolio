@@ -2,7 +2,7 @@
 
 Para cada idioma revisa que el PDF exista, que tenga una sola página, que su texto extraíble
 contenga el nombre, el correo, los títulos de sección, cada empresa y cada institución de la
-proyección, que no haya nada con forma de teléfono y que el autor del PDF sea el nombre.
+proyección, que no haya nada con forma de teléfono ni otro correo y que el autor del PDF sea el nombre.
 Si todo pasa, escribe meta.json con los datos del build.
 
 Uso: uv run --project cv python -I cv/scripts/verify.py [--yaml-dir D] [--pdf-dir D] [--meta F]
@@ -22,6 +22,14 @@ FILE = "Alejandro-Osorno-CV-{}.pdf"
 # Nueve dígitos o más, con hasta dos separadores de teléfono entre cada uno, como en
 # "(202) 555-0123"; las fechas usan "–" y no entran.
 PHONE = re.compile(r"\+?\(?\d(?:[\s().-]{0,2}\d){8,}")
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def stray_emails(text: str, allowed: str) -> list[str]:
+    """Correos que no son el de contacto público (DOC-37 §10: nada de cuentas personales)."""
+    return [m.rstrip(".") for m in EMAIL.findall(text) if m.rstrip(".") != allowed]
 
 
 def flat(text: str) -> str:
@@ -49,6 +57,7 @@ def check(locale: str, yaml_dir: Path, pdf_dir: Path) -> tuple[list[str], dict]:
         errors.append(f"{pdf.name} tiene {len(reader.pages)} páginas; el CV debe caber en una.")
     text = flat(" ".join(p.extract_text() or "" for p in reader.pages))
     errors += [f"{pdf.name}: no aparece: {s}" for s in expected(doc) if flat(str(s)) not in text]
+    errors += [f"{pdf.name}: hay un correo que no es el de contacto: {m}" for m in stray_emails(text, doc["cv"]["email"])]
     if match := PHONE.search(text):
         errors.append(f"{pdf.name}: hay algo con forma de teléfono: {match.group()}")
     author = (reader.metadata or {}).get("/Author")

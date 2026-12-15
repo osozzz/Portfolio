@@ -158,14 +158,15 @@ jobs:
           enable-cache: true
           cache-dependency-glob: cv/uv.lock
       - run: pnpm install --frozen-lockfile
-      # cv:validate proyecta desde content/canonical/ y valida el esquema de RenderCV en los dos idiomas.
-      - run: pnpm cv:validate
+      # cv:build proyecta desde content/canonical/ y RenderCV valida su esquema antes de generar.
       - run: pnpm cv:build
       # cv:preview vuelve a proyectar y borra cv/generated/; va antes de cv:verify para que el
-      # artefacto conserve meta.json.
+      # artefacto conserve meta.json. Si falla, el PDF sigue siendo válido (CVP-021).
       - run: pnpm cv:preview
+        continue-on-error: true
       - run: pnpm cv:verify
-      - run: pnpm vitest run tests/cv
+      # Las pruebas de la proyección ya corren en fast; aquí solo las que necesitan uv.
+      - run: pnpm vitest run tests/cv/verify.test.ts
       - name: Upload CV artifacts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

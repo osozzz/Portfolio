@@ -1,11 +1,13 @@
 // Corre cv/scripts/verify.py (Python de cv/uv.lock) contra PDFs armados en una carpeta temporal.
 // Necesita uv: corre en el job `cv` de CI y en local; en un entorno sin uv se salta y lo dice.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { stringify } from "yaml";
+import { parse, stringify } from "yaml";
+import { projectCv, type CvSelection } from "../../src/lib/cv/projection.ts";
+import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 
 const hasUv = spawnSync("uv", ["--version"]).status === 0;
 const env = { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" };
@@ -83,6 +85,36 @@ describe.skipIf(!hasUv)("cv/scripts/verify.py", () => {
       "Jun 2025 – Dec 2026",
     );
     expect(JSON.parse(run.stdout.toString())).toEqual([true, true, true, false, false]);
+  });
+
+  it("flags any email other than the public contact", () => {
+    const run = python(
+      "import sys,json; sys.path.insert(0, 'cv/scripts'); from verify import stray_emails; print(json.dumps(stray_emails(sys.argv[1], 'hello@example.com')))",
+      "Write to hello@example.com or ada.personal@gmail.com.",
+    );
+    expect(JSON.parse(run.stdout.toString())).toEqual(["ada.personal@gmail.com"]);
+  });
+
+  it("reads the projected YAML the same way RenderCV's parser does", () => {
+    const c = loadCanonical("content/canonical");
+    const selection = parse(readFileSync("cv/selection.yaml", "utf8")) as CvSelection;
+    for (const locale of ["en", "es"] as const) {
+      const doc = projectCv(c, locale, selection);
+      const ruamel = spawnSync(
+        "uv",
+        [
+          "run",
+          "--project",
+          "cv",
+          "python",
+          "-I",
+          "-c",
+          "import sys,json; from ruamel.yaml import YAML; sys.stdout.reconfigure(encoding='utf-8'); sys.stdin.reconfigure(encoding='utf-8'); print(json.dumps(YAML(typ='safe').load(sys.stdin.read()), ensure_ascii=False, default=str))",
+        ],
+        { env, input: stringify(doc), encoding: "utf8" },
+      );
+      expect(JSON.parse(ruamel.stdout)).toEqual(JSON.parse(JSON.stringify(doc)));
+    }
   });
 
   it("rejects a missing PDF", () => {

@@ -1,9 +1,11 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { parse, stringify } from "yaml";
 import {
   checkParity,
   checkSelection,
+  monthAbbreviations,
   projectCv as project,
   type CvDocument,
   type CvSelection,
@@ -108,6 +110,51 @@ describe("projectCv", () => {
     expect(projects.map((p) => p.start_date)).toContain("2025-01");
   });
 
+  it("drops a section that has no public entries", () => {
+    const c = fresh();
+    c.certifications = [];
+    expect(titles(projectCv(c, "en"))).not.toContain("Certifications");
+  });
+
+  it("states a granted patent", () => {
+    const c = fresh();
+    c.projects.find((p) => p.patent_status === "pending")!.patent_status = "granted";
+    const es = projectCv(c, "es").cv.sections.Proyectos as Record<string, string>[];
+    expect(es.some((p) => p.summary!.includes("Patente otorgada."))).toBe(true);
+  });
+
+  it("refuses a degree type it cannot translate", () => {
+    const c = fresh();
+    c.education[0]!.degree_type = "doctorate";
+    expect(() => projectCv(c, "en")).toThrow(
+      "education: no hay traducción para el título doctorate.",
+    );
+  });
+
+  it("formats a month-precision expected graduation", () => {
+    const c = fresh();
+    c.education[0]!.expected_end_date = "2027-06";
+    const [edu] = projectCv(c, "es").cv.sections.Educación as Record<string, string>[];
+    expect(edu!.summary).toBe("Grado esperado: Jun 2027");
+  });
+
+  it("shows only the start of a paused project, never present", () => {
+    const c = fresh();
+    const p = c.projects.find((x) => x.start_date === "2025-01")!;
+    p.status = "paused";
+    const [first] = (projectCv(c, "en").cv.sections.Projects as Record<string, unknown>[]).filter(
+      (x) => x.id === p.id,
+    );
+    expect(first).toMatchObject({ date: "2025-01" });
+    expect(first).not.toHaveProperty("end_date");
+  });
+
+  it("explains a missing public contact email", () => {
+    const c = fresh();
+    c.links = c.links.filter((x) => x.id !== "contact-email");
+    expect(() => projectCv(c, "en")).toThrow("links: falta el correo público (contact-email).");
+  });
+
   it("leaves the location out of each role", () => {
     const roles = projectCv(fresh(), "en").cv.sections.Experience as Record<string, unknown>[];
     expect(roles.every((r) => !("location" in r))).toBe(true);
@@ -121,12 +168,14 @@ describe("projectCv", () => {
     expect(en.map((x) => x.label)).toContain("Newer Cert EN");
     expect(es.map((x) => x.label)).toContain("Certificado nuevo");
   });
+});
 
-  it("survives a YAML round trip with colons and accents", () => {
-    const c = fresh();
-    c.profile.summary.es = "Ingeniería: backend, integración y diseño de señales ñ.";
-    const d = projectCv(c, "es");
-    expect(parse(stringify(d))).toEqual(JSON.parse(JSON.stringify(d)));
+describe("month abbreviations", () => {
+  it("match the ones RenderCV is told to use in cv/locale", () => {
+    for (const locale of ["en", "es"] as const) {
+      const file = parse(readFileSync(`cv/locale/${locale}.yaml`, "utf8"));
+      expect(file.locale.month_abbreviations).toEqual(monthAbbreviations[locale]);
+    }
   });
 });
 

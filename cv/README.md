@@ -2,7 +2,9 @@
 
 Pipeline que genera el CV en PDF, en inglés y en español, a partir del contenido canónico (DOC-37).
 
-Generated from canonical content and RenderCV configuration. Do not edit manually: si el PDF está mal, corrige `content/canonical/`, la proyección (`src/lib/cv/projection.ts`) o el diseño (`cv/design/`), y vuelve a generar.
+> Generated from canonical content and RenderCV configuration. Do not edit manually.
+
+Si el PDF está mal, corrige `content/canonical/`, la proyección (`src/lib/cv/projection.ts`) o el diseño (`cv/design/`), y vuelve a generar.
 
 ## Comandos
 

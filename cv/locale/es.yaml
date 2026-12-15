@@ -1,3 +1,5 @@
 locale:
   language: spanish
   present: actual
+  # Las mismas de src/lib/cv/projection.ts (una prueba lo exige).
+  month_abbreviations: [Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Sep, Oct, Nov, Dic]

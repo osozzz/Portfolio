@@ -38,7 +38,7 @@ const t = {
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     degree: { bachelor: "Bachelor's" } as Record<string, string>,
     expected: "Expected graduation:",
-    patent: "Patent pending.",
+    patent: { pending: "Patent pending.", granted: "Patent granted." } as Record<string, string>,
     stack: "Stack:",
     languages: "Languages",
     levels: {
@@ -54,7 +54,10 @@ const t = {
     months: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
     degree: { bachelor: "Pregrado" } as Record<string, string>,
     expected: "Grado esperado:",
-    patent: "Patente en trámite.",
+    patent: { pending: "Patente en trámite.", granted: "Patente otorgada." } as Record<
+      string,
+      string
+    >,
     stack: "Tecnologías:",
     languages: "Idiomas",
     levels: {
@@ -67,7 +70,9 @@ const t = {
   },
 };
 
-// Mismas abreviaturas que usa RenderCV en sus fechas, para que todo el CV se lea igual.
+// Las mismas abreviaturas se le pasan a RenderCV en cv/locale/*.yaml (una prueba lo exige), para que
+// las fechas de RenderCV y las de las certificaciones se lean igual.
+export const monthAbbreviations = { en: t.en.months, es: t.es.months };
 const monthYear = (date: string, locale: Locale) =>
   date.length >= 7
     ? `${t[locale].months[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`
@@ -78,10 +83,22 @@ const when = (d: string) => (/^\d{4}$/.test(d) ? Number(d) : d);
 const until = (d: string | null | undefined) => (d ? when(d) : "present");
 const username = (url: string) => url.replace(/\/+$/, "").split("/").at(-1)!;
 
+// Estados en los que un proyecto sin fecha de fin sigue en curso; los demás no dicen "presente".
+const ongoing = new Set([
+  "concept",
+  "planning",
+  "in-development",
+  "private-beta",
+  "live",
+  "coming-soon",
+]);
+
 export function projectCv(c: Canonical, locale: Locale, selection: CvSelection): CvDocument {
   const l = t[locale];
   const profile = selectProfile(c, locale);
   const links = selectLinks(c);
+  const email = selectLinks(c).find((x) => x.id === "contact-email");
+  if (!email) throw new Error("links: falta el correo público (contact-email).");
   const skills = selectSkills(c);
   const skillName = new Map(skills.map((s) => [s.id, s.name]));
   // Los idiomas van como última línea de Habilidades y las tecnologías dentro del resumen de
@@ -103,12 +120,13 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
       name: profile.display_name,
       headline: profile.professional_headline,
       ...(profile.location_public ? { location: profile.location_public } : {}),
-      email: links.find((x) => x.id === "contact-email")!.url.replace(/^mailto:/, ""),
+      email: email.url.replace(/^mailto:/, ""),
       ...(links.find((x) => x.kind === "website")
         ? { website: links.find((x) => x.kind === "website")!.url }
         : {}),
       social_networks: social,
-      sections: {
+      // Una sección sin registros públicos no se imprime: RenderCV dejaría el título solo.
+      sections: nonEmpty({
         [summary!]: [profile.summary],
         [experience!]: selectExperience(c, locale).map((e) => ({
           id: e.id,
@@ -123,21 +141,25 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
           id: e.id,
           institution: e.institution,
           area: e.program,
-          ...(e.degree_type ? { degree: l.degree[e.degree_type] ?? e.degree_type } : {}),
+          ...(e.degree_type ? { degree: degree(e.degree_type) } : {}),
           start_date: when(e.start_date),
           end_date: until(e.end_date),
-          ...(e.expected_end_date ? { summary: `${l.expected} ${e.expected_end_date}` } : {}),
+          ...(e.expected_end_date
+            ? { summary: `${l.expected} ${monthYear(e.expected_end_date, locale)}` }
+            : {}),
         })),
         [projects!]: selectPublicProjects(c, locale).map((p) => {
           const stack = p.technology_ids.flatMap((id) => skillName.get(id) ?? []);
-          const parts = [p.pitch, p.patent_status === "pending" ? l.patent : ""];
+          const parts = [p.pitch, p.patent_status ? l.patent[p.patent_status]! : ""];
           if (stack.length) parts.push(`${l.stack} ${stack.join(", ")}.`);
           return {
             id: p.id,
             name: p.name,
-            ...(p.start_date
+            ...(p.start_date && (p.end_date || ongoing.has(p.status))
               ? { start_date: when(p.start_date), end_date: until(p.end_date) }
-              : {}),
+              : p.start_date
+                ? { date: when(p.start_date) }
+                : {}),
             summary: parts.filter(Boolean).join(" "),
           };
         }),
@@ -153,10 +175,19 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
           })),
           ...(spoken ? [{ id: "languages", label: l.languages, details: spoken }] : []),
         ],
-      },
+      }),
     },
   };
+
+  function degree(type: string) {
+    const label = l.degree[type];
+    if (!label) throw new Error(`education: no hay traducción para el título ${type}.`);
+    return label;
+  }
 }
+
+const nonEmpty = (sections: Record<string, Entry[] | string[]>) =>
+  Object.fromEntries(Object.entries(sections).filter(([, entries]) => entries.length > 0));
 
 // Cada habilidad elegida tiene que existir y ser pública; si no, el CV callaría un error de datos.
 export function checkSelection(c: Canonical, selection: CvSelection): string[] {
@@ -188,7 +219,7 @@ export function checkParity(en: CvDocument, es: CvDocument): string[] {
     entriesEn.forEach((e, j) => {
       if (typeof e === "string") return;
       const o = entriesEs[j] as Entry;
-      if (e.start_date !== o.start_date || e.end_date !== o.end_date)
+      if (e.start_date !== o.start_date || e.end_date !== o.end_date || e.date !== o.date)
         errors.push(`${titleEn}/${titleEs}: ${String(e.id)} tiene fechas distintas.`);
     });
   });
