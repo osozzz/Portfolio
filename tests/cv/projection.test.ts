@@ -155,6 +155,27 @@ describe("projectCv", () => {
     expect(() => projectCv(c, "en")).toThrow("links: falta el correo público (contact-email).");
   });
 
+  it("uses the CV's short summary for a project when the selection has one", () => {
+    const c = fresh();
+    const id = c.projects[0]!.id;
+    const sel: CvSelection = { ...selection, projects: { [id]: { en: "Short.", es: "Corto." } } };
+    const es = project(c, "es", sel).cv.sections.Proyectos as Record<string, string>[];
+    expect(es.find((p) => p.id === id)!.summary).toMatch(/^Corto\./);
+  });
+
+  it("reports a short summary for a project that is not public", () => {
+    const sel: CvSelection = { ...selection, projects: { nope: { en: "x", es: "x" } } };
+    expect(checkSelection(fresh(), sel)).toEqual([
+      "cv/selection.yaml: nope no es un proyecto público.",
+    ]);
+  });
+
+  it("adds the photo only to the locales that list it", () => {
+    const sel: CvSelection = { ...selection, photo: { es: "photo.jpg" } };
+    expect(project(fresh(), "es", sel).cv.photo).toBe("photo.jpg");
+    expect(project(fresh(), "en", sel).cv).not.toHaveProperty("photo");
+  });
+
   it("leaves the location out of each role", () => {
     const roles = projectCv(fresh(), "en").cv.sections.Experience as Record<string, unknown>[];
     expect(roles.every((r) => !("location" in r))).toBe(true);

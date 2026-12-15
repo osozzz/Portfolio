@@ -47,6 +47,9 @@ try {
   mkdirSync(out, { recursive: true });
   // RenderCV busca las fuentes en fonts/ junto al YAML.
   cpSync("cv/fonts", `${out}/fonts`, { recursive: true });
+  // Y la foto, como las fuentes, junto al YAML que la nombra.
+  for (const file of new Set(Object.values(selection.photo ?? {})))
+    cpSync(`cv/photo/${file}`, `${out}/${file}`);
   const design = parse(readFileSync("cv/design/portfolio-theme.yaml", "utf8"));
   for (const locale of ["en", "es"] as const) {
     const doc = {

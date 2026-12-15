@@ -19,12 +19,17 @@ type Entry = Record<string, unknown>;
 // Vive en cv/selection.yaml; el portafolio sigue mostrando todas.
 export type CvSelection = {
   skills: { label: { en: string; es: string }; ids: string[] }[];
+  // Resumen corto de un proyecto solo para el CV; el portafolio sigue usando el pitch completo.
+  projects?: Record<string, { en: string; es: string }>;
+  // Foto por idioma, como nombre de archivo dentro de cv/photo/.
+  photo?: Partial<Record<Locale, string>>;
 };
 export type CvDocument = {
   cv: {
     name: string;
     headline: string;
     location?: string;
+    photo?: string;
     email: string;
     website?: string;
     social_networks: { network: string; username: string }[];
@@ -120,6 +125,7 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
       name: profile.display_name,
       headline: profile.professional_headline,
       ...(profile.location_public ? { location: profile.location_public } : {}),
+      ...(selection.photo?.[locale] ? { photo: selection.photo[locale] } : {}),
       email: email.url.replace(/^mailto:/, ""),
       ...(links.find((x) => x.kind === "website")
         ? { website: links.find((x) => x.kind === "website")!.url }
@@ -150,7 +156,8 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
         })),
         [projects!]: selectPublicProjects(c, locale).map((p) => {
           const stack = p.technology_ids.flatMap((id) => skillName.get(id) ?? []);
-          const parts = [p.pitch, p.patent_status ? l.patent[p.patent_status]! : ""];
+          const pitch = selection.projects?.[p.id]?.[locale] ?? p.pitch;
+          const parts = [pitch, p.patent_status ? l.patent[p.patent_status]! : ""];
           if (stack.length) parts.push(`${l.stack} ${stack.join(", ")}.`);
           return {
             id: p.id,
@@ -192,10 +199,16 @@ const nonEmpty = (sections: Record<string, Entry[] | string[]>) =>
 // Cada habilidad elegida tiene que existir y ser pública; si no, el CV callaría un error de datos.
 export function checkSelection(c: Canonical, selection: CvSelection): string[] {
   const known = new Set(selectSkills(c).map((s) => s.id));
-  return selection.skills
-    .flatMap((g) => g.ids)
-    .filter((id) => !known.has(id))
-    .map((id) => `cv/selection.yaml: ${id} no es una habilidad pública.`);
+  const projects = new Set(selectPublicProjects(c, "en").map((p) => p.id));
+  return [
+    ...selection.skills
+      .flatMap((g) => g.ids)
+      .filter((id) => !known.has(id))
+      .map((id) => `cv/selection.yaml: ${id} no es una habilidad pública.`),
+    ...Object.keys(selection.projects ?? {})
+      .filter((id) => !projects.has(id))
+      .map((id) => `cv/selection.yaml: ${id} no es un proyecto público.`),
+  ];
 }
 
 // Paridad estructural EN/ES (DOC-37 §8): mismos registros, mismas fechas, mismos enlaces.
