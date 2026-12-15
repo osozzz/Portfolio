@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Local appearance preferences: theme, transparency and motion saved as a versioned `portfolio.appearance.v1` record, applied before first paint by a CSP-hashable inline script, a minimal header control that follows other tabs and the OS theme, and browser tests for first paint, reload, corrupt data, missing storage and axe in each mode (#106).
 - Bilingual routing: `/en` and `/es` pages, root `/` negotiating the locale with a private 307 (cookie, then `Accept-Language`, then English), a bilingual 404 for unsupported locales, canonical and `hreflang` metadata, a language switch that keeps the page, and typed EN/ES interface catalogs validated for missing keys (#89).
 - Supported browser floor in DOC-50 (Chrome/Edge 111, Firefox 114, Safari/iOS 16.4); the client bundle now targets it instead of Astro's `esnext`, and the build fails if the effective target drifts from the documented table (#99).
 - `docs/STATUS.md`, a one-screen project status that `pnpm docs:validate` keeps fresh (fails after 30 days without an update) (#98).

@@ -774,6 +774,8 @@ Therefore:
 - `suppressHydrationWarning` is used only at a narrowly justified root attribute boundary, never as a blanket fix.
 
 The exact CSP-compatible bootstrap mechanism is finalized with DOC-47.
+
+Implementation note (V0 gate 7, #106). `portfolio.appearance.v1` is stored as `{ v: 1, theme, transparency, motion }` and read only through `src/lib/preferences/appearance.ts`; another version or invalid JSON resets to the defaults, and an invalid field resets only that field. A blocking inline script, first in `<head>`, applies the three `<html>` attributes before first paint; it is the source of `applyAppearance` inlined with `Function.prototype.toString`, a parity test keeps it equal to the repository rules, and its sha256 is registered with `Astro.csp.insertScriptHash` so enforcing CSP needs no `unsafe-inline`. Automatic values leave the attribute unset so the `prefers-*` CSS applies. The client store is a nanostores atom; the header control renders the defaults on the server and on the first client render (`useSyncExternalStore` server snapshot) and syncs afterwards, including `storage` events from other tabs and OS theme changes while `theme` is `system`. Known limits: without JavaScript an OS dark preference shows the light theme; the `ClientRouter` (#114) must call `window.__applyAppearance` after each swap because it replaces `<html>` attributes.
 ## 29A. Durable local Drawing drafts
 
 `Save Local` is backed by a typed `DrawingDraftRepository` using **IndexedDB** in the V1.2 baseline. High-frequency canvas state remains in the Drawing runtime and is not synchronized through React/global shell state on every pointer event.

@@ -24,7 +24,7 @@
     "test:component": "vitest run tests/components",
     "verify:fast": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm content:validate && pnpm docs:validate && pnpm test:unit",
     "test:perf": "node scripts/budget.ts && node scripts/check-routes.ts",
-    "test:e2e": "playwright test tests/e2e/smoke.spec.ts",
+    "test:e2e": "playwright test tests/e2e/smoke.spec.ts tests/e2e/preferences.spec.ts",
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
     "verify:standard": "pnpm verify:fast && pnpm build && pnpm storybook:build && pnpm test:perf && pnpm test:e2e && pnpm test:a11y",
     "db:start": "supabase start",
