@@ -15,7 +15,7 @@ export function applyAppearance(doc: Document, win: Window): void {
   }
   const get = (key: string, allowed: string[]): string => {
     const value = saved ? saved[key] : undefined;
-    return typeof value === "string" && allowed.indexOf(value) !== -1 ? value : allowed[0];
+    return typeof value === "string" && allowed.indexOf(value) !== -1 ? value : (allowed[0] as string);
   };
   const el = doc.documentElement;
   const theme = get("theme", ["system", "light", "dark"]);
