@@ -14,16 +14,18 @@
   publication_state: published
   visibility: public
   privacy_class: PUBLIC
-- id: zoho-creator-developer
-  name: Zoho Creator Developer
+- id: zoho-creator-business-user
+  name: Zoho Creator Certified Business User
   issuer: Zoho
   issue_date: 2026-02-19
+  expiration_date: 2028-02-19
   credential_id: CCBU09656
-  verification_url: https://intranetorgin59689.zohocreatorportal.in/zohointranet/new-zoho-creator-partner-program/pdf/Certificate?s_Name=Alejandro%20Osorno,CCBU09656,19-Feb-2026
-  badge_image: /credentials/zoho-creator-developer.png
+  # El portal de Zoho pide iniciar sesión; el PDF propio deja verlo a cualquiera.
+  verification_url: /credentials/zoho-creator-business-user.pdf
+  badge_image: /credentials/zoho-creator-business-user.png
   description:
-    en: "Zoho Creator development through the Partner Program: apps, logic and automation."
-    es: "Desarrollo en Zoho Creator del Partner Program: aplicaciones, lógica y automatización."
+    en: "Zoho Creator no-code applications: forms, reports and workflows."
+    es: "Aplicaciones sin código en Zoho Creator: formularios, reportes y flujos."
   skill_ids: [skill-zoho-creator]
   publication_state: published
   visibility: public
