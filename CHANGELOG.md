@@ -24,6 +24,8 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- The CV now ships in four PDFs: English and Spanish, each with and without the photo (`Alejandro-Osorno-CV-{EN,ES}[-Photo].pdf`); before, only the Spanish one had the photo.
+- The CV and the canonical profile now present a Full Stack profile: role bullets, three selected projects (Workbench Station added), skills in six lines, languages next to certifications and no visible update date. Project `patent_status` became `copyright_status`.
 - Documentation baseline reopened for Astro, with ADR-004 to ADR-008, the SRS index and the Colombian legal baseline (#107 to #113, #116).
 - Dependabot groups updates by package family and waits 3 days before proposing a release (#133).
 - `main` is protected by a ruleset: pull requests only, four required checks, squash merges and linear history (#144).

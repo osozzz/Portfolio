@@ -22,7 +22,7 @@
     "approved_adrs": 10,
     "review_records": 13,
     "files_hashed": 93,
-    "total_hashed_bytes": 1658587
+    "total_hashed_bytes": 1659761
   },
   "files": [
     {
@@ -905,8 +905,8 @@
     },
     {
       "path": "docs/03-visual-design/DOC-37-rendercv-pipeline.md",
-      "bytes": 22537,
-      "sha256": "6ef4e6e7c1e6d6f5c8690aeb032c8955d022bfada518fe8e0eb8966da71d8db3",
+      "bytes": 23711,
+      "sha256": "f2a09bbf3cde112b85745e1b61e74ef227ff0cc34c73dc4010b6e03de896aacb",
       "record_id": "DOC-37",
       "record_type": "document",
       "title": "RenderCV Pipeline",
@@ -926,7 +926,7 @@
       "decision_families": [
         "CVP"
       ],
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-28",
       "approved_at": "2026-11-25"
     },
     {

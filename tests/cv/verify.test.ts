@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
-import { projectCv, type CvSelection } from "../../src/lib/cv/projection.ts";
+import { CV_VARIANTS, projectCv, type CvSelection } from "../../src/lib/cv/projection.ts";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
 
 const hasUv = spawnSync("uv", ["--version"]).status === 0;
@@ -26,15 +26,19 @@ function workspace(pages: number) {
     cv: {
       name: "Ada Example",
       email: "hello@example.com",
-      sections: { Summary: ["x"], Experience: [{ company: "Example Co" }] },
+      sections: {
+        Summary: ["x"],
+        Experience: [{ company: "Example Co", highlights: ["Cut errors by 95+"] }],
+        Projects: [{ name: "[Alpha](https://example.com/alpha)", summary: "Ada's app" }],
+      },
     },
     settings: { current_date: "2026-01-02" },
   };
-  for (const l of ["en", "es"]) {
-    writeFileSync(join(dir, `cv.${l}.yaml`), stringify(doc));
+  for (const v of CV_VARIANTS) {
+    writeFileSync(join(dir, `${v.yaml}.yaml`), stringify(doc));
     python(
       "import sys; from pypdf import PdfWriter; w=PdfWriter(); [w.add_blank_page(595,842) for _ in range(int(sys.argv[2]))]; w.write(sys.argv[1])",
-      join(dir, "pdf", `Alejandro-Osorno-CV-${l.toUpperCase()}.pdf`),
+      join(dir, "pdf", `${v.pdf}.pdf`),
       String(pages),
     );
   }
@@ -66,7 +70,8 @@ describe.skipIf(!hasUv)("cv/scripts/verify.py", { timeout: 60_000 }, () => {
   it("rejects a CV longer than one page", () => {
     const run = verify(workspace(2));
     expect(run.status).toBe(1);
-    expect(run.stderr).toContain("tiene 2 páginas");
+    // Todas las variantes de TypeScript se revisan también en Python.
+    for (const v of CV_VARIANTS) expect(run.stderr).toContain(`${v.pdf}.pdf tiene 2 páginas`);
   });
 
   it("rejects a PDF that does not contain the projected text", () => {
@@ -74,14 +79,40 @@ describe.skipIf(!hasUv)("cv/scripts/verify.py", { timeout: 60_000 }, () => {
     expect(run.status).toBe(1);
     expect(run.stderr).toContain("no aparece: Ada Example");
     expect(run.stderr).toContain("no aparece: Example Co");
+    // También viñetas, proyectos y resúmenes: un PDF viejo no puede pasar por nuevo.
+    expect(run.stderr).toContain("no aparece: Cut errors by 95+");
+    expect(run.stderr).toContain("no aparece: Alpha");
+    expect(run.stderr).toContain("no aparece: Ada's app");
+  });
+
+  it("rejects a photo in the wrong variant and a photo variant without one", () => {
+    const dir = workspace(1);
+    python(
+      `import sys
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject as N, NumberObject as I
+w = PdfWriter()
+page = w.add_blank_page(595, 842)
+img = DecodedStreamObject()
+img.set_data(bytes(3))
+img.update({N("/Type"): N("/XObject"), N("/Subtype"): N("/Image"), N("/Width"): I(1), N("/Height"): I(1), N("/ColorSpace"): N("/DeviceRGB"), N("/BitsPerComponent"): I(8)})
+page[N("/Resources")] = DictionaryObject({N("/XObject"): DictionaryObject({N("/Im0"): w._add_object(img)})})
+w.write(sys.argv[1])`,
+      join(dir, "pdf", "Alejandro-Osorno-CV-ES.pdf"),
+    );
+    const run = verify(dir);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain("CV-ES.pdf: lleva foto y no debería");
+    expect(run.stderr).toContain("CV-EN-Photo.pdf: le falta la foto");
+    expect(run.stderr).not.toContain("CV-EN.pdf: lleva foto");
   });
 
   it("recognizes common phone formats and leaves dates alone", () => {
     const run = python(
       "import sys,json; sys.path.insert(0, 'cv/scripts'); from verify import PHONE; print(json.dumps([bool(PHONE.search(s)) for s in sys.argv[1:]]))",
       "(202) 555-0123",
-      "+57 300 867 2220",
-      "300-867-2220",
+      "+57 300 555 0123",
+      "300-555-0123",
       "Jan 2022 – present",
       "Jun 2025 – Dec 2026",
     );
@@ -120,10 +151,11 @@ describe.skipIf(!hasUv)("cv/scripts/verify.py", { timeout: 60_000 }, () => {
 
   it("rejects a missing PDF", () => {
     const dir = workspace(1);
-    rmSync(join(dir, "pdf", "Alejandro-Osorno-CV-ES.pdf"));
+    rmSync(join(dir, "pdf", "Alejandro-Osorno-CV-EN-Photo.pdf"));
     const run = verify(dir);
     expect(run.status).toBe(1);
     expect(run.stderr).toContain("No existe");
+    expect(run.stderr).toContain("Alejandro-Osorno-CV-EN-Photo.pdf");
   });
 });
 

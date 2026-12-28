@@ -1,30 +1,70 @@
 # Qué habilidades entran al CV y en qué grupos (DOC-37 §26, CVP-004). El portafolio sigue mostrando
-# todas; aquí van las que respaldan el perfil de backend e integraciones, en 3 líneas.
+# todas; aquí van las que respaldan el perfil Full Stack, en 6 líneas.
 skills:
-  - label: { en: "Programming & frameworks", es: "Programación y frameworks" }
+  - label: { en: "Languages", es: "Lenguajes" }
     ids:
-      [skill-python, skill-typescript, skill-javascript, skill-java, skill-go, skill-dart,
-       skill-nextjs, skill-react, skill-django, skill-flutter]
+      [
+        skill-typescript,
+        skill-javascript,
+        skill-python,
+        skill-java,
+        skill-csharp,
+        skill-go,
+        skill-dart,
+        skill-sql,
+      ]
+  - label: { en: "Frontend & mobile", es: "Frontend y móvil" }
+    ids:
+      [skill-react, skill-nextjs, skill-angular, skill-tailwind, skill-flutter, skill-react-native]
+  - label: { en: "Backend & integrations", es: "Backend e integraciones" }
+    ids:
+      [
+        skill-nodejs,
+        skill-django,
+        skill-rest-apis,
+        skill-oauth,
+        skill-jwt,
+        skill-webhooks,
+        skill-netsuite,
+      ]
   - label: { en: "Data & cloud", es: "Datos y nube" }
-    ids: [skill-postgresql, skill-mongodb, skill-mysql, skill-aws, skill-gcp]
-  - label: { en: "Integrations & tools", es: "Integraciones y herramientas" }
     ids:
-      [skill-rest-apis, skill-oauth, skill-webhooks, skill-zoho-creator, skill-docker, skill-git,
-       skill-ci-cd, skill-linux]
+      [
+        skill-postgresql,
+        skill-mongodb,
+        skill-mysql,
+        skill-supabase,
+        skill-firebase,
+        skill-aws-lambda,
+        skill-gcp,
+      ]
+  - label: { en: "DevOps & delivery", es: "DevOps y gestión" }
+    ids: [skill-docker, skill-linux, skill-ci-cd, skill-github-actions, skill-git, skill-scrum]
+    note:
+      { en: "GitHub (issues, milestones, releases)", es: "GitHub (issues, milestones, releases)" }
+  - label: { en: "AI-assisted development", es: "IA aplicada al desarrollo" }
+    ids: [skill-codex, skill-claude-code]
+    note:
+      en: "with human review and code validation"
+      es: "con revisión humana y validación del código"
 
-# Resumen corto de cada proyecto, solo para el CV (el portafolio usa el pitch completo). La patente y
-# las tecnologías se agregan solas.
+# Certificaciones del CV; el portafolio muestra todas (Excel y TOEFL se quedan allá).
+certifications:
+  [scrum-fundamentals, github-foundations, zoho-creator-business-user, networking-basics]
+
+# Proyectos del CV, en este orden, con un resumen corto (el portafolio usa el pitch completo). El
+# registro de derechos de autor y las tecnologías se agregan solos.
 projects:
-  domus:
-    en: "Web and mobile platform to run residential communities: billing, reservations, maintenance and resident notifications."
-    es: "Plataforma web y móvil para administrar conjuntos residenciales: facturación, reservas, mantenimiento y avisos a residentes."
+  workbench-station:
+    en: "Published open-source Windows app that audits runtimes, SDKs and development environments and installs only the updates the user confirms. CI and versioned releases with GitHub Actions."
+    es: "App de código abierto para Windows, ya publicada, que audita runtimes, SDK y entornos de desarrollo e instala solo lo que el usuario confirma. CI y releases versionados con GitHub Actions."
   pase-track:
-    en: "Auditable management system for a driving school, with scheduling, attendance and evaluations by role."
-    es: "Sistema auditable de gestión para una academia de conducción, con agenda, asistencia y evaluaciones por rol."
-  eventify:
-    en: "Website for an event services company in Medellín: weddings, corporate events and concerts."
-    es: "Sitio web para una empresa de servicios de eventos en Medellín: bodas, eventos corporativos y conciertos."
+    en: "Full stack management system for a driving school: scheduling, attendance, evaluations, role-based access and an audit trail of operations."
+    es: "Sistema full stack de gestión para una academia de conducción: agenda, asistencia, evaluaciones, permisos por rol y trazabilidad de operaciones."
+  domus:
+    en: "Cross-platform web and mobile app to run residential communities: billing, reservations, maintenance and resident communication."
+    es: "Plataforma web y móvil para administrar conjuntos residenciales: facturación, reservas, mantenimiento y comunicación con residentes."
 
-# Foto solo en el CV en español (decisión del 15/12/2026); el archivo vive en cv/photo/, sin metadatos.
-photo:
-  es: alejandro-osorno.jpg
+# Foto de las variantes con foto (cuatro CV desde el 22/12/2026: cada idioma con y sin foto). El
+# archivo vive en cv/photo/, sin metadatos.
+photo: alejandro-osorno.jpg

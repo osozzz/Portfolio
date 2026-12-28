@@ -8,7 +8,7 @@
   start_date: 2025-01
   end_date: null
   client_name: Example Client
-  patent_status: null
+  copyright_status: null
   pitch:
     en: A fictional client platform.
     es: Una plataforma ficticia de un cliente.
@@ -29,7 +29,7 @@
   start_date: 2025
   end_date: null
   client_name: null
-  patent_status: pending
+  copyright_status: pending
   pitch:
     en: A fictional product.
     es: Un producto ficticio.

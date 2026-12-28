@@ -120,7 +120,7 @@ export function selectPublicProjects(c: Canonical, locale: Locale) {
       status: p.status,
       category: p.category,
       client_name: p.client_name,
-      patent_status: p.patent_status,
+      copyright_status: p.copyright_status,
       pitch: pick(p.pitch, locale),
       start_date: p.start_date,
       end_date: p.end_date,

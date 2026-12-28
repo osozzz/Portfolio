@@ -1,7 +1,7 @@
 - id: vt-companies
   statement:
-    en: Supported 20+ companies adopting automations and integrations across CRM, ERP and operations.
-    es: Acompañé a más de 20 empresas en la adopción de automatizaciones e integraciones de CRM, ERP y operación.
+    en: "Promoted from intern to Developer Analyst in six months; worked on projects for 20+ companies."
+    es: "Ascendí de practicante a analista en seis meses, con proyectos para más de 20 empresas."
   evidence_level: supported
   evidence_note: Alejandro puede respaldarlo; sin nombres de clientes.
   metric_value: 20
@@ -12,9 +12,32 @@
   privacy_class: PUBLIC
 - id: vt-integrations
   statement:
-    en: Built integrations with REST APIs, OAuth authentication and webhooks, plus process automations.
-    es: Implementé integraciones con APIs REST, autenticación OAuth y webhooks, además de automatizaciones de procesos.
+    en: "Built 80+ integrations and 80+ automations connecting CRM, ERP and external services through REST APIs, OAuth and webhooks."
+    es: "Desarrollé más de 80 integraciones y más de 80 automatizaciones que conectan CRM, ERP y servicios externos con APIs REST, OAuth y webhooks."
+  evidence_level: supported
+  evidence_note: Alejandro lo respalda por su trabajo (23/12/2026); el detalle es confidencial. No se suman, pueden compartir elementos.
+  metric_value: 80
+  metric_unit: integrations
+  related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: vt-netsuite
+  statement:
+    en: "Integrated Zoho CRM with Oracle NetSuite to sync customers, addresses and sales orders, removing duplicate manual entry."
+    es: "Integré Zoho CRM con Oracle NetSuite para sincronizar clientes, direcciones y órdenes de venta, sin registro manual duplicado."
   evidence_level: qualitative
+  evidence_note: Alejandro lo respalda por su trabajo (23/12/2026); el detalle es confidencial.
+  related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: vt-apps
+  statement:
+    en: "Built business applications that bring work spread across several tools into one, and automated parts of workflows: processes that took hours now take minutes."
+    es: "Construí aplicaciones que reúnen en una sola herramienta lo que antes exigía abrir varias, y automaticé partes de flujos: procesos de horas pasaron a minutos."
+  evidence_level: qualitative
+  evidence_note: Alejandro lo respalda por su trabajo (23/12/2026); el detalle es confidencial. Sin porcentajes.
   related_experience_ids: [vision-tecno]
   publication_state: published
   visibility: public
@@ -26,6 +49,37 @@
   evidence_level: qualitative
   evidence_note: La cifra es confidencial por contrato; se publica sin número.
   related_experience_ids: [vision-tecno]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: ss-studio
+  statement:
+    en: "Founded a three-person software studio with four clients and four products in development."
+    es: "Fundé un estudio de software de tres integrantes, con cuatro clientes y cuatro productos en desarrollo."
+  evidence_level: supported
+  evidence_note: Productos en desarrollo al 23/12/2026.
+  metric_value: 4
+  metric_unit: clients
+  related_experience_ids: [sutura-studios]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: ss-architecture
+  statement:
+    en: "Lead the architecture of web and mobile applications: components, data and integrations."
+    es: "Lidero la arquitectura de aplicaciones web y móviles: componentes, datos e integraciones."
+  evidence_level: qualitative
+  related_experience_ids: [sutura-studios]
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: ss-delivery
+  statement:
+    en: "Develop full stack from requirements analysis onward, with role-based access and traceability."
+    es: "Desarrollo full stack desde el análisis de requerimientos, con acceso por rol y trazabilidad."
+  evidence_level: qualitative
+  evidence_note: Acceso por rol y trazabilidad salen de Pase-Track.
+  related_experience_ids: [sutura-studios]
   publication_state: published
   visibility: public
   privacy_class: PUBLIC

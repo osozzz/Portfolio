@@ -1,4 +1,4 @@
-// Genera cv/generated/cv.{en,es}.yaml desde content/canonical/ (DOC-37 §6, §13). Borra y reescribe
+// Genera cv/generated/cv.{en,es}[.photo].yaml desde content/canonical/ (DOC-37 §6, §13). Borra y reescribe
 // la carpeta en cada corrida para que nunca quede una proyección vieja. Uso: node scripts/cv/project.ts
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -6,20 +6,24 @@ import { parse, stringify } from "yaml";
 import {
   checkParity,
   checkSelection,
+  CV_VARIANTS,
+  cvSelectionSchema,
   projectCv,
-  type CvSelection,
 } from "../../src/lib/cv/projection.ts";
 import { assertCanonical } from "../../src/lib/content/integrity.ts";
 import { loadCanonical } from "../../src/lib/server/canonical-file.ts";
-import { LOCALES } from "../../src/lib/i18n/locales.ts";
 
 const out = "cv/generated";
-// La fecha del CV es la del último cambio del contenido, no la del build (DOC-37 §14, §23).
+// La fecha del CV es la del último cambio del contenido o de la selección, no la del build (DOC-37 §14, §23).
 const contentDate =
   process.env.CV_CONTENT_DATE ??
-  execFileSync("git", ["log", "-1", "--format=%cs", "--", "content/canonical"], {
-    encoding: "utf8",
-  }).trim();
+  execFileSync(
+    "git",
+    ["log", "-1", "--format=%cs", "--", "content/canonical", "cv/selection.yaml"],
+    {
+      encoding: "utf8",
+    },
+  ).trim();
 if (!/^\d{4}-\d{2}-\d{2}$/.test(contentDate)) {
   console.error(`No pude leer la fecha del contenido canónico (${contentDate || "vacía"}).`);
   process.exit(1);
@@ -27,7 +31,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(contentDate)) {
 
 try {
   const canonical = assertCanonical(loadCanonical("content/canonical"));
-  const selection = parse(readFileSync("cv/selection.yaml", "utf8")) as CvSelection;
+  const selection = cvSelectionSchema.parse(parse(readFileSync("cv/selection.yaml", "utf8")));
   const unknown = checkSelection(canonical, selection);
   if (unknown.length > 0) {
     console.error(unknown.map((e) => `- ${e}`).join("\n"));
@@ -49,18 +53,17 @@ try {
   // RenderCV busca las fuentes en fonts/ junto al YAML.
   cpSync("cv/fonts", `${out}/fonts`, { recursive: true });
   // Y la foto, como las fuentes, junto al YAML que la nombra.
-  for (const file of new Set(Object.values(selection.photo ?? {})))
-    cpSync(`cv/photo/${file}`, `${out}/${file}`);
+  cpSync(`cv/photo/${selection.photo}`, `${out}/${selection.photo}`);
   const design = parse(readFileSync("cv/design/portfolio-theme.yaml", "utf8"));
-  for (const locale of LOCALES) {
+  for (const { locale, photo, yaml } of CV_VARIANTS) {
     const doc = {
-      ...docs[locale],
+      ...(photo ? projectCv(canonical, locale, selection, { photo }) : docs[locale]),
       ...design,
       ...parse(readFileSync(`cv/locale/${locale}.yaml`, "utf8")),
       settings: { current_date: contentDate },
     };
     writeFileSync(
-      `${out}/cv.${locale}.yaml`,
+      `${out}/${yaml}.yaml`,
       `# Generado por pnpm cv:project desde content/canonical/. No editar a mano.\n${stringify(doc)}`,
     );
   }

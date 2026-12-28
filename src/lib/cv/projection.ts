@@ -1,6 +1,7 @@
 // Proyección del CV (DOC-37 §6–8): del contenido canónico público al YAML que lee RenderCV.
 // Solo usa los selectores públicos; cada registro lleva su id (RenderCV ignora las claves extra)
 // para poder rastrearlo y comparar EN con ES.
+import { z } from "astro/zod";
 import {
   selectCertifications,
   selectEducation,
@@ -12,18 +13,39 @@ import {
   selectSkills,
   type Locale,
 } from "../content/select.ts";
-import type { Canonical } from "../content/schema.ts";
+import { localized, type Canonical } from "../content/schema.ts";
+import { LOCALES } from "../i18n/locales.ts";
 
 type Entry = Record<string, unknown>;
 // Lo que solo decide el CV (DOC-37 §26, CVP-004): qué habilidades entran y en qué grupos.
 // Vive en cv/selection.yaml; el portafolio sigue mostrando todas.
-export type CvSelection = {
-  skills: { label: { en: string; es: string }; ids: string[] }[];
-  // Resumen corto de un proyecto solo para el CV; el portafolio sigue usando el pitch completo.
-  projects?: Record<string, { en: string; es: string }>;
-  // Foto por idioma, como nombre de archivo dentro de cv/photo/.
-  photo?: Partial<Record<Locale, string>>;
-};
+export const cvSelectionSchema = z.strictObject({
+  // `note` cierra la línea con un texto que no es una habilidad (p. ej. cómo se usa la IA).
+  skills: z.array(
+    z.strictObject({ label: localized, ids: z.array(z.string()), note: localized.optional() }),
+  ),
+  // Qué certificaciones entran; sin la lista, entran todas las públicas.
+  certifications: z.array(z.string()).optional(),
+  // Qué proyectos entran, en qué orden y con qué resumen corto; sin la lista, entran todos con su
+  // pitch. El portafolio sigue usando el pitch completo.
+  projects: z.record(z.string(), localized).optional(),
+  // La foto, como nombre de archivo dentro de cv/photo/; solo la llevan las variantes con foto.
+  photo: z.string().regex(/^[\w-]+\.(jpg|jpeg|png)$/),
+});
+type SelectionFile = z.output<typeof cvSelectionSchema>;
+// El archivo siempre trae la foto; projectCv no la necesita para las variantes sin foto.
+export type CvSelection = Omit<SelectionFile, "photo"> & Partial<Pick<SelectionFile, "photo">>;
+
+// Cuatro CV: cada idioma con foto y sin foto (decisión del 22/12/2026). `yaml` es el nombre de la
+// proyección en cv/generated/ y `pdf` el del archivo en public/cv/, ambos sin extensión.
+export const CV_VARIANTS = LOCALES.flatMap((locale) =>
+  [false, true].map((photo) => ({
+    locale,
+    photo,
+    yaml: `cv.${locale}${photo ? ".photo" : ""}`,
+    pdf: `Alejandro-Osorno-CV-${locale.toUpperCase()}${photo ? "-Photo" : ""}`,
+  })),
+);
 export type CvDocument = {
   cv: {
     name: string;
@@ -39,38 +61,55 @@ export type CvDocument = {
 
 const t = {
   en: {
-    sections: ["Summary", "Experience", "Education", "Projects", "Certifications", "Skills"],
+    sections: [
+      "Summary",
+      "Experience",
+      "Projects",
+      "Skills",
+      "Education",
+      "Certifications and Languages",
+    ],
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     degree: { bachelor: "Bachelor's" } as Record<string, string>,
     expected: "Expected graduation:",
-    patent: { pending: "Patent pending.", granted: "Patent granted." } as Record<string, string>,
+    copyright: {
+      pending: "Copyright registration in progress.",
+      registered: "Registered copyright.",
+    } as Record<string, string>,
     stack: "Stack:",
     languages: "Languages",
     levels: {
-      native: "Native",
-      "full-professional": "Full professional",
-      "professional-working": "Professional working",
-      "limited-working": "Limited working",
-      elementary: "Elementary",
+      native: "native",
+      "full-professional": "full professional",
+      "professional-working": "professional working",
+      "limited-working": "limited working",
+      elementary: "elementary",
     } as Record<string, string>,
   },
   es: {
-    sections: ["Perfil", "Experiencia", "Educación", "Proyectos", "Certificaciones", "Habilidades"],
+    sections: [
+      "Perfil",
+      "Experiencia",
+      "Proyectos",
+      "Habilidades",
+      "Educación",
+      "Certificaciones e idiomas",
+    ],
     months: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
     degree: { bachelor: "Pregrado" } as Record<string, string>,
     expected: "Grado esperado:",
-    patent: { pending: "Patente en trámite.", granted: "Patente otorgada." } as Record<
-      string,
-      string
-    >,
+    copyright: {
+      pending: "Registro de derechos de autor en trámite.",
+      registered: "Derechos de autor registrados.",
+    } as Record<string, string>,
     stack: "Tecnologías:",
     languages: "Idiomas",
     levels: {
-      native: "Nativo",
-      "full-professional": "Profesional completo",
-      "professional-working": "Profesional",
-      "limited-working": "Limitado",
-      elementary: "Básico",
+      native: "nativo",
+      "full-professional": "profesional completo",
+      "professional-working": "profesional",
+      "limited-working": "limitado",
+      elementary: "básico",
     } as Record<string, string>,
   },
 };
@@ -98,20 +137,30 @@ const ongoing = new Set([
   "coming-soon",
 ]);
 
-export function projectCv(c: Canonical, locale: Locale, selection: CvSelection): CvDocument {
+export function projectCv(
+  c: Canonical,
+  locale: Locale,
+  selection: CvSelection,
+  { photo = false }: { photo?: boolean } = {},
+): CvDocument {
   const l = t[locale];
   const profile = selectProfile(c, locale);
   const links = selectLinks(c);
-  const email = selectLinks(c).find((x) => x.id === "contact-email");
+  const email = links.find((x) => x.id === "contact-email");
   if (!email) throw new Error("links: falta el correo público (contact-email).");
   const skills = selectSkills(c);
   const skillName = new Map(skills.map((s) => [s.id, s.name]));
-  // Los idiomas van como última línea de Habilidades y las tecnologías dentro del resumen de
+  // Los idiomas van como última línea de Certificaciones e idiomas y las tecnologías dentro del resumen de
   // cada proyecto: así cabe en una página sin quitar datos ni achicar la letra (DOC-37 §26).
-  const [summary, experience, education, projects, certifications, skillsTitle] = l.sections;
+  const [summary, experience, projectsTitle, skillsTitle, education, certifications] = l.sections;
   const spoken = selectLanguages(c, locale)
-    .map((x) => `${x.name} (${l.levels[x.level]}${x.cefr ? `, ${x.cefr}` : ""})`)
-    .join(", ");
+    .map((x) => `${x.name} (${x.cefr ?? l.levels[x.level]})`)
+    .join(" | ");
+  const chosen = selection.projects && Object.keys(selection.projects);
+  const allProjects = selectPublicProjects(c, locale);
+  const projects = chosen
+    ? chosen.flatMap((id) => allProjects.find((p) => p.id === id) ?? [])
+    : allProjects;
 
   const social = links
     .filter((x) => x.kind === "github" || x.kind === "linkedin")
@@ -125,7 +174,7 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
       name: profile.display_name,
       headline: profile.professional_headline,
       ...(profile.location_public ? { location: profile.location_public } : {}),
-      ...(selection.photo?.[locale] ? { photo: selection.photo[locale] } : {}),
+      ...(photo && selection.photo ? { photo: selection.photo } : {}),
       email: email.url.replace(/^mailto:/, ""),
       ...(links.find((x) => x.kind === "website")
         ? { website: links.find((x) => x.kind === "website")!.url }
@@ -140,8 +189,35 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
           position: e.role,
           start_date: when(e.start_date),
           end_date: until(e.end_date),
-          summary: e.summary,
-          highlights: e.highlights,
+          // Con viñetas, el resumen repetiría lo mismo; máximo cuatro para que quepa en una página.
+          ...(e.highlights.length
+            ? { highlights: e.highlights.slice(0, 4) }
+            : { summary: e.summary }),
+        })),
+        [projectsTitle!]: projects.map((p) => {
+          const stack = p.technology_ids.flatMap((id) => skillName.get(id) ?? []);
+          const pitch = selection.projects?.[p.id]?.[locale] ?? p.pitch;
+          const parts = [pitch, p.copyright_status ? l.copyright[p.copyright_status]! : ""];
+          if (stack.length) parts.push(`${l.stack} ${stack.join(", ")}.`);
+          return {
+            id: p.id,
+            name: p.repository_url ? `[${p.name}](${p.repository_url})` : p.name,
+            ...(p.start_date && (p.end_date || ongoing.has(p.status))
+              ? { start_date: when(p.start_date), end_date: until(p.end_date) }
+              : p.start_date
+                ? { date: when(p.start_date) }
+                : {}),
+            summary: parts.filter(Boolean).join(" "),
+          };
+        }),
+        [skillsTitle!]: selection.skills.map((g) => ({
+          // Las notas se traducen: la paridad compara las habilidades, no el texto.
+          id: g.ids.join(" "),
+          label: g.label[locale],
+          details: [
+            ...g.ids.flatMap((id) => skillName.get(id) ?? []),
+            ...(g.note ? [g.note[locale]] : []),
+          ].join(", "),
         })),
         [education!]: selectEducation(c, locale).map((e) => ({
           id: e.id,
@@ -154,32 +230,14 @@ export function projectCv(c: Canonical, locale: Locale, selection: CvSelection):
             ? { summary: `${l.expected} ${monthYear(e.expected_end_date, locale)}` }
             : {}),
         })),
-        [projects!]: selectPublicProjects(c, locale).map((p) => {
-          const stack = p.technology_ids.flatMap((id) => skillName.get(id) ?? []);
-          const pitch = selection.projects?.[p.id]?.[locale] ?? p.pitch;
-          const parts = [pitch, p.patent_status ? l.patent[p.patent_status]! : ""];
-          if (stack.length) parts.push(`${l.stack} ${stack.join(", ")}.`);
-          return {
-            id: p.id,
-            name: p.name,
-            ...(p.start_date && (p.end_date || ongoing.has(p.status))
-              ? { start_date: when(p.start_date), end_date: until(p.end_date) }
-              : p.start_date
-                ? { date: when(p.start_date) }
-                : {}),
-            summary: parts.filter(Boolean).join(" "),
-          };
-        }),
-        [certifications!]: selectCertifications(c, locale).map((x) => ({
-          id: x.id,
-          label: x.name,
-          details: `${x.issuer}, ${monthYear(x.issue_date!, locale)}`,
-        })),
-        [skillsTitle!]: [
-          ...selection.skills.map((g) => ({
-            label: g.label[locale],
-            details: g.ids.flatMap((id) => skillName.get(id) ?? []).join(", "),
-          })),
+        [certifications!]: [
+          ...selectCertifications(c, locale)
+            .filter((x) => selection.certifications?.includes(x.id) ?? true)
+            .map((x) => ({
+              id: x.id,
+              label: x.name,
+              details: `${x.issuer}, ${monthYear(x.issue_date!, locale)}`,
+            })),
           ...(spoken ? [{ id: "languages", label: l.languages, details: spoken }] : []),
         ],
       }),
@@ -200,6 +258,7 @@ const nonEmpty = (sections: Record<string, Entry[] | string[]>) =>
 export function checkSelection(c: Canonical, selection: CvSelection): string[] {
   const known = new Set(selectSkills(c).map((s) => s.id));
   const projects = new Set(selectPublicProjects(c, "en").map((p) => p.id));
+  const certifications = new Set(selectCertifications(c, "en").map((x) => x.id));
   return [
     ...selection.skills
       .flatMap((g) => g.ids)
@@ -208,6 +267,9 @@ export function checkSelection(c: Canonical, selection: CvSelection): string[] {
     ...Object.keys(selection.projects ?? {})
       .filter((id) => !projects.has(id))
       .map((id) => `cv/selection.yaml: ${id} no es un proyecto público.`),
+    ...(selection.certifications ?? [])
+      .filter((id) => !certifications.has(id))
+      .map((id) => `cv/selection.yaml: ${id} no es una certificación pública.`),
   ];
 }
 
@@ -223,8 +285,7 @@ export function checkParity(en: CvDocument, es: CvDocument): string[] {
   if (a.length !== b.length) return [...errors, "las secciones no coinciden."];
   a.forEach(([titleEn, entriesEn], i) => {
     const [titleEs, entriesEs] = b[i]!;
-    const key = (e: unknown) =>
-      typeof e === "string" ? "text" : String((e as Entry).id ?? (e as Entry).details);
+    const key = (e: unknown) => (typeof e === "string" ? "text" : String((e as Entry).id));
     if (JSON.stringify(entriesEn.map(key)) !== JSON.stringify(entriesEs.map(key))) {
       errors.push(`${titleEn}/${titleEs}: los registros no coinciden.`);
       return;

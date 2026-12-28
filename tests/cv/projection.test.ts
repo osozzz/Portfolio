@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import {
   checkParity,
   checkSelection,
+  CV_VARIANTS,
+  cvSelectionSchema,
   monthAbbreviations,
   projectCv as project,
   type CvDocument,
@@ -25,18 +27,18 @@ describe("projectCv", () => {
     expect(titles(projectCv(fresh(), "en"))).toEqual([
       "Summary",
       "Experience",
-      "Education",
       "Projects",
-      "Certifications",
       "Skills",
+      "Education",
+      "Certifications and Languages",
     ]);
     expect(titles(projectCv(fresh(), "es"))).toEqual([
       "Perfil",
       "Experiencia",
-      "Educación",
       "Proyectos",
-      "Certificaciones",
       "Habilidades",
+      "Educación",
+      "Certificaciones e idiomas",
     ]);
   });
 
@@ -62,27 +64,96 @@ describe("projectCv", () => {
   });
 
   it("writes certifications as one-line entries with issuer and month", () => {
-    const certs = projectCv(fresh(), "en").cv.sections.Certifications as Record<string, string>[];
+    const certs = projectCv(fresh(), "en").cv.sections["Certifications and Languages"] as Record<
+      string,
+      string
+    >[];
     expect(certs[0]).toMatchObject({ label: "Newer Cert", details: "Example Issuer, Feb 2025" });
-    const es = projectCv(fresh(), "es").cv.sections.Certificaciones as Record<string, string>[];
+    const es = projectCv(fresh(), "es").cv.sections["Certificaciones e idiomas"] as Record<
+      string,
+      string
+    >[];
     expect(es[0]!.details).toBe("Example Issuer, Feb 2025");
   });
 
-  it("ends the skills with one localized line of spoken languages", () => {
-    const en = projectCv(fresh(), "en").cv.sections.Skills as Record<string, string>[];
+  it("ends the certifications with one localized line of spoken languages", () => {
+    const en = projectCv(fresh(), "en").cv.sections["Certifications and Languages"] as Record<
+      string,
+      string
+    >[];
     expect(en.at(-1)).toEqual({
       id: "languages",
       label: "Languages",
-      details: "Spanish (Native), English (Full professional, C1)",
+      details: "Spanish (native) | English (C1)",
     });
-    const es = projectCv(fresh(), "es").cv.sections.Habilidades as Record<string, string>[];
-    expect(es.at(-1)!.details).toBe("Español (Nativo), Inglés (Profesional completo, C1)");
+    const es = projectCv(fresh(), "es").cv.sections["Certificaciones e idiomas"] as Record<
+      string,
+      string
+    >[];
+    expect(es.at(-1)!.details).toBe("Español (nativo) | Inglés (C1)");
+  });
+
+  it("shows bullets instead of the summary, four at most", () => {
+    const c = fresh();
+    const role = c.experience.find((e) => e.id === "exp-current")!;
+    const base = c.highlights[0]!;
+    const five = [1, 2, 3, 4, 5].map((n) => ({
+      ...base,
+      id: `hl-${n}`,
+      statement: { en: `Bullet ${n}`, es: `Viñeta ${n}` },
+    }));
+    c.highlights.push(...five);
+    role.highlight_ids = five.map((h) => h.id);
+    const roles = projectCv(c, "en").cv.sections.Experience as Record<string, unknown>[];
+    const current = roles.find((e) => e.id === "exp-current")!;
+    expect(current.highlights).toEqual(["Bullet 1", "Bullet 2", "Bullet 3", "Bullet 4"]);
+    expect(current).not.toHaveProperty("summary");
+    role.highlight_ids = [];
+    const [bare] = projectCv(c, "en").cv.sections.Experience as Record<string, unknown>[];
+    expect(bare!.summary).toBeTruthy();
+  });
+
+  it("lists only the selected projects, in the selection's order", () => {
+    const text = { en: "x", es: "x" };
+    const sel = { ...selection, projects: { "project-beta": text, "project-alpha": text } };
+    const ids = (s: CvSelection) =>
+      (project(fresh(), "en", s).cv.sections.Projects as { id: string }[]).map((p) => p.id);
+    expect(ids(sel)).toEqual(["project-beta", "project-alpha"]);
+    expect(ids({ ...selection, projects: { "project-beta": text } })).toEqual(["project-beta"]);
+  });
+
+  it("links a project's name to its public repository", () => {
+    const c = fresh();
+    c.projects[0]!.repository_url = "https://github.com/example/alpha";
+    const [first] = projectCv(c, "en").cv.sections.Projects as Record<string, string>[];
+    expect(first!.name).toBe("[Alpha](https://github.com/example/alpha)");
+  });
+
+  it("lists only the selected certifications and reports an unknown one", () => {
+    const c = fresh();
+    const id = c.certifications.find((x) => x.name === "Newer Cert")!.id;
+    const certs = project(c, "en", { ...selection, certifications: [id] }).cv.sections[
+      "Certifications and Languages"
+    ] as { id: string }[];
+    expect(certs.map((x) => x.id)).toEqual([id, "languages"]);
+    expect(checkSelection(c, { ...selection, certifications: ["nope"] })).toEqual([
+      "cv/selection.yaml: nope no es una certificación pública.",
+    ]);
+  });
+
+  it("adds a localized note after a group of skills", () => {
+    const [group] = selection.skills;
+    const sel = { skills: [{ ...group!, note: { en: "with review", es: "con revisión" } }] };
+    const skills = project(fresh(), "es", sel).cv.sections.Habilidades as { details: string }[];
+    expect(skills[0]!.details).toBe("Python, con revisión");
   });
 
   it("puts each project's stack in its summary, with no bullet", () => {
     const projects = projectCv(fresh(), "es").cv.sections.Proyectos as Record<string, unknown>[];
     const pending = projects.find(
-      (p) => p.summary === "Un producto ficticio. Patente en trámite. Tecnologías: Flutter.",
+      (p) =>
+        p.summary ===
+        "Un producto ficticio. Registro de derechos de autor en trámite. Tecnologías: Flutter.",
     );
     expect(pending).toBeDefined();
     expect(projects.every((p) => !("highlights" in p))).toBe(true);
@@ -90,7 +161,7 @@ describe("projectCv", () => {
 
   it("shows only the selected skills, in the selection's groups", () => {
     const skills = projectCv(fresh(), "en").cv.sections.Skills as Record<string, string>[];
-    expect(skills[0]).toEqual({ label: "Programming", details: "Python" });
+    expect(skills[0]).toMatchObject({ label: "Programming", details: "Python" });
     expect(JSON.stringify(skills)).not.toContain("Flutter");
   });
 
@@ -113,14 +184,15 @@ describe("projectCv", () => {
   it("drops a section that has no public entries", () => {
     const c = fresh();
     c.certifications = [];
-    expect(titles(projectCv(c, "en"))).not.toContain("Certifications");
+    c.languages = [];
+    expect(titles(projectCv(c, "en"))).not.toContain("Certifications and Languages");
   });
 
-  it("states a granted patent", () => {
+  it("states a registered copyright", () => {
     const c = fresh();
-    c.projects.find((p) => p.patent_status === "pending")!.patent_status = "granted";
+    c.projects.find((p) => p.copyright_status === "pending")!.copyright_status = "registered";
     const es = projectCv(c, "es").cv.sections.Proyectos as Record<string, string>[];
-    expect(es.some((p) => p.summary!.includes("Patente otorgada."))).toBe(true);
+    expect(es.some((p) => p.summary!.includes("Derechos de autor registrados."))).toBe(true);
   });
 
   it("refuses a degree type it cannot translate", () => {
@@ -170,10 +242,21 @@ describe("projectCv", () => {
     ]);
   });
 
-  it("adds the photo only to the locales that list it", () => {
-    const sel: CvSelection = { ...selection, photo: { es: "photo.jpg" } };
-    expect(project(fresh(), "es", sel).cv.photo).toBe("photo.jpg");
-    expect(project(fresh(), "en", sel).cv).not.toHaveProperty("photo");
+  it("adds the photo only when the variant asks for it", () => {
+    const sel: CvSelection = { ...selection, photo: "photo.jpg" };
+    for (const locale of ["en", "es"] as const) {
+      expect(project(fresh(), locale, sel, { photo: true }).cv.photo).toBe("photo.jpg");
+      expect(project(fresh(), locale, sel).cv).not.toHaveProperty("photo");
+    }
+  });
+
+  it("defines four CV variants: each locale with and without photo", () => {
+    expect(CV_VARIANTS.map((v) => [v.locale, v.photo, v.yaml, v.pdf])).toEqual([
+      ["en", false, "cv.en", "Alejandro-Osorno-CV-EN"],
+      ["en", true, "cv.en.photo", "Alejandro-Osorno-CV-EN-Photo"],
+      ["es", false, "cv.es", "Alejandro-Osorno-CV-ES"],
+      ["es", true, "cv.es.photo", "Alejandro-Osorno-CV-ES-Photo"],
+    ]);
   });
 
   it("leaves the location out of each role", () => {
@@ -184,10 +267,34 @@ describe("projectCv", () => {
   it("uses the localized name of a certification when it has one", () => {
     const c = fresh();
     c.certifications[0]!.name = { en: "Newer Cert EN", es: "Certificado nuevo" };
-    const en = projectCv(c, "en").cv.sections.Certifications as Record<string, string>[];
-    const es = projectCv(c, "es").cv.sections.Certificaciones as Record<string, string>[];
+    const en = projectCv(c, "en").cv.sections["Certifications and Languages"] as Record<
+      string,
+      string
+    >[];
+    const es = projectCv(c, "es").cv.sections["Certificaciones e idiomas"] as Record<
+      string,
+      string
+    >[];
     expect(en.map((x) => x.label)).toContain("Newer Cert EN");
     expect(es.map((x) => x.label)).toContain("Certificado nuevo");
+  });
+});
+
+describe("cvSelectionSchema", () => {
+  const file = () => parse(readFileSync("cv/selection.yaml", "utf8"));
+
+  it("accepts cv/selection.yaml", () => {
+    expect(cvSelectionSchema.safeParse(file()).success).toBe(true);
+  });
+
+  it("rejects a missing translation, a missing photo and an unknown key", () => {
+    const noNote = file();
+    delete noNote.skills.find((g: { note?: unknown }) => g.note).note.es;
+    const noSummary = file();
+    delete noSummary.projects.domus.es;
+    const { photo, ...noPhoto } = file();
+    for (const bad of [noNote, noSummary, noPhoto, { ...noPhoto, foto: photo }])
+      expect(cvSelectionSchema.safeParse(bad).success).toBe(false);
   });
 });
 
