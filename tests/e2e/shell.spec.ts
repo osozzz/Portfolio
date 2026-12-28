@@ -86,6 +86,8 @@ for (const locale of ["en", "es"] as const) {
     });
 
     test("islands, music and the 3D stage persist across routes", async ({ page }) => {
+      // Tres rutas con WebGL por software: con varios navegadores a la vez supera los 30 s.
+      test.slow();
       await page.goto(`/${locale}`);
       const gl = await stageReady(page);
       await page.getByRole("button", { name: NAV[locale].yes }).click();

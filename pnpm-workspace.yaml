@@ -3,10 +3,12 @@
 # tar: @mapbox/node-pre-gyp 2.0.3 (vía @vercel/nft) pide ^7 y todas las 7.x tienen avisos altos;
 # 8.0.2 es el primer parche. Quitar cuando node-pre-gyp acepte tar 8.
 # css-what: svgo 4.1.0 → css-select 6 fija css-what 7; 8.1.0 corrige los avisos medios.
+# domutils: css-select 6 pide ^3; 4.1.2 corrige los 6 avisos (2 altos). Quitar ambos cuando svgo use css-select 7.
 overrides:
   path-to-regexp@6.1.0: 6.3.0
   tar: 8.1.8
   css-what: 8.1.0
+  domutils: 4.1.2
 # esbuild (lo trae Storybook) funciona con su binario de optionalDependencies; su postinstall
 # solo lo verifica, así que no hace falta dejar correr scripts de instalación.
 allowBuilds:

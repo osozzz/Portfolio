@@ -31,5 +31,6 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - `main` is protected by a ruleset: pull requests only, four required checks, squash merges and linear history (#144).
 - The project domain is `alejosorno.space`; `alejosorno.dev` is dropped (#146).
 - Dependencies updated in one batch; `tar` and `css-what` are forced to patched releases through overrides (#150).
+- Second dependency batch: Astro 7.5.2, Vite 8.4.4, Supabase CLI 3.7.0, Playwright 1.66.1, lint and type tooling, and CodeQL Action 4.39.7 (GHSA-r4rr-x8p7-qv2x); `domutils` is forced to a patched release.
 
 [Unreleased]: https://github.com/osozzz/Portfolio/commits/main
