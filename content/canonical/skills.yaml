@@ -17,12 +17,6 @@
   publication_state: published
   visibility: public
   privacy_class: PUBLIC
-- id: skill-c
-  name: C
-  category: language
-  publication_state: published
-  visibility: public
-  privacy_class: PUBLIC
 - id: skill-cpp
   name: C++
   category: language
@@ -79,12 +73,6 @@
   privacy_class: PUBLIC
 - id: skill-nextjs
   name: Next.js
-  category: framework
-  publication_state: published
-  visibility: public
-  privacy_class: PUBLIC
-- id: skill-vue
-  name: Vue
   category: framework
   publication_state: published
   visibility: public
@@ -248,6 +236,114 @@
 - id: skill-modeling
   name: Software modeling (UML, C4)
   category: methodology
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-sql
+  name: SQL
+  category: language
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-deluge
+  name: Deluge
+  category: language
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-rust
+  name: Rust
+  category: language
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-powershell
+  name: PowerShell
+  category: language
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-tauri
+  name: Tauri
+  category: framework
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-react-native
+  name: React Native
+  category: framework
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-nodejs
+  name: Node.js
+  category: platform
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-spring-boot
+  name: Spring Boot
+  category: framework
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-jwt
+  name: JWT
+  category: integration
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-netsuite
+  name: Oracle NetSuite
+  category: integration
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-redis
+  name: Redis
+  category: database
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-firebase
+  name: Firebase
+  category: cloud
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-supabase
+  name: Supabase
+  category: cloud
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-aws-lambda
+  name: AWS Lambda
+  category: cloud
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-github-actions
+  name: GitHub Actions
+  category: tool
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-postman
+  name: Postman
+  category: tool
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-codex
+  name: OpenAI Codex
+  category: tool
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+- id: skill-claude-code
+  name: Claude Code
+  category: tool
   publication_state: published
   visibility: public
   privacy_class: PUBLIC

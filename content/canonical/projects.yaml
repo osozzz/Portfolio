@@ -8,8 +8,8 @@
   start_date: 2025
   end_date: null
   client_name: null
-  # Solicitud de patente en trámite: nunca decir "patentado".
-  patent_status: pending
+  # Registro de derechos de autor en trámite (confirmado el 23/12/2026); no es una patente.
+  copyright_status: pending
   pitch:
     en: Web and mobile platform for residential community management, covering maintenance, staff, finances and resident communication, with automated billing, reservations and real-time notifications.
     es: Plataforma web y móvil para administrar conjuntos residenciales, con mantenimientos, personal, finanzas y comunicación con residentes, y facturación, reservas y notificaciones en tiempo real automatizadas.
@@ -17,6 +17,7 @@
     en: End-to-end architecture and implementation in Flutter and Dart.
     es: Arquitectura e implementación de punta a punta en Flutter y Dart.
   technology_ids: [skill-flutter, skill-dart]
+  related_experience_ids: [sutura-studios]
   repository_url: null
   live_url: null
   publication_state: published
@@ -32,7 +33,7 @@
   start_date: null
   end_date: null
   client_name: null
-  patent_status: null
+  copyright_status: null
   pitch:
     en: Management system for a driving school, covering scheduling, attendance, fines and practical evaluations under strict, fully auditable rules, with a separate portal for each role.
     es: Sistema de gestión para una academia de conducción, con agenda, asistencia, multas y evaluaciones prácticas bajo reglas estrictas y auditables, y un portal separado para cada rol.
@@ -53,7 +54,7 @@
   start_date: 2025-01
   end_date: null
   client_name: Eventify
-  patent_status: null
+  copyright_status: null
   pitch:
     en: Web platform for an event services company in Medellín, offering equipment and end-to-end management for weddings, corporate events, concerts and celebrations.
     es: Plataforma web para una empresa de servicios de eventos en Medellín, con equipos y gestión integral para bodas, eventos corporativos, conciertos y celebraciones.
@@ -67,3 +68,29 @@
   publication_state: published
   visibility: public
   privacy_class: PUBLIC
+- id: workbench-station
+  slug: workbench-station
+  name: Workbench Station
+  status: live
+  category: open-source
+  featured: true
+  featured_order: 4
+  # El repositorio se creó el 17/09/2026.
+  start_date: 2026-09
+  end_date: null
+  client_name: null
+  copyright_status: null
+  pitch:
+    en: Windows desktop app that audits installed apps, runtimes, SDKs and projects, shows how risky each update is and installs only what the user confirms. It also maps disk usage and frees space safely.
+    es: App de escritorio para Windows que audita aplicaciones, runtimes, SDK y proyectos, muestra qué tan riesgosa es cada actualización e instala solo lo que el usuario confirma. También muestra qué ocupa el disco y libera espacio de forma segura.
+  role_summary:
+    en: Sole author. React and TypeScript interface on Tauri and Rust, over a PowerShell engine, with tests, CI and releases built in GitHub Actions.
+    es: Autor único. Interfaz en React y TypeScript sobre Tauri y Rust, con un motor en PowerShell, pruebas, CI y releases construidos en GitHub Actions.
+  technology_ids: [skill-tauri, skill-rust, skill-react, skill-typescript, skill-powershell]
+  repository_url: https://github.com/osozzz/Workbench-Station
+  live_url: null
+  publication_state: published
+  visibility: public
+  privacy_class: PUBLIC
+  source_note: Proyecto personal (23/12/2026); tecnologías y funciones leídas del repositorio en la v3.0.3.
+  last_verified_at: 2026-12-23

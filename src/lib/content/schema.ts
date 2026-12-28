@@ -203,7 +203,8 @@ export const projectSchema = z.strictObject({
   start_date: date.nullable(),
   end_date: date.nullable(),
   client_name: z.string().nullable(),
-  patent_status: z.enum(["pending", "granted"]).nullable(),
+  // Registro de derechos de autor del software; no es una patente.
+  copyright_status: z.enum(["pending", "registered"]).nullable(),
   role_summary: localized.nullable().optional(),
   pitch: localized,
   technology_ids: ids,

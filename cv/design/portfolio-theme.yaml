@@ -9,25 +9,30 @@ design:
     left_margin: 1.6cm
     right_margin: 1.6cm
     show_footer: false
-    show_top_note: true
+    # Sin fecha de actualización visible (23/12/2026); queda en meta.json.
+    show_top_note: false
   colors:
     body: rgb(23, 28, 31)
     name: rgb(40, 127, 123)
-    headline: rgb(95, 106, 112)
+    headline: rgb(23, 28, 31)
     connections: rgb(23, 28, 31)
     section_titles: rgb(40, 127, 123)
     links: rgb(23, 28, 31)
     top_note: rgb(95, 106, 112)
   typography:
     font_family: Manrope
+    font_size:
+      headline: 13pt
+    bold:
+      headline: true
     alignment: left
     line_spacing: 0.6em
   links:
     underline: false
     show_external_link_icon: false
   header:
-    # Solo el CV en español lleva foto (cv/selection.yaml); sin foto, estas medidas no aplican.
-    photo_width: 2.6cm
+    # Solo las variantes con foto (cv/selection.yaml); sin foto, estas medidas no aplican.
+    photo_width: 2.4cm
     photo_position: left
     space_below_name: 0.3cm
     space_below_headline: 0.2cm
@@ -38,12 +43,15 @@ design:
       separator: "·"
       space_between_connections: 0.2cm
   section_titles:
-    space_above: 0.38cm
+    space_above: 0.34cm
     space_below: 0.25cm
   sections:
     space_between_regular_entries: 0.75em
+    space_between_text_based_entries: 0.1em
     show_time_spans_in: []
   entries:
+    # El texto usa todo el ancho debajo de la fecha: caben más datos sin achicar la letra.
+    short_second_row: false
     date_and_location_width: 3.4cm
     # Ancho para "Bachelor's" / "Pregrado" sin que se monten sobre la institución.
     degree_width: 1.9cm

@@ -18,7 +18,7 @@ depends_on:
   - DOC-36
 decision_families:
   - CVP
-last_updated: 2026-12-14
+last_updated: 2026-12-28
 approved_at: 2026-11-25
 ---
 
@@ -105,7 +105,9 @@ scripts/cv/{project,rendercv,build}.ts         # pnpm cv:* entry points
 public/
 └── cv/                                        # git-ignored build output
     ├── Alejandro-Osorno-CV-EN.pdf
-    └── Alejandro-Osorno-CV-ES.pdf
+    ├── Alejandro-Osorno-CV-EN-Photo.pdf
+    ├── Alejandro-Osorno-CV-ES.pdf
+    └── Alejandro-Osorno-CV-ES-Photo.pdf
 ```
 
 Exact script language is a technical implementation decision. The repository-level contract is what matters.
@@ -165,11 +167,11 @@ The projection layer is the correct place for CV-specific selection. It must not
 
 ## 7. Locale model
 
-Two public CV outputs exist:
+Four public CV outputs exist, two per locale:
 
 ```text
-English
-Spanish
+English, without and with photo
+Spanish, without and with photo
 ```
 
 They share:
@@ -416,7 +418,7 @@ run canonical content validation
 project EN + ES
 run parity checks
 run RenderCV validation
-render both CVs
+render the four CVs
 verify expected artifacts
 fail on factual/schema inconsistencies
 ```
@@ -473,8 +475,12 @@ Stable public names:
 
 ```text
 /public/cv/Alejandro-Osorno-CV-EN.pdf
+/public/cv/Alejandro-Osorno-CV-EN-Photo.pdf
 /public/cv/Alejandro-Osorno-CV-ES.pdf
+/public/cv/Alejandro-Osorno-CV-ES-Photo.pdf
 ```
+
+Each locale ships with and without the owner's photo (decided 22/12/2026), so the visitor or recruiter can pick the convention of the market they apply to. Both variants of a locale share the same projection; the photo variant only adds `cv.photo` from `cv/selection.yaml`, and every variant passes the same one-page and ATS checks.
 
 Stable filenames are useful for bookmarks, recruiter links and metadata.
 
@@ -732,7 +738,7 @@ Are EN and ES semantically aligned?
 Were any metrics added with evidence?
 Are public-safe fields respected?
 Did both projections validate?
-Did both PDFs render?
+Did the four PDFs render?
 Were layout/page breaks reviewed?
 Are links correct?
 Were generated files left unedited by hand?
@@ -793,7 +799,7 @@ Those can be decided without changing the canonical-source architecture.
 | `CVP-010` | Development tooling may not invent professional facts to satisfy CV templates |
 | `CVP-011` | Verified metrics require evidence inherited from DOC-36 |
 | `CVP-012` | CV design is related to the portfolio but prioritizes print/readability/ATS practicality over Liquid Glass expression |
-| `CVP-013` | Stable public artifact filenames are used for EN and ES |
+| `CVP-013` | Stable public artifact filenames are used for EN and ES, each without and with photo |
 | `CVP-014` | `/[locale]/cv` consumes generated artifacts; it does not generate CVs in the browser |
 | `CVP-015` | Compact CV UX must not depend on squeezing a desktop PDF viewport |
 | `CVP-016` | Preview assets, when used, are derivatives of generated PDFs |
@@ -810,10 +816,12 @@ Those can be decided without changing the canonical-source architecture.
 | `CVP-027` | Future role-specific or additional-language variants require explicit product decisions |
 | `CVP-028` | The toolchain is RenderCV 2.8 with pypdf 7.3.1 on Python 3.13, pinned in `cv/pyproject.toml` and `cv/uv.lock`; CI installs uv 0.13.9 and runs with `UV_LOCKED=1` |
 | `CVP-029` | The design is RenderCV's `classic` theme: one column, Manrope (OFL, bundled), 10 pt body, accent `#287F7B` only on the name and section titles; spacing may tighten, the type size may not |
-| `CVP-030` | Each locale fits on one A4 page; `cv:verify` fails on a second page, and the projection compacts (spoken languages as the last Skills line, project stack inside its summary) before any data is dropped |
+| `CVP-030` | Each locale fits on one A4 page; `cv:verify` fails on a second page, and the projection compacts (spoken languages as the last line of Certifications and Languages, project stack inside its summary) before any data is dropped |
 | `CVP-031` | RenderCV projections are generated into the git-ignored `cv/generated/` on every run and never committed or hand-edited |
-| `CVP-032` | `cv:verify` writes `cv/generated/meta.json` (locale, path, content date, content revision, pages); the content date is the last commit that touched `content/canonical/` |
+| `CVP-032` | `cv:verify` writes `cv/generated/meta.json` (locale, photo, path, content date, content revision, pages) only after every PDF passes: all the projected text is present and only the photo variants carry a photo; the content date is the last commit that touched `content/canonical/` or `cv/selection.yaml` |
 | `CVP-033` | ATS readiness comes from real text, standard section titles, real keywords and PDF metadata, checked by text extraction; hidden text and keyword stuffing are never used |
+| `CVP-034` | Sections follow this order: Summary, Experience, Projects, Skills, Education, Certifications and Languages; `cv/selection.yaml` chooses the skills, certifications and projects shown, and the portfolio keeps the full set. Each role shows at most its first four highlights |
+| `CVP-035` | The PDF shows no updated or created date; the content date stays in `cv/generated/meta.json` |
 
 ---
 
